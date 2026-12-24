@@ -1,13 +1,13 @@
 ---
 name: vishayam-script-writer
-description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam Enna channel (paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, human psychology retention engineering, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and dynamic YouTuber-grade TTS speaking style prompts. Use when the user wants a new video script or trending Tamil YouTube ideas.
+description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam Enna channel (paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, human psychology retention engineering, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and dynamic YouTuber-grade TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and one thumbnail prompt. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
 ---
 
 # Vishayam Script Writer
 
-**File version: 2.6 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 2.7 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
-**This skill is for script creation only.**
+**This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and one thumbnail prompt (Section E).** It makes no video, no images and no voice.
 
 **GitHub (newest file and backups):** public repo `disnw2aa/kv-tarn-6153`.
 
@@ -17,7 +17,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam
 
 **Rules for ALL 5 modes, no exception:** B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
 
-Goal: an 11-15 minute script that viewers watch to the end. It sounds like a smart, friendly, knowledgeable person talking in everyday Tamil, and it is accurate, up to date, and balanced. The output is only the script for TTS voice generation (no thumbnail, no description, no picture prompts: the `vishayam-long-form-videos` skill does those later).
+Goal: an 11-15 minute script that viewers watch to the end. It sounds like a smart, friendly, knowledgeable person talking in everyday Tamil, and it is accurate, up to date, and balanced. The first output is only the script for TTS voice generation; the title, description and thumbnail prompt come after it, only on a "yes" (Section E). Picture prompts for the scenes and the finished thumbnail image are made by the `vishayam-long-form-videos` skill.
 
 Language: everything outside the script is in English. The script is spoken Tamil in a respectful வாங்க / போங்க tone, mixed with simple English words **written in English letters**.
 
@@ -605,11 +605,56 @@ Deliver **ONLY** these 4 items first so the response stays clean and ready for T
 
 4. **Short check box (max 8 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), and the **source list for the description** in its own copy block, one name + link per line, only sources really used.
 
-*After delivering these 4 items, end with one short line:* *"Ask me if you also want the **3 title options**, **beat sheet**, **fact-check table**, or (for remakes) the **What We Kept / Cut / Fixed** summary. Next step: generate the voice in AI Studio, then give the script and the audio to **`vishayam-long-form-videos`**."* — **Only generate those extras if the user explicitly asks.**
+*After delivering these 4 items, ask the question of Section E:* **"Do you need the title, description and thumbnail prompt too? yes / no"** *Then one short line:* *"You can also ask for the **beat sheet**, **fact-check table**, or (for remakes) the **What We Kept / Cut / Fixed** summary. Next step: generate the voice in AI Studio, then give the script and the audio to **`vishayam-long-form-videos`**."* — **Only generate those extras if the user explicitly asks.**
 
 ## D. Changes
 
 Change only what the user asks, then run the post-generation check & fix pass and checklist again.
+
+## E. Title, description and thumbnail prompt (only after a "yes")
+
+Right after the 4 items of Section C, ask exactly one question: **"Do you need the title, description and thumbnail prompt too? yes / no"**. Yes: send these 3 together, no more questions. No: stop and do not ask again. If he asks for only one of them ("only title", "thumbnail prompt"), send only that one. He can also send any script and / or title of his own and ask for them; read it first and build on it.
+
+The title, the thumbnail and the first description line all promise the **same one thing**: the strongest number, question or surprise of this script, and the script must really answer it.
+
+**1. Title: 3 titles**, each alone in its own copy block, with the label (**BEST PICK**, **Option 2**, **Option 3**) as normal text above the block, then one line on why the best pick wins.
+
+   * **95 characters at most**, usually 75 to 90, never filled up only to be longer. One emoji at most, no all-caps shouting.
+   * **2 titles with one `|`:** `<Tamil + English mix> | <English search words>`. Left side: 50 characters at most, search word first, the full curiosity, clear alone because phones cut the rest. Right side: English words people really type, usually ending in "in Tamil", adding a new search word instead of translating the left.
+     `Solar Panel போட்டா EB Bill உண்மையா Zero ஆகுமா? | Solar Panel Real Cost in Tamil`
+   * **1 title without `|`:** one long Tamil + English mix, main question or number in the first 50 characters, then a second reason to click. For a person's story this is often the best pick.
+     `₹25,000 Salary, மாசக் கடைசில வெறும் ₹312! Arvind பண்ண ஒரே Change, எல்லாமே மாறுச்சு!`
+   * No order to buy, sell, invest or skip; questions and results are fine ("வாங்கலாமா?", "₹1 லட்சம் நஷ்டம்!"). Never scam, fraud or மோசடி in a title that names a company or person.
+   * **Count with code, never by eye:**
+
+```python
+for t in ["title 1", "title 2", "title 3"]:
+    n = lambda s: len(s.encode("utf-16-le")) // 2
+    left = t.split("|")[0].strip()
+    ok = n(t) <= 95 and t.count("|") <= 1 and ("|" not in t or n(left) <= 50)
+    print("OK " if ok else "FIX", n(t), "left", n(left), t)
+```
+
+**2. Description** in one copy block, Tamil sentences with English keywords inside: first 2 lines with the hook and the main search words (they show before "more"), a 1 to 2 line summary, 4 to 5 ✅ points, one easy comment question, a subscribe line, **"Sources:"** with the links from the check box, 6 to 9 English hashtags (the 3 most relevant first).
+
+   * **Never put chapters, timestamps or minutes in it**, also no guessed ones and no empty place for them: there is no video or audio yet. `vishayam-long-form-videos` adds the real chapters and the disclaimer text after the video is made. Say this in one line below the block.
+
+**3. Thumbnail prompt: ONE copy-ready Gemini prompt** in a code block in chat (never a file; this skill makes no image). Below it, one line: why people click this one. "Another one" means a different click trigger, not new colours.
+
+   * **One click trigger**, the one that fits this video best: *curiosity gap* (show the question, hide the answer behind a ? or a blur), *fear of loss* (money flying away, a red bill), *shock number* (one huge number), or *before / after* (two sides that clearly clash). Never two triggers in one picture.
+   * **Face:** one large face with one clear emotion (shock, worry, doubt, joy), eyes looking at the main object, because viewers follow the eyes.
+   * **One face, one object, one text.** The object is the video's real topic, very large, easy to understand in one second at phone size (about 320 px wide).
+   * **Text:** 2 to 4 big, simple English words or one number, written inside the prompt in quotes with "spelled exactly like this", thick letters with a black outline. It must not repeat the title: the title asks, the picture shocks.
+   * **Colour and place:** strong contrast (yellow, red, cyan on a dark simple background), bright rim light, the bottom right corner empty (YouTube puts the video length there).
+   * **Honest and safe:** the video must really show or answer it. No real person's face, no company logo, no "scam" or "fraud" about a named company, no order to buy or invest, no blood or cruelty.
+
+   Example of a good prompt (copy the structure, not the idea):
+
+```
+Create a 16:9 YouTube thumbnail, ultra sharp, high contrast, semi-realistic 3D cartoon style. RIGHT SIDE: a fictional young Indian man, very large, chest up, shocked face with wide eyes and raised eyebrows, both hands on his head, looking directly at the object on the left. LEFT SIDE: a giant glowing electricity bill being ripped in half, bright solar light bursting through the tear, a few rupee notes flying away. The main number on the bill is hidden behind a glowing red question mark. TEXT: only "₹0 BILL?" in huge thick yellow letters with a heavy black outline, top left, spelled exactly like this. BACKGROUND: simple dark blue, softly blurred, with a warm orange glow behind the man. Bright rim light around him, saturated yellow, red and cyan. Only one man, one object and one text. Keep the bottom right corner empty. No other text, no logos, no watermark, no real person's face.
+```
+
+Never promise views or a click rate.
 
 ## Checklist
 
@@ -675,4 +720,6 @@ Change only what the user asks, then run the post-generation check & fix pass an
 
 * **Safety and boredom check (B11d)** done line by line.
 
-* **Streamlined Output (Section C):** Delivered **ONLY** (1) Voice & Presenter Recommendation (`Puck` + **`M3`** default + 3 Male / 3 Female alternatives + verdict), (2) Dynamic YouTuber TTS Style Prompt, (3) Final Verified Script in **copy-text format ONLY (no downloadable `.txt` file)**, and (4) the short check box ("our view", original angle, source list). Extras (titles, beat sheet, fact-check table, remake summary) held back until requested. Paired video skill referenced as **`vishayam-long-form-videos`**.
+* **Title, description, thumbnail prompt (Section E):** sent only after "yes" or when asked; titles counted with code (95 at most); **no chapters or times in the description**; one prompt with one click trigger, short text inside, nothing the script does not answer.
+
+* **Streamlined Output (Section C):** Delivered **ONLY** (1) Voice & Presenter Recommendation (`Puck` + **`M3`** default + 3 Male / 3 Female alternatives + verdict), (2) Dynamic YouTuber TTS Style Prompt, (3) Final Verified Script in **copy-text format ONLY (no downloadable `.txt` file)**, and (4) the short check box ("our view", original angle, source list). Then the one yes / no question of Section E. Extras (beat sheet, fact-check table, remake summary) held back until requested. Paired video skill referenced as **`vishayam-long-form-videos`**.
