@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam
 
 # Vishayam Script Writer
 
-**File version: 2.4 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 2.5 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill is for script creation only.**
 
@@ -204,7 +204,7 @@ Look at what the top 3-5 Tamil and English videos or articles on the topic alrea
 
 ### B2. Length
 
-11-15 minutes, default 12-14. Write about 1,750-2,350 words (default about 1,900-2,200; up to ~2,400 if TTS runs fast for that voice). This is about 10% more than the spoken length, because removing the gaps from the TTS audio shortens it. The times below are only a guide for the shape of the script: the real timings come later, when `vishayam-long-form-videos` matches the script to the finished audio.
+11-15 minutes, default 12-14. Write about 1,450-1,950 words (default about **1,600-1,850**). **Natural long-form flow (user rule):** the voice speaks at normal speed for the whole video, never speeded up, and its natural pauses stay in. So write no extra text for gaps that would be cut. The times below are a guide for the shape of the script; the predicted time comes from B2a.
 
 ### B2a. Exact syllable count for the timing (mandatory)
 
@@ -212,16 +212,17 @@ Words are only a rough guide while writing. The predicted time comes from the **
 
 ```python
 import re, sys
-RATE = 6.1      # Tamil syllables per second. Starting value; correct it with a real voice file (see below)
+RATE = 5.5      # Tamil syllables per second at natural speed. Use the last real speed from script-timing.csv for the same voice, if there is one
 t = open('script.txt', encoding='utf-8').read()
 def count(x):   # vowels + consonants that carry a vowel (a letter with a pulli is not a syllable) + English vowel groups
     return len(re.findall(r'[அ-ஔ]|[க-ஹ](?!\u0bcd)', x)) + sum(max(1, len(re.findall(r'[aeiouy]+', w.lower()))) for w in re.findall(r'[A-Za-z]+', x))
 mmss = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
 n = count(t); lines = [l for l in t.split('\n') if l.strip()]
 if len(sys.argv) > 1:                       # python count.py 756  = the real voice file is 756 seconds long
-    print(f'real speed of this voice: {n / float(sys.argv[1]):.2f} syllables per second'); sys.exit()
-print(f'{n} syllables, {len(t.split())} words: voice {mmss(n / RATE)}, after removing gaps about {mmss(n / RATE * .9)}')
-print('length OK' if 4400 <= n <= 5800 else 'TOO SHORT: add content' if n < 4400 else f'TOO LONG: cut about {n - 5500} syllables')
+    real = float(sys.argv[1]); print(f'predicted {mmss(n / RATE)}, real {mmss(real)} ({(real / (n / RATE) - 1) * 100:+.0f}%), real speed {n / real:.2f} syllables per second'); sys.exit()
+print(f'{n} syllables, {len(t.split())} words: voice {mmss(n / RATE)} at natural speed')
+low, high = 11 * 60 * RATE, 15 * 60 * RATE
+print('length OK' if low <= n <= high else f'TOO SHORT: add about {12.5 * 60 * RATE - n:.0f} syllables' if n < low else f'TOO LONG: cut about {n - 14 * 60 * RATE:.0f} syllables')
 done = 0
 for l in lines:
     if done / RATE <= 25 < (done + count(l)) / RATE: print('at 0:25 the voice says:', l)
@@ -229,9 +230,19 @@ for l in lines:
     done += count(l)
 ```
 
-* **Targets:** whole script about **4,800-5,500 syllables** (voice about 13-15 min, about 12-13:30 after the gaps are removed); hook up to 0:25 about **150**; first useful point by about **275**; welcome at about **550**.
+* **Targets at natural speed (RATE 5.5):** whole script about **4,000-4,600 syllables** (12-14 min); hook up to 0:25 about **140**; first useful point by about **250**; welcome at about **500**. With another RATE: 12-14 minutes = 720 to 840 seconds × RATE.
 
-* **Correct the speed with a real voice:** when the user has the finished voice file, ask nothing, but if he gives its length (before gaps are removed), run the code with the seconds and tell him the real speed. Use that number for the next scripts with the same voice, and put it into this file at the next update. Until then say that the time can be off by about 10%.
+### B2b. Learn from every real voice (too long or too short)
+
+The list is `records/script-timing.csv` in the GitHub repo (columns: date, script, voice, syllables, predicted, real, real_speed, mistake, fix_next_time).
+
+* **Before every script:** read `https://raw.githubusercontent.com/disnw2aa/kv-tarn-6153/main/records/script-timing.csv`. Set `RATE` to the average real speed of the last 3 rows with the same voice, and follow every `fix_next_time` note. If the list is empty or cannot be read, use 5.5 and say that the time can be off by about 10%.
+
+* **When the user tells the real length of a finished voice** (or sends the audio): run the code with the seconds, compare predicted and real, and find out **why** it was longer or shorter: voice faster or slower than expected, many numbers spoken as long words, long pauses, a filler section, a section that was too thin. Tell him the result in 2-3 simple lines.
+
+* **Then save one row** with the reason and what to do in the next script. This is allowed without asking (user rule); it only changes the timing and the notes, never another rule of this file. If GitHub cannot be written, give him the row in the chat and say it is not saved yet.
+
+* If this voice is outside 11-15 minutes, also show which lines to cut, or where to add useful content, so he can fix this script now if he wants. Never fix the length by speeding up or slowing down the voice.
 
 ### B3. Beat sheet (Route by Mode)
 
@@ -241,8 +252,8 @@ The beats and sections are a **hidden writing structure**. Never speak their nam
 
 | Share | Beat |
 | --- | --- |
-| **0:00 to 0:25** | Hook only (~55–65 words): tease only the 2 strongest points. Zero greeting or subscribe ask (see B3a) |
-| **0:25 to 1:30** | Start the story; give the first useful point by 0:45 (~50–55 words), then keep the story moving |
+| **0:00 to 0:25** | Hook only (~50–55 words): tease only the 2 strongest points. Zero greeting or subscribe ask (see B3a) |
+| **0:25 to 1:30** | Start the story; give the first useful point by 0:45 (~40–45 words), then keep the story moving |
 | **Around 1:30** | *(If political: 3-line Political Video Disclaimer immediately before the welcome line — see B11)* Welcome to Vishayam Enna (**"வணக்கம் மக்களே, இது விஷயம் என்ன"**) and one short subscribe ask, then continue the story |
 | ~15% | The starting point: the old belief or the situation, with a number, and the first crack. By the end of this beat (about 25% in) give the simple core answer in 1-2 lines, then go deeper |
 | ~15% | Section 1, with a small human story (**clearly labeled as an example/hypothetical unless it is a sourced, true story**) |
@@ -254,7 +265,7 @@ The beats and sections are a **hidden writing structure**. Never speak their nam
 
 #### Path 2: New Viral Way Beat Sheets (Pick the Matching Engine)
 
-Keep the same **Hook (0:00–0:25, ~55–65 words)**, **Story Start + First Useful Point (by 0:45, ~50–55 words)**, **Welcome + Short Subscribe Ask (around 1:30)** *(+ if political, 3-line Political Video Disclaimer immediately before the welcome line — see B11)*, **Early Core Thesis by ~25%**, and **Light Ending (~9%, 60-70 s, NO next video tease)**, and shape the middle (~85%) using the chosen engine:
+Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Useful Point (by 0:45, ~40–45 words)**, **Welcome + Short Subscribe Ask (around 1:30)** *(+ if political, 3-line Political Video Disclaimer immediately before the welcome line — see B11)*, **Early Core Thesis by ~25%**, and **Light Ending (~9%, 60-70 s, NO next video tease)**, and shape the middle (~85%) using the chosen engine:
 
 * **Engine 1 (Pocket-Trap Simulation):**
 
@@ -306,9 +317,9 @@ Keep the same **Hook (0:00–0:25, ~55–65 words)**, **Story Start + First Usef
 
 ### B3a. Opening Timing & Retention Rule (Strongest 0:00–0:10 Hook, Calibrated for `Puck` TTS)
 
-* **Default TTS Pace (`Puck`):** Target **~2.7 spoken Tamil words/sec** (~1.9–2.1 s per short clause, ~5.5–6.0 s per long sentence).
+* **Default TTS Pace (`Puck`):** natural speed, about **2.2 spoken Tamil words/sec** (about 5.5 syllables/sec, see B2a). Never rushed.
 
-* **0:00 to 0:25 — Hook Only (~55–65 words):**
+* **0:00 to 0:25 — Hook Only (~50–55 words):**
 
   * **0:00 to 0:10 (High-Impact Double Hook):** This is the **single most critical window** of the entire video. Stop the scroll instantly using a **pattern interrupt, pocket-hit shock, or sharp number contrast** (no warm-up, no "இன்னைக்கு நாம பார்க்கப்போறது…", no slow storytelling). Line 1 hits the sharpest contrast tied directly to the title promise; Line 2–3 adds the high-stakes twist or personal loss/gain angle.
 
@@ -316,7 +327,7 @@ Keep the same **Hook (0:00–0:25, ~55–65 words)**, **Story Start + First Usef
 
   * **No greeting or subscribe ask** anywhere in 0:00 to 0:25.
 
-* **0:25 to 1:30 — Start the Story & First Useful Point by 0:45 (~50–55 words), then keep the story moving:**
+* **0:25 to 1:30 — Start the Story & First Useful Point by 0:45 (~40–45 words), then keep the story moving:**
 
   * Begin the main story immediately and deliver the **first useful point** right away so viewers get real value before the welcome.
 
@@ -544,6 +555,8 @@ After finalizing and auditing the script, output:
 
    * **Speaking flow & rhythm** (varied tempo: punchy and crisp in the 0:00–0:10 hook, engaging and rhythmic in the math/storytelling, slightly slower and grounded during key reveals and moral)
 
+   * **Natural long-form speed** (always include: *"Speak at a natural, relaxed speed for the whole script, never rushed. Take a small pause before and after every big number and reveal."*)
+
    * **Strategic pauses & breathing** (micro-pauses right before big numbers, reveals, and short punchy lines)
 
    * **Energy shifts & vocal modulation** (curiosity → tension/surprise → clarity/relief → warm closing energy)
@@ -606,9 +619,9 @@ Change only what the user asks, then run the post-generation check & fix pass an
 
 * **Hypothetical characters clearly labeled** (*"உதாரணத்துக்கு Priya-ன்னு வச்சுக்குவோம்..."* / *"for example, imagine Priya"*) unless it is a verified, sourced true story.
 
-* **0:00 to 0:25 hook only (~55–65 words):** tease only the 2 strongest points; zero greeting or subscribe ask; **strongest 0:00–0:10 hook** with immediate shock/contrast + high-stakes pocket hit/twist; **single best hook only inside the script (no extra hook options)**.
+* **0:00 to 0:25 hook only (~50–55 words):** tease only the 2 strongest points; zero greeting or subscribe ask; **strongest 0:00–0:10 hook** with immediate shock/contrast + high-stakes pocket hit/twist; **single best hook only inside the script (no extra hook options)**.
 
-* **0:25 to 1:30 story start:** first useful point by 0:45 (~50–55 words), then the story keeps moving.
+* **0:25 to 1:30 story start:** first useful point by 0:45 (~40–45 words), then the story keeps moving.
 
 * **Around 1:30 welcome & subscribe:** **`"வணக்கம் மக்களே, இது விஷயம் என்ன"`** with one short subscribe ask, then continue the story.
 
@@ -616,7 +629,7 @@ Change only what the user asks, then run the post-generation check & fix pass an
 
 * **Political Video Disclaimer added immediately before the welcome line, after the story start** (3 exact Tamil lines) if the topic is political; **Company Safety respected** (facts with proof only, never call a named company `"scam"` or `"cheating"`).
 
-* Opening calibrated for **`Puck` TTS (~2.7 words/sec)** without speeding up the voice.
+* Opening calibrated for **`Puck` TTS at natural speed (~2.2 words/sec)** without speeding up the voice.
 
 * **Human Psychology (B7c) applied:** open loops, loss aversion, pattern interrupts every ~40–45 s, identity mirroring, and tension → relief → reward pacing.
 
@@ -634,9 +647,9 @@ Change only what the user asks, then run the post-generation check & fix pass an
 
 * Light ending: recap or scorecard (not both), bonus, single comment question, moral, and one tight **like, subscribe, and share if useful** ask (**NO next-video tease**).
 
-* **Syllables counted with code (B2a):** about 4,800–5,500, hook about 150 by 0:25, welcome at about 1:30; predicted time reported.
+* **Syllables counted with code (B2a):** about 4,000–4,600 at natural speed, hook about 140 by 0:25, welcome at about 1:30; predicted time reported; **timing list read first and its last fixes followed (B2b)**.
 
-* Word count 1,750–2,350, no sentence over 25 words, one sentence per line.
+* Word count 1,450–1,950, no sentence over 25 words, one sentence per line.
 
 * Plain TTS text: no symbols, brackets or emojis; numbers and short forms written as spoken.
 
