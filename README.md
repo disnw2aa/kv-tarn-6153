@@ -5,9 +5,10 @@
   - `characters/<CODE>/` - poses, mouth shapes and rig files (do not rename or re-save the pictures)
   - `new_character_prompts.txt` - prompts for making a new presenter
 - `music/` - background music
-  - `tracks/*.mp3` - 21 tracks in 16 moods
+  - `tracks/*.mp3` - tracks in 16 moods
   - `tracks/library.json` - mood, speed, tune and use record of each track
   - `composers/*.py` - tunes for composing new tracks
-- `skills/` - copies of the skills
-  - `vishayam-long-form-videos/` - the full long-form video skill
-  - `vishayam-characters/SKILL.md`, `vishayam-music/SKILL.md` - instructions only; their files are in `characters/` and `music/` above
+- `skills/vishayam-long-form-videos/` - the newest version of the long-form skill (number in `VERSION`)
+- `old-versions/` - backups
+  - `version-records.csv` - what was added, changed and removed in every version
+  - `long-form-<number>.skill` - each old version; download and save it in Claude to go back
