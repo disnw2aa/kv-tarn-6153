@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 # Vishayam Script Writer
 
-**File version: 2.9 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 3.0 (24-12-2026), the main file: length by syllable count.** The word count file `vishayam_script_writer_skill_word_count.md` stands next to it on GitHub with its own WC numbers; neither one replaces the other. **Every update goes into both files, each in its own length way (user rule 2026-12-24).** When the user asks for the script MD file, send this one; send the word count file only when he asks for it. The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -15,7 +15,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 * **Update only after the user says "update"**; before that, show the plan. Then, with push access to the repo: (1) copy the current file to `old-versions/script-writer/script-writer-<old number>.md` and never overwrite or delete a backup, (2) save the new file in `skills/vishayam-script-writer/`, (3) add one row to `old-versions/script-writer/script-records.csv` from a real line-by-line comparison, (4) send the user the new file. If GitHub cannot be reached, send the file and say plainly that it is not saved there yet.
 
-**Rules for ALL 5 modes, no exception:** B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
+**Rules for ALL 6 modes, no exception:** B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
 
 Goal: an 11-15 minute script that viewers watch to the end. It sounds like a smart, friendly, knowledgeable person talking in everyday Tamil, and it is accurate, up to date, and balanced. The first output is only the script for TTS voice generation; the title, description and thumbnail prompt come after it, only on a "yes" (Section E). Picture prompts for the scenes and the finished thumbnail image are made by the `vishayam-long-form-videos` skill.
 
@@ -43,7 +43,7 @@ Custom without a name: ask only for the name. The answer holds for the whole vid
 
 Below, **WELCOME LINE** means the line of this table. Never use another channel's name in the script or the upload texts. Titles and thumbnails do not need the channel name; use it only where it fits. Say the chosen channel in one line above the finished script.
 
-**Then the mode question.** If he sent no topic, link or trend request, ask him to pick between **1. Old Way (Classic Single-Arc)**, **2. New Viral Way (4-Engine Viral Blueprint)**, **3. Custom Topic**, **4. Remake / Improve a YouTube Video Link**, or **5. Last-7-Days Tamil YouTube Viral Search**:
+**Then the mode question.** If he sent no topic, link or trend request, ask him to pick between **1. Old Way (Classic Single-Arc)**, **2. New Viral Way (4-Engine Viral Blueprint)**, **3. Custom Topic**, **4. Remake / Improve a YouTube Video Link**, **5. Last-7-Days Tamil YouTube Viral Search**, or **6. Content Suggestion**:
 
 > **Which script mode do you want?**
 >
@@ -56,8 +56,10 @@ Below, **WELCOME LINE** means the line of this table. Never use another channel'
 > 4. **YouTube Video Link Remake** — Paste any YouTube video link; I will analyze it, keep what works best, cut what is weak, fix all factual errors, and write a stronger, fresher script on the same winning flow, with at least 3 new things.
 >
 > 5. **Last-7-Days Tamil YouTube Viral Search** — I will search what went viral and most-spoken on Tamil YouTube over the past 7 days (sorted most recent trending down to the rest of the week) so you can pick a proven fresh topic.
+>
+> 6. **Content Suggestion** — I read your saved ideas list and create even more new ideas from it.
 
-After the channel is known: if the user already gave a topic, auto-detect whether Old Way or New Viral Way fits best (or use what they asked) and go straight to **Section B**. If they pasted a YouTube link, go straight to **Section A3**. If they asked for recent viral trends, go straight to **Section A4**.
+After the channel is known: if the user already gave a topic, auto-detect whether Old Way or New Viral Way fits best (or use what they asked) and go straight to **Section B**. If they pasted a YouTube link, go straight to **Section A3**. If they asked for recent viral trends, go straight to **Section A4**. If they ask for new ideas or content suggestions, or send titles, ideas or a channel link to save, go straight to **Section A5**.
 
 ## A1. If User Picks "1. Old Way (Classic Single-Arc)"
 
@@ -197,6 +199,77 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 
 4. Ask the user to pick a number (or paste a link from the results) to jump straight into **Section B** or **Section A3**.
 
+## A5. If User Picks "6. Content Suggestion" (the saved ideas list)
+
+**The list:** `records/content-ideas.csv` in the GitHub repo `disnw2aa/kv-tarn-6153`, with 3 columns: `Part`, `Title`, `Short description`. Part is only **Done** (videos we already made) or **Not done yet** (ideas he sent from other channels, or new ideas). Nothing else goes in it: no script, dates, links or personal details, because the repo is public. The views of a video from another channel stand at the end of its short description, like `[4.1M views]`.
+
+**When he asks for ideas:**
+
+1. Read the full list first (`list`) and see what kind of topics, questions and titles he likes. **Use the views when suggesting:** see which topics, questions and patterns got the most, build new ideas on them and name the pattern in a few words. Views show what worked before; never promise that an idea will go viral.
+2. **Create even more new, creative ideas from it**, about 10. Do not only pick from the list. Use 3 kinds and write the kind on each idea; if he asks for one kind, give only that one:
+   * **Same topic, different way:** from Done, with a new angle, story or question. The same topic is always OK, any number of times; just tell it in our own way.
+   * **Remake from other channels:** from Not done yet, with a new title and better content in our own words.
+   * **Totally new:** not in the list, based on what he likes. Related topics are fine.
+3. Each idea = number, kind, title (Tamil + English mix) and a short description of one line. Never state a number or fact as true in an idea before it is checked; the script research does that.
+4. He picks a number: write the script (Section B; use A3 if he also gives a video link). He says "save": add those ideas to Not done yet. If the list is empty, say so in one line and still give new ideas.
+
+**When he sends titles or ideas (any format, any number):** save all of them to Not done yet, or to Done if he says they are already made. Keep his title as he wrote it. If he gives no description, write a short brief of 1-2 sentences from the title (what the video is about and how we can tell it). Skip only an exact same title. Then tell him how many were saved.
+
+**When he sends a channel link (or a screenshot or PDF of one):** save every long video with 100K views or more (or the limit he names) to Not done yet, without asking.
+- Open the channel's Videos page in his Chrome, scroll to the end and read the titles from the page data, never from a screenshot: screenshots cut words. YouTube may show translated titles, so take the original one: in the page, `fetch('/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID')` gives it. Remove only emojis and hashtags.
+- Write the brief for our own version, and **always add the views at the end of the brief** in this form: `... [4.1M views]`. If the title is already in the list, only bring its views up to date. An idea of his own or a new one of yours gets no views.
+- Tell him how many were checked and saved. If Chrome cannot be reached, ask for screenshots or a PDF.
+
+**After every finished script (Section C), without asking:** save it as Done with its title and a one-line description. If it came from an idea in Not done yet, that idea moves to Done.
+
+**How to read and save:** call the `add_repo` tool first (owner `disnw2aa`, repo `kv-tarn-6153`, access `push`). Save this code as `ideas.py` and run it. Say "saved" only when it prints `uploaded to GitHub`. If GitHub cannot be reached, show the rows in the chat and say plainly that they are not saved yet. The user allowed these saves without a question each time; they change only this one file.
+
+```python
+import csv, json, os, re, subprocess, sys, tempfile
+# python ideas.py list
+# python ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description"], ["Done", "title", "short description"]]
+# python ideas.py done "title of the idea in the list" "title of our video" "short description"
+URL = os.environ.get('IDEAS_REPO') or 'https://github.com/disnw2aa/kv-tarn-6153'
+F, HEAD, PARTS = 'records/content-ideas.csv', ['Part', 'Title', 'Short description'], ('Done', 'Not done yet')
+d = os.path.join(tempfile.mkdtemp(), 'repo')
+def git(*a, cwd=d): return subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True, text=True).stdout
+key = lambda t: ' '.join(t.lower().split())
+def change(rows, cmd, args):
+    if cmd == 'add':
+        n = 0
+        for part, title, text in json.load(open(args[0], encoding='utf-8')):
+            if part not in PARTS or not title.strip(): raise SystemExit(f'wrong row: {part} | {title}')
+            same = [r for r in rows if key(r[1]) == key(title)]
+            if same:
+                v = re.search(r' ?\[[^\]]* views\]$', text.strip())
+                if v and same[0][0] == 'Not done yet': same[0][2] = re.sub(r' ?\[[^\]]* views\]$', '', same[0][2]) + v.group(0); print('views updated:', title)
+                else: print('already in the list:', title)
+                continue
+            rows.append([part, title.strip(), text.strip()]); n += 1
+        return f'{n} added'
+    old, title, text = args
+    rows[:] = [r for r in rows if not (r[0] == 'Not done yet' and key(r[1]) in (key(old), key(title)))]
+    if not any(r[0] == 'Done' and key(r[1]) == key(title) for r in rows): rows.append(['Done', title.strip(), text.strip()])
+    return 'saved as Done'
+for attempt in range(3):
+    subprocess.run(['rm', '-rf', d]); git('clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', URL, d, cwd='/'); git('sparse-checkout', 'set', 'records')
+    p = os.path.join(d, F)
+    rows = list(csv.reader(open(p, encoding='utf-8', newline='')))[1:] if os.path.exists(p) else []
+    if sys.argv[1] == 'list':
+        for part in PARTS:
+            some = [r for r in rows if r[0] == part]; print(f'## {part}: {len(some)}')
+            for r in some: print('-', r[1], '|', r[2])
+        break
+    msg = change(rows, sys.argv[1], sys.argv[2:])
+    with open(p, 'w', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows([HEAD] + rows)
+    git('add', '--sparse', F)
+    if not git('status', '--porcelain').strip(): print('nothing new to save'); break
+    git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'Content ideas list')
+    try: git('push', '-q', 'origin', 'HEAD:main'); print(msg, '| uploaded to GitHub |', len(rows), 'in the list'); break
+    except subprocess.CalledProcessError as e: err = e.stderr       # someone saved in between: read again and retry
+else: raise SystemExit('NOT SAVED: ' + err[-300:])
+```
+
 ## B. Write the script
 
 ### B1. Research (mandatory — latest data only)
@@ -204,7 +277,7 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 Run 5-10 web searches using the **current month and year**: background, timeline, exact prices/rates/tariffs/subsidies/interest rates, government orders, both sides, latest developments, and official or reputable sources. Make a fact sheet and mark each item `VERIFIED`, `SINGLE SOURCE`, or `UNVERIFIED`. Always confirm that every rule, price, fee, deadline, and scheme is **still active and not amended or discontinued**. Never invent quotes, numbers, or sources. Unverified items are not stated as facts.
 
 ### B1b. Original-angle check (mandatory, before writing)
-Look at what the top 3-5 Tamil and English videos or articles on the topic already say (titles, descriptions, summaries). Then write one line for yourself: **"Our video shows ___, which the others miss."** Good angles: a cost nobody counted, a season or place where the usual answer changes, the worker's or shop owner's side, a local Tamil Nadu detail, a common belief tested with numbers. The angle must rest on a VERIFIED fact, appear in the hook or by about 25%, and be paid off in the video. If no fresh angle exists, tell the user in one line and suggest a changed topic.
+Look at what the top 3-5 Tamil and English videos or articles on the topic already say (titles, descriptions, summaries). Then write one line for yourself: **"Our video shows ___, which the others miss."** Good angles: a cost nobody counted, a season or place where the usual answer changes, the worker's or shop owner's side, a local Tamil Nadu detail, a common belief tested with numbers. The angle must rest on a VERIFIED fact, appear in the hook or by about 25%, and be paid off in the video. **Never change or refuse his topic**, also when we or another channel already made it. If there is no fresh angle, find a better way to tell it (story, example, order, numbers) and go on. Only an exact copy of a script or thumbnail is not made.
 
 **Topic question check (before writing):** the topic must fit in **one simple question of at most 8 words** that an ordinary family would ask about something it pays for, uses or sees every week ("1 பவுன் வித்தா ஓனருக்கு லாபம் எவ்வளவு?", "5 வருஷத்துல எந்த வண்டி செலவு கம்மி?"). The same style of video and thumbnail can do very well or very badly; the question matters more than the style. Weak signs: only a few people have the problem, it needs an explanation first, or the answer is already known. If it is weak, sharpen the question on the same topic and build the hook, title and thumbnail on it; tell the user the old and the new question in one line and go on. For a remake (A3) the question that already won stays. Never refuse his topic because of this check.
 
@@ -629,6 +702,8 @@ Deliver **ONLY** these 4 items first so the response stays clean and ready for T
 
 *After delivering these 4 items, ask the question of Section E:* **"Do you need the title, description and thumbnail prompt too? yes / no"** *Then one short line:* *"You can also ask for the **beat sheet**, **fact-check table**, or (for remakes) the **What We Kept / Cut / Fixed** summary. Next step: generate the voice in AI Studio, then give the script and the audio to **`vishayam-long-form-videos`**."* — **Only generate those extras if the user explicitly asks.**
 
+**Also save the finished script in the ideas list as Done (A5), without asking.**
+
 ## D. Changes
 
 Change only what the user asks, then run the post-generation check & fix pass and checklist again.
@@ -745,6 +820,8 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 * **Syllables counted with code (B2a):** about 4,000–4,600 at natural speed, hook about 140 by 0:25, welcome at about 1:30; predicted time reported; **timing list read first and its last fixes followed (B2b)**.
 
 * Word count 1,450–1,950, no sentence over 25 words, one sentence per line.
+
+* **Ideas list (A5):** the finished script is saved as Done on GitHub; "saved" is said only after the upload is confirmed.
 
 * Plain TTS text: no symbols, brackets or emojis; numbers and short forms written as spoken.
 

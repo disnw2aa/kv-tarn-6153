@@ -10,7 +10,7 @@
   - `studio/` - the tunes as code and how to compose a new one
 - `records/` - `video-list.csv` (old videos and how they did, filled only on request) and `mistakes.csv` (points to check before a new video) and `content-ideas.csv` (long-video ideas: Done / Not done yet) and `script-timing.csv` (predicted and real voice length of each script)
 - `skills/vishayam-long-form-videos/` - the newest version of the long-form skill (number in `VERSION`)
-- `skills/vishayam-script-writer/` - the script skill (number at the top of each file)
+- `skills/vishayam-script-writer/` - the script skill (number at the top of each file). Every update goes into both files
   - `vishayam_script_writer_skill.md` - the main file (syllable count). Send this one when the user asks for the script MD file
   - `vishayam_script_writer_skill_word_count.md` - the word count file with Content Suggestion. Send it only when he asks for the word count file
 - `old-versions/` - backups
