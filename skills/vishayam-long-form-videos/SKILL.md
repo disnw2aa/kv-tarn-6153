@@ -166,3 +166,4 @@ A 2 s card with its own sound **at about 45 s**, after the hook and story start,
 
 ## AFTER THE FULL VIDEO
 Ask exactly one question: **"Do you want the rest now (3 titles with the best pick marked, 1 thumbnail + prompt, description, tags, pinned comment)? yes / no"**. Yes -> send all of it in one go from `references/UPLOAD_PACK.md`. No -> stop. Shorts cuts only if he asks.
+**Thumbnail alone**: "generate thumbnail" -> only the image (after the video); "thumbnail prompt" -> only the prompt, also from a script and title without any video. Rules in `references/UPLOAD_PACK.md`, point 2.

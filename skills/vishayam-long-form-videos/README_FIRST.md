@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 1.8, 2026-12-24: click rules for the thumbnail and its prompt (one trigger, one face, one object, short text inside the prompt); "generate thumbnail" gives only the image, "thumbnail prompt" only the prompt, also from a script and title; title and description from the script chat are kept and get their chapters.
 - 1.7, 2026-12-24: titles up to 95 characters, 2 as `Tamil + English mix | English search words` and 1 long mix without `|`; `tools/title_check.py` counts them and stops orders to the viewer; source links in the description. Thumbnail rules unchanged.
 - 1.6, 2026-12-24: zones are MONEY TRAP / CAREFUL / WINNER with the winning amount counted up big; BUY / INVEST / SKIP allowed in questions, stories and costs, only orders are stopped; the panel checker now also checks the money graphics; scoreboard without paise and without overlapping rows.
 - 1.5, 2026-12-24: on-screen words show results, never orders (zones are COSTLY / DEPENDS / SAVES MORE); small source text (`SRC` in `engine/plan.py`).
