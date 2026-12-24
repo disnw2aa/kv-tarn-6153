@@ -1,6 +1,6 @@
 """M3 rig (male: glasses, curly hair, olive bomber jacket, maroon tee). Same interface as host_m2.py:
 prep() -> (P, F, F);  compose(pose, eye, mouth) -> (RGBA PIL, (gcx, gcy, gw)).
-Sprites in engine/m3/ (from the vishayam-characters skill): face/A01..A20.png (registered mouth set, A01 = base face),
+Sprites in engine/m3/ (from characters/ in the GitHub repo): face/A01..A20.png (registered mouth set, A01 = base face),
 poses/<name>.png (RGBA, own head already removed on talking poses), fit.json (head -> pose affine, silent flag).
 Mouth: smooth continuous lip-sync. mouth may be an int (engine code) or a tuple (cellA, cellB, weight) from
 mouth_mix(frame). Eyes never move for M3 (user choice): the eye argument is ignored.

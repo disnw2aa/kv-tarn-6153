@@ -17,15 +17,24 @@ Each rule is written once. This file is the flow and the main rules; read the de
 | `references/picture_prompt_template.txt` | while writing picture prompts |
 | `references/VISUAL_CHECK.md` | before EVERY render |
 | `references/MUSIC.md` | if the user wants music |
+| `references/CHARACTERS.md` | for poses and mouth details, or to add or fix a character |
+| `references/UPDATING.md` | when he says to update this skill, or to go back to an old version |
 | `references/UPLOAD_PACK.md` | after the full video, if the user says yes; also for Shorts cuts |
 | `references/EDITING.md` | to change a finished video |
 | `references/PLACEMENT_NEW.md` | only if the user asks for the new picture placement |
 
-Folders: `engine/` (plan.py, engine.py, info.py, sfx.py, presenter rigs), `tools/`, `kit2d/` (2D kit, exact-place maps, subscribe card), `samples/` (working code for each technique), `assets/` (disclaimer card, 15 s ending with its music). **Two partner skills**: the presenter pictures are in `vishayam-characters` (found by `tools/get_characters.py`), the background music is in `vishayam-music` (found by `tools/music.py`).
+Folders: `engine/` (plan.py, engine.py, info.py, sfx.py, presenter rigs), `tools/`, `kit2d/` (2D kit, exact-place maps, subscribe card), `samples/` (working code for each technique), `assets/` (disclaimer card, 15 s ending with its music). **Characters and music are on GitHub only** (user rule 2026-12-24), see GITHUB.
 An AI that cannot run code can still do the planning, headings, scene plan and prompts from these files.
 
+## GITHUB (characters, music, backups)
+The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `skills/` (the newest copy of this skill) and `old-versions/` (backups and `version-records.csv`). Claude keeps only this skill.
+- **Start of every video**: `python tools/github_repo.py get`. It downloads the files in about 2 s without a login and compares the skill version with GitHub; if they differ, follow the line it prints. `tools/get_characters.py` and `tools/music.py` use the same copy by themselves.
+- **Download fails**: call the `add_repo` tool for that repo and try again. Still failing: tell him in one line and ask him to attach the repo zip. Never redraw a character or use other music in place of the missing files.
+- **Save without being asked (user rule)**: a new or fixed character -> `python tools/github_repo.py save "what changed"`; new music and the record of used tracks -> `python tools/music.py save`; a skill update -> `references/UPDATING.md`. Saving needs `add_repo` with access `push` first. Say it is saved only when the tool prints "uploaded to GitHub".
+- The repo is public: upload only characters, music and skill files, never his voice, scripts, unpublished videos, reference photos of real people, keys or personal details.
+
 ## FIRST REPLY (every new video, before any other work)
-**A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If that says the characters skill is missing, tell the user in one line to save and turn on `vishayam-characters` (or attach it), and go on to B.
+**A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If the download fails, follow GITHUB, and go on to B.
 
 **B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default.
 1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
@@ -37,7 +46,7 @@ An AI that cannot run code can still do the planning, headings, scene plan and p
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
 What the answers mean:
-- **Presenter** -> `CHAR=H1|M2|F1|M3`. "New" -> follow NEW CHARACTER BUILD in the `vishayam-characters` skill.
+- **Presenter** -> `CHAR=H1|M2|F1|M3`. "New" -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
 - **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. Each answer holds for the whole video.
 - **Never asked**: sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
@@ -55,7 +64,7 @@ What the answers mean:
 9. **Disclaimer**, then (full video only) **ending**, then deliver.
 10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, how many 2D scenes are new, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
 
-When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folders.
+When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
 
 ## FIRST 2 MINUTES, THEN THE REST (user rule)
 A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
@@ -102,7 +111,7 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 - **Look**: dark blue-black background with slow colour glows that change with the mood, thin progress line at the bottom, smiling positive presenter looking at the camera, no subtitles.
 - **Heading** on every scene: main heading (max 3 words, big) plus a smaller sub heading, one pair per line, on the spoken word, never a sentence late.
 - **Layouts**, never the same twice in a row: presenter left; presenter right; content centre with presenter in a corner; big presenter with text.
-- **Presenter**: full body, one pose per scene, never the same pose twice in a row. Poses: explain, idea, present, point, count, thumbs, think, arms, phone, cheer, wave, clap. Cheer and namaste only once or twice per video. Pose and mouth details per character are in the `vishayam-characters` skill.
+- **Presenter**: full body, one pose per scene, never the same pose twice in a row. Poses: explain, idea, present, point, count, thumbs, think, arms, phone, cheer, wave, clap. Cheer and namaste only once or twice per video. Pose and mouth details per character: `references/CHARACTERS.md`.
 - **Pictures**: at most about 6 s each; a longer scene needs 2 or more. Zoom (max 10%, half in, half out, 30% none) and idle motion are automatic; never add a constant wobble. Vary the frames (neon, card, TV, film strip, polaroid, panel). A picture that would be small is shown as a pair. **One BIG plus one SMALL may be the same picture (a zoomed detail); two SMALL side by side are always different**, so give each its own prompt with a clearly different subject. Fill the gap between presenter and picture with a small widget.
 - **ROUND FRAME (user rule 2026-12-23)**: allowed but rare: about 5% of the picture time, about 3 s each (max 4 s), at least 30 s apart. Prompts never ask for a round picture. Look at the finished pictures and list in `ROUND` only those whose main subject sits near the centre and loses nothing important in a circle, on lines of 4 s or less; the engine keeps the limits and `plan.py info` prints the share. Check a still of each.
 - **Margins**: everything about 40 px above the bottom edge.
@@ -134,7 +143,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 - None in the first 10 seconds. Each block 15 to about 30 s, with clear gaps. Level 20% of the voice. The mood follows the line.
 - Never the same track or tune twice in a video, nor one from the previous video.
 - Before rendering show him the music plan: start, end, mood, the lines it sits under, total %. Moods, commands and new tracks: `references/MUSIC.md`.
-- The tracks are in the `vishayam-music` skill. If it is missing, say so in one line and ask: turn it on, or continue without music? After a full video with music, send him the updated `vishayam-music.skill` to save.
+- The tracks are on GitHub (see GITHUB). If they cannot be downloaded, say so in one line and ask: try again, or continue without music? Run `python tools/music.py save` before delivering each section with music.
 - "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
 
 ## DISCLAIMER CARD (every video)

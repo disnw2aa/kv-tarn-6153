@@ -3,8 +3,8 @@
 
   python tools/music.py mix plan.json voice_in.wav out.wav VIDEO_NAME   add music under the voice
   python tools/music.py list                                             show the library
-  python tools/music.py check                                            is the music skill there? (exit code 1 = no)
-  python tools/music.py pack OUT_FOLDER                                  build the updated vishayam-music.skill to send
+  python tools/music.py check                                            is the music library there? (exit code 1 = no)
+  python tools/music.py save                                             upload new tracks and the record of use to GitHub
   python tools/music.py make MOOD SECONDS out.wav [variant]    compose one track
 
 plan.json = [[start_sec, end_sec, "mood"], ...]  (optional 4th item = pace: "slow", "medium" or "fast")
@@ -12,9 +12,9 @@ Rules enforced: nothing before 10 s, each block at least 15 s, total at most 30%
 music level 20% of the voice (RMS). The 15 s ending is separate (tools/add_ending.py).
 Moods (16): opening_punchy tense_danger curious_mystery calm_explain money_playful sad_emotional success_bright big_reveal suspense_countdown epic_inspiring village_nature tech_future history_royal action_chase comedy_funny festive_celebration
 NO REPEATS (user rule): inside one video no track and no tune is used twice, and tracks of the previous video are
-skipped. The library (tracks/ in the separate vishayam-music skill) is checked first for the same mood and pace; only when nothing fits
-is a new track composed, and it is added to the library. A new TUNE comes from a composer file in composers/ of that skill.
-The saved skill is read-only, so `mix` works on a copy: PROJECT/vishayam-music (or $MUSIC_DIR). Run it from the project
+skipped. The library (music/tracks/ in the GitHub repo, see github_repo.py) is checked first for the same mood and pace; only when nothing fits
+is a new track composed, and it is added to the library. A new TUNE comes from a composer file in music/composers/.
+`mix` works on a copy: PROJECT/vishayam-music (or $MUSIC_DIR). Run it from the project
 folder or its engine folder, so both sections of a video share one copy.
 VIDEO_NAME: one short name per video, with #1 for the first 2 minutes and #2 for the rest (solar#1, solar#2).
 Needs fluidsynth + fluid-soundfont-gm to compose new tracks."""
@@ -254,25 +254,48 @@ def decode(path):
     return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).astype(float)
 
 
-def find_skill():
-    for p in [os.path.join(HERE, '..', '..', 'vishayam-music'), *glob.glob(os.path.expanduser('~/.claude/skills/**/vishayam-music'), recursive=True),
-              *glob.glob('/mnt/skills/**/vishayam-music', recursive=True)]:
-        if os.path.exists(os.path.join(p, 'tracks', 'library.json')): return os.path.abspath(p)
+def find_library():
+    """the music folder of the GitHub repo, up to date"""
+    sys.path.insert(0, HERE)
+    import github_repo
+    d = os.path.join(github_repo.get(), 'music')
+    if not os.path.exists(os.path.join(d, 'tracks', 'library.json')): raise SystemExit('no music in ' + d)
+    return d
 
 
 def music_dir(copy=False):
-    """the project's working copy if there is one, else the saved skill; copy=True makes the working copy first"""
+    """the project's working copy if there is one, else the GitHub copy; copy=True makes the working copy first"""
     here = os.path.abspath(os.environ.get('PROJECT_DIR') or os.getcwd())
     if os.path.exists(os.path.join(here, 'plan.py')): here = os.path.dirname(here)
     work = os.environ.get('MUSIC_DIR') or os.path.join(here, 'vishayam-music')
     if os.path.exists(os.path.join(work, 'tracks', 'library.json')): return work
-    skill = find_skill()
-    if not skill:
-        raise SystemExit('vishayam-music skill not found. Tell the user in one line and ask: save / turn on (or attach) that skill, or continue without background music?')
-    if not copy: return skill
-    shutil.copytree(skill, work, ignore=shutil.ignore_patterns('__pycache__'))
-    subprocess.run(['chmod', '-R', 'u+w', work], check=True)
+    lib = find_library()
+    if not copy: return lib
+    shutil.copytree(lib, work, ignore=shutil.ignore_patterns('__pycache__'))
     return work
+
+
+def save_to_github():
+    """add this project's new tracks, composers and record of use to the GitHub library; nothing there is ever removed"""
+    work = music_dir()
+    repo = find_library()
+    if os.path.abspath(work) != repo:
+        mine, lib = (json.load(open(os.path.join(d, 'tracks', 'library.json'))) for d in (work, repo))
+        have = {e['file'] for e in lib['tracks']}
+        for e in mine['tracks']:
+            if e['file'] not in have:
+                shutil.copy(os.path.join(work, 'tracks', e['file']), os.path.join(repo, 'tracks', e['file'])); lib['tracks'].append(e); print('new track:', e['file'])
+            elif not os.path.exists(os.path.join(repo, 'tracks', e['file'])) or open(os.path.join(work, 'tracks', e['file']), 'rb').read() != open(os.path.join(repo, 'tracks', e['file']), 'rb').read():
+                raise SystemExit(f'{e["file"]} on GitHub is a different track with the same name: rename the new one (file and library.json entry), then save again')
+        for v in mine['videos']:
+            if lib['used'].get(v) != mine['used'].get(v):
+                lib['videos'] = [x for x in lib['videos'] if x != v] + [v]; lib['used'][v] = mine['used'][v]; print('record saved:', v)
+        json.dump(lib, open(os.path.join(repo, 'tracks', 'library.json'), 'w'), indent=1)
+        for f in os.listdir(os.path.join(work, 'composers')):
+            dst = os.path.join(repo, 'composers', f)
+            if f.endswith('.py') and not os.path.exists(dst): shutil.copy(os.path.join(work, 'composers', f), dst); print('new tune:', f)
+    import github_repo
+    print('uploaded to GitHub' if github_repo.push(['music'], 'Update music library') else 'nothing new to upload')
 
 
 LIB = COMPOSERS = ''
@@ -294,10 +317,10 @@ def load_library():
         lib = json.load(open(p))
         missing = [e['file'] for e in lib['tracks'] if not os.path.exists(os.path.join(LIB, e['file']))]
         if missing:
-            raise SystemExit(f'{len(missing)} music files are missing: restore them in tracks/ from the last saved vishayam-music skill')
+            raise SystemExit(f'{len(missing)} music files are missing: restore them in tracks/ from the GitHub repo')
         return lib
     if not os.path.isdir(LIB):
-        raise SystemExit('no tracks folder in the vishayam-music skill')
+        raise SystemExit('no tracks folder in the music library')
     tr = []
     for f in sorted(os.listdir(LIB)):
         mood = os.path.splitext(f)[0].split('_', 1)[-1]
@@ -425,18 +448,13 @@ def mix(plan_file, voice_file, out_file, video):
     lib['videos'] = others + [video]; lib['used'][video] = files
     save_library(lib)
     print(f'music {used:.0f} s of {total:.0f} s = {used / total * 100:.0f}% (max {MAX_SHARE * 100:.0f}%), level 20% of voice')
-    print(f'new tracks: {len(added)}. Record saved in {work}. After the full video: music.py pack, and send the user vishayam-music.skill')
+    print(f'new tracks: {len(added)}. Record saved in {work}. Before delivering: music.py save')
 
 
 if __name__ == '__main__':
     if len(sys.argv) >= 6 and sys.argv[1] == 'mix': mix(*sys.argv[2:6])
-    elif sys.argv[1:] == ['check']: print('music skill ready:', use())
-    elif len(sys.argv) == 3 and sys.argv[1] == 'pack':
-        d = use(copy=True); load_library(); out = os.path.join(os.path.abspath(sys.argv[2]), 'vishayam-music.skill')
-        with tempfile.TemporaryDirectory() as td:
-            shutil.copytree(d, os.path.join(td, 'vishayam-music'), ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-            z = shutil.make_archive(os.path.join(td, 'pack'), 'zip', td, 'vishayam-music'); shutil.move(z, out)
-        print(out)
+    elif sys.argv[1:] == ['check']: print('music library ready:', use())
+    elif sys.argv[1:] == ['save']: save_to_github()
     elif sys.argv[1:] == ['list']:
         use()
         for e in load_library()['tracks']: print(f'{e["mood"]:19s} {pace_of(e["bpm"]):6s} {e["bpm"]:4d} bpm  {e["file"]}')
