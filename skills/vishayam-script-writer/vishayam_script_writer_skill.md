@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam
 
 # Vishayam Script Writer
 
-**File version: 2.3 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 2.4 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill is for script creation only.**
 
@@ -205,6 +205,33 @@ Look at what the top 3-5 Tamil and English videos or articles on the topic alrea
 ### B2. Length
 
 11-15 minutes, default 12-14. Write about 1,750-2,350 words (default about 1,900-2,200; up to ~2,400 if TTS runs fast for that voice). This is about 10% more than the spoken length, because removing the gaps from the TTS audio shortens it. The times below are only a guide for the shape of the script: the real timings come later, when `vishayam-long-form-videos` matches the script to the finished audio.
+
+### B2a. Exact syllable count for the timing (mandatory)
+
+Words are only a rough guide while writing. The predicted time comes from the **Tamil syllable count, done with code, never by eye**. Save the final script as `script.txt` (one sentence per line), run this, fix the script if a line says so, and run it again after every edit:
+
+```python
+import re, sys
+RATE = 6.1      # Tamil syllables per second. Starting value; correct it with a real voice file (see below)
+t = open('script.txt', encoding='utf-8').read()
+def count(x):   # vowels + consonants that carry a vowel (a letter with a pulli is not a syllable) + English vowel groups
+    return len(re.findall(r'[அ-ஔ]|[க-ஹ](?!\u0bcd)', x)) + sum(max(1, len(re.findall(r'[aeiouy]+', w.lower()))) for w in re.findall(r'[A-Za-z]+', x))
+mmss = lambda s: f'{int(s) // 60}:{int(s) % 60:02d}'
+n = count(t); lines = [l for l in t.split('\n') if l.strip()]
+if len(sys.argv) > 1:                       # python count.py 756  = the real voice file is 756 seconds long
+    print(f'real speed of this voice: {n / float(sys.argv[1]):.2f} syllables per second'); sys.exit()
+print(f'{n} syllables, {len(t.split())} words: voice {mmss(n / RATE)}, after removing gaps about {mmss(n / RATE * .9)}')
+print('length OK' if 4400 <= n <= 5800 else 'TOO SHORT: add content' if n < 4400 else f'TOO LONG: cut about {n - 5500} syllables')
+done = 0
+for l in lines:
+    if done / RATE <= 25 < (done + count(l)) / RATE: print('at 0:25 the voice says:', l)
+    if 'விஷயம் என்ன' in l and done / RATE > 10: print('welcome line at', mmss(done / RATE))
+    done += count(l)
+```
+
+* **Targets:** whole script about **4,800-5,500 syllables** (voice about 13-15 min, about 12-13:30 after the gaps are removed); hook up to 0:25 about **150**; first useful point by about **275**; welcome at about **550**.
+
+* **Correct the speed with a real voice:** when the user has the finished voice file, ask nothing, but if he gives its length (before gaps are removed), run the code with the seconds and tell him the real speed. Use that number for the next scripts with the same voice, and put it into this file at the next update. Until then say that the time can be off by about 10%.
 
 ### B3. Beat sheet (Route by Mode)
 
@@ -559,7 +586,7 @@ Deliver **ONLY** these 4 items first so the response stays clean and ready for T
 
 2. **Final Dynamic YouTuber TTS Style Prompt** in its own clean **copy-text code block** (ready to paste into Google AI Studio, tailored with flow, rhythm, pauses, energy shifts, and natural Tamil YouTuber accent).
 
-3. **Final Verified Voice-Over Script** in its own clean **copy-text code block ONLY** (**NO downloadable `.txt` file**), with word count and estimated duration. **Single best hook only — NO extra/alternate hook options.**
+3. **Final Verified Voice-Over Script** in its own clean **copy-text code block ONLY** (**NO downloadable `.txt` file**), with word count, exact syllable count and predicted time from the code in B2a. **Single best hook only — NO extra/alternate hook options.**
 
 4. **Short check box (max 8 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), and the **source list for the description** in its own copy block, one name + link per line, only sources really used.
 
@@ -606,6 +633,8 @@ Change only what the user asks, then run the post-generation check & fix pass an
 * **NO audience questions or comment asks mid-video.** Exactly one comment question/poll at the very end (binary/tribal choice or numbered poll in New Viral Way).
 
 * Light ending: recap or scorecard (not both), bonus, single comment question, moral, and one tight **like, subscribe, and share if useful** ask (**NO next-video tease**).
+
+* **Syllables counted with code (B2a):** about 4,800–5,500, hook about 150 by 0:25, welcome at about 1:30; predicted time reported.
 
 * Word count 1,750–2,350, no sentence over 25 words, one sentence per line.
 

@@ -4,3 +4,4 @@ Version,Date,Added,Changed,Removed,Why,Backup file
 2.1,24-12-2026,Link remake keeps the winning flow of the video and makes the twists stronger,Nothing else,The rule to change the section order of a linked video,The flow is what got the views (user's correction),script-writer-2.1.md
 2.2,24-12-2026,"Rest after 2 calculations, the example person's story is finished, 2-3 light smiles",5-6 local Tamil sayings in place of 2-3,Nothing,Viewers should not get bored or tired,script-writer-2.2.md
 2.3,24-12-2026,Version check with GitHub and the rule to back up every update,Nothing,Nothing,No more mixed-up or lost versions,script-writer-2.3.md (made at the next update)
+2.4,24-12-2026,"Exact Tamil syllable count with code: predicted time, line at 0:25, time of the welcome line, and the real speed of a voice file",Predicted time comes from syllables; words stay as a rough guide,Nothing,The user wants almost correct timings,script-writer-2.4.md (made at the next update)
