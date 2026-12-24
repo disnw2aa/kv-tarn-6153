@@ -8,6 +8,7 @@
   - `tracks/*.mp3` - tracks in 16 moods
   - `tracks/library.json` - mood, speed, tune and use record of each track
   - `composers/*.py` - tunes for composing new tracks
+- `records/` - `video-list.csv` (old videos and how they did, filled only on request) and `mistakes.csv` (points to check before a new video)
 - `skills/vishayam-long-form-videos/` - the newest version of the long-form skill (number in `VERSION`)
 - `old-versions/` - backups
   - `version-records.csv` - what was added, changed and removed in every version
