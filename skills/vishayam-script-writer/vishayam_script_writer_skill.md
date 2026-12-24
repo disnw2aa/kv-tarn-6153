@@ -13,7 +13,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 * **At the start of every script**, read the version line of `https://raw.githubusercontent.com/disnw2aa/kv-tarn-6153/main/skills/vishayam-script-writer/vishayam_script_writer_skill.md` and compare it with this file. If GitHub has a higher number, tell the user in one line and ask which one to use. Same number, or GitHub cannot be read: go on without mentioning it.
 
-* **Update only after the user says "update"**; before that, show the plan. Then, with push access to the repo: (1) copy the current file to `old-versions/script-writer/script-writer-<old number>.md` and never overwrite or delete a backup, (2) save the new file in `skills/vishayam-script-writer/`, (3) add one row to `old-versions/script-writer/script-records.csv` from a real line-by-line comparison, (4) send the user the new file. If GitHub cannot be reached, send the file and say plainly that it is not saved there yet.
+* **Update only after the user says "update"**; before that, show the plan. Then, with push access to the repo: (1) copy the current file to `old-versions/script-writer/script-writer-<old number>.md` and never overwrite or delete a backup, (2) save the new file in `skills/vishayam-script-writer/`, (3) add one row to `old-versions/script-writer/script-records.csv` from a real line-by-line comparison, (4) tell him the new number; send the file only when he asks for it (user rule 2026-12-24). If GitHub cannot be reached, send the file and say plainly that it is not saved there yet.
 
 **Rules for ALL 6 modes, no exception:** B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
 
