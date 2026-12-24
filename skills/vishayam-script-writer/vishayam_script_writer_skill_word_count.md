@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 # Vishayam Script Writer
 
-**File version: WC 1.1 (24-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: WC 1.2 (24-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -201,11 +201,11 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 
 ## A5. If User Picks "6. Content Suggestion" (the saved ideas list)
 
-**The list:** `records/content-ideas.csv` in the GitHub repo `disnw2aa/kv-tarn-6153`, with 3 columns: `Part`, `Title`, `Short description`. Part is only **Done** (videos we already made) or **Not done yet** (ideas he sent from other channels, or new ideas). Nothing else goes in it: no script, views, dates, links or personal details, because the repo is public.
+**The list:** `records/content-ideas.csv` in the GitHub repo `disnw2aa/kv-tarn-6153`, with 3 columns: `Part`, `Title`, `Short description`. Part is only **Done** (videos we already made) or **Not done yet** (ideas he sent from other channels, or new ideas). Nothing else goes in it: no script, dates, links or personal details, because the repo is public. The views of a video from another channel stand at the end of its short description, like `[4.1M views]`.
 
 **When he asks for ideas:**
 
-1. Read the full list first (`list`) and see what kind of topics, questions and titles he likes.
+1. Read the full list first (`list`) and see what kind of topics, questions and titles he likes. **Use the views when suggesting:** see which topics, questions and patterns got the most, build new ideas on them and name the pattern in a few words. Views show what worked before; never promise that an idea will go viral.
 2. **Create even more new, creative ideas from it**, about 10. Do not only pick from the list. Use 3 kinds and write the kind on each idea; if he asks for one kind, give only that one:
    * **Same topic, different way:** from Done, with a new angle, story or question. The same topic is always OK, any number of times; just tell it in our own way.
    * **Remake from other channels:** from Not done yet, with a new title and better content in our own words.
@@ -215,12 +215,17 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 
 **When he sends titles or ideas (any format, any number):** save all of them to Not done yet, or to Done if he says they are already made. Keep his title as he wrote it. If he gives no description, write a short brief of 1-2 sentences from the title (what the video is about and how we can tell it). Skip only an exact same title. Then tell him how many were saved.
 
+**When he sends a channel link (or a screenshot or PDF of one):** save every long video with 100K views or more (or the limit he names) to Not done yet, without asking.
+- Open the channel's Videos page in his Chrome, scroll to the end and read the titles from the page data, never from a screenshot: screenshots cut words. YouTube may show translated titles, so take the original one: in the page, `fetch('/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID')` gives it. Remove only emojis and hashtags.
+- Write the brief for our own version, and **always add the views at the end of the brief** in this form: `... [4.1M views]`. If the title is already in the list, only bring its views up to date. An idea of his own or a new one of yours gets no views.
+- Tell him how many were checked and saved. If Chrome cannot be reached, ask for screenshots or a PDF.
+
 **After every finished script (Section C), without asking:** save it as Done with its title and a one-line description. If it came from an idea in Not done yet, that idea moves to Done.
 
 **How to read and save:** call the `add_repo` tool first (owner `disnw2aa`, repo `kv-tarn-6153`, access `push`). Save this code as `ideas.py` and run it. Say "saved" only when it prints `uploaded to GitHub`. If GitHub cannot be reached, show the rows in the chat and say plainly that they are not saved yet. The user allowed these saves without a question each time; they change only this one file.
 
 ```python
-import csv, json, os, subprocess, sys, tempfile
+import csv, json, os, re, subprocess, sys, tempfile
 # python ideas.py list
 # python ideas.py add rows.json     rows.json = [["Not done yet", "title", "short description"], ["Done", "title", "short description"]]
 # python ideas.py done "title of the idea in the list" "title of our video" "short description"
@@ -234,7 +239,12 @@ def change(rows, cmd, args):
         n = 0
         for part, title, text in json.load(open(args[0], encoding='utf-8')):
             if part not in PARTS or not title.strip(): raise SystemExit(f'wrong row: {part} | {title}')
-            if any(key(r[1]) == key(title) for r in rows): print('already in the list:', title); continue
+            same = [r for r in rows if key(r[1]) == key(title)]
+            if same:
+                v = re.search(r' ?\[[^\]]* views\]$', text.strip())
+                if v and same[0][0] == 'Not done yet': same[0][2] = re.sub(r' ?\[[^\]]* views\]$', '', same[0][2]) + v.group(0); print('views updated:', title)
+                else: print('already in the list:', title)
+                continue
             rows.append([part, title.strip(), text.strip()]); n += 1
         return f'{n} added'
     old, title, text = args
