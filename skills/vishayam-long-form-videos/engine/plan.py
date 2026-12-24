@@ -547,10 +547,18 @@ if __name__ == '__main__':
         for c in CH:
             if not PART_CARDS and not HD.get(c, ('',))[0]: print('WARNING: topic-change line', c, 'has no heading in HD (it is a normal scene now, not a card)')
         print(Counter(s['trans'] for s in SC))
-        import re
-        for _l in sorted(set(HD) | set(INFO)):   # on-screen words show results, never orders (user rule 2026-12-24)
-            _w = re.findall(r"\b(?:BUY|SELL|INVEST|SKIP|BEST CHOICE|MUST HAVE|PICK THIS|DON'T BUY)\b", (repr(HD.get(_l, '')) + repr(INFO.get(_l, ''))).upper())
-            if _w: print('WARNING: line', _l, 'has advice words on screen:', ', '.join(sorted(set(_w))), '- show the result instead (COSTS LESS, SAVES MORE)')
+        import re                                 # on-screen words may ask, tell or show a cost, but never order the viewer (user rule 2026-12-24)
+        def _texts(v):
+            if isinstance(v, str): yield v
+            elif isinstance(v, dict):
+                for q in v.values(): yield from _texts(q)
+            elif isinstance(v, (list, tuple, set)):
+                for q in v: yield from _texts(q)
+        for _l in sorted(set(HD) | set(INFO)):
+            for _t in _texts((HD.get(_l, ()), INFO.get(_l, ()))):
+                _u = _t.upper().strip()
+                if (re.match(r"(?:DON'T |ALWAYS |JUST )?(?:BUY|SELL|INVEST|SKIP|PICK|CHOOSE)\b", _u) and not re.search(r"\?| OR | VS ", _u)) or re.search(r"\bMUST BUY\b|\bBEST CHOICE\b|\bYOU SHOULD\b", _u):
+                    print('WARNING: line', _l, 'orders the viewer on screen:', _t, '- make it a question, a story or a result (BUY OR RENT?, ARVIND BOUGHT AN EV, WINNER: EV)')
         print('placement:', PLACEMENT)
         two = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
         t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_'))))

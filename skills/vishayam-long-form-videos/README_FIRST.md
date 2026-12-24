@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 1.6, 2026-12-24: zones are MONEY TRAP / CAREFUL / WINNER with the winning amount counted up big; BUY / INVEST / SKIP allowed in questions, stories and costs, only orders are stopped; the panel checker now also checks the money graphics; scoreboard without paise and without overlapping rows.
 - 1.5, 2026-12-24: on-screen words show results, never orders (zones are COSTLY / DEPENDS / SAVES MORE); small source text (`SRC` in `engine/plan.py`).
 - 1.4, 2026-12-24: music fills its whole block and ends exactly with it (`tools/music.py`, `fit`); a track is used in at most 2 videos, then a new one is composed.
 - 1.3, 2026-12-24: no 3D scenes; `engine/setup.py` links the folders by itself; `tools/finish.py` adds disclaimer, ending and one volume in a single compression (replaces the two old tools); video list (only when he asks) and mistakes list on GitHub (`tools/records.py`); 8 music moods, blocks close with the track's own ending; the skill is never updated without his "update".

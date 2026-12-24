@@ -30,7 +30,7 @@ if not os.path.exists(AUD_DIR + '/full.wav'):
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import info, info2   # noqa  (info2 registers its painters on info)
+import info, tnmap, forest2d, anim2d, info2   # noqa  (they register their painters on info, same order as in a plan; the money graphics are in anim2d)
 
 PW, PH = info.PW, info.PH
 TWOD = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}

@@ -225,23 +225,24 @@ def scoreboard(cv, t, T0, T1, cx, cy, rows=(), title='SCOREBOARD 1', title2='SCO
     o1 = sorted(range(n), key=lambda i: key(rows[i][1])); o2 = sorted(range(n), key=lambda i: key(rows[i][2]))
     rk1 = {i: o1.index(i) for i in range(n)}; rk2 = {i: o2.index(i) for i in range(n)}
     mx = max(max(x[1], x[2]) for x in rows) or 1; rh = min(120, (PH - 170) // max(n, 1)); top = 100
-    for i, (name, v1, v2) in enumerate(rows):
+    order = sorted(range(n), key=lambda i: rk1[i] - rk2[i]); pos = {i: rk1[i] + (rk2[i] - rk1[i]) * sw for i in range(n)}      # the row that moves up passes in front
+    for z, i in enumerate(order):
+        name, v1, v2 = rows[i]; clear = all(abs(pos[i] - pos[j]) > 0.8 for j in order[z + 1:])      # a row that is being passed hides its text
         k = I.eout_back(I.cl((r - 0.3 - rk1[i] * 0.25) / 0.4))
         if k < 0.04: continue
-        slot = rk1[i] + (rk2[i] - rk1[i]) * sw; y = top + slot * rh
+        y = top + pos[i] * rh
         v = v1 + (v2 - v1) * sw; moved = rk2[i] - rk1[i]
         col = GR if (sw > 0.9 and moved < 0) else RD if (sw > 0.9 and moved > 0) else CY
         x0, x1 = 80, PW - 80; bw = (x1 - x0 - 330) * (v / mx) * k
-        d.rounded_rectangle((x0, y, x1, y + rh - 14), 18, fill=(18, 22, 60, 235), outline=col + (255,), width=4)
+        d.rounded_rectangle((x0, y, x1, y + rh - 14), 18, fill=(18, 22, 60, 255), outline=col + (255,), width=4)
         d.rounded_rectangle((x0 + 12, y + 12, x0 + 12 + max(8, bw), y + rh - 26), 12, fill=col + (140,))
-        I.ctext(d, (x0 + 22, y + (rh - 14) / 2), name, 30, WH, anchor='lm')
-        I.ctext(d, (x1 - 20, y + (rh - 14) / 2), unit + f'{v:,.0f}' if unit != '\u20b9' else _rs(v), 32, YL, anchor='rm')
+        if clear: I.ctext(d, (x0 + 24, y + (rh - 14) / 2), name, 34, WH, anchor='lm'); I.ctext(d, (x1 - 20, y + (rh - 14) / 2), unit + f'{v:,.0f}' if unit != '\u20b9' else _rs(round(v)), 38, YL, anchor='rm')
         d.ellipse((x0 - 22, y + 14, x0 + 18, y + 54), fill=(10, 14, 40, 255), outline=col + (255,), width=3)
-        I.ctext(d, (x0 - 2, y + 34), str(int(round(rk1[i] + 1 + (rk2[i] - rk1[i]) * sw))), 26, WH)
+        if clear: I.ctext(d, (x0 - 2, y + 34), str(int(round(pos[i] + 1))), 26, WH)
         if sw > 0.9 and moved != 0:
             bk = I.eout_back(I.cl((r - twist_at * dur - 1.1) / 0.35))
             if bk > 0.05:
-                bc = GR if moved < 0 else RD; bx = x1 - 250
+                bc = GR if moved < 0 else RD; bx = x1 - 330
                 d.rounded_rectangle((bx - 60 * bk, y + 14, bx + 60 * bk, y + 54), 16, fill=bc + (255,))
                 I.ctext(d, (bx, y + 34), ('\u25b2 ' if moved < 0 else '\u25bc ') + str(abs(moved)), int(26 * bk), WH)
     if twist and abs(sw - 0.5) < 0.5:
@@ -251,30 +252,42 @@ def scoreboard(cv, t, T0, T1, cx, cy, rows=(), title='SCOREBOARD 1', title2='SCO
             I.ctext(d, (PW // 2, PH - 64), twist, int(30 * tk), WH)
     I.show(cv, p, cx, cy, t, T0)
 
-def cutoff_zones(cv, t, T0, T1, cx, cy, zones=(('COSTLY', 'BELOW \u20b92L', RD), ('DEPENDS', '\u20b92L TO \u20b95L', YL), ('SAVES MORE', 'ABOVE \u20b95L', GR)),
-                 options=(), title='3-ZONE CUTOFF', verdict=None, **kw):
-    """zones = 3 (label, range text, colour) left to right, always results (COSTLY / DEPENDS / SAVES MORE, LOSS / BREAK-EVEN / PROFIT), never orders (BUY, SKIP); options = [(name, position 0..1, zone_index)] drop onto the bar one by one with a pin;
-    verdict = text banner at the end (for example 'B COSTS LESS')."""
+def cutoff_zones(cv, t, T0, T1, cx, cy, zones=(('MONEY TRAP', 'BELOW 20 KM', RD), ('CAREFUL', '20 TO 40 KM', YL), ('WINNER', 'ABOVE 40 KM', GR)),
+                 options=(), title='WHO WINS?', verdict=None, win=None, **kw):
+    """zones = 3 (label, range text, colour) left to right, always results (MONEY TRAP / CAREFUL / WINNER, LOSS / BREAK-EVEN / PROFIT), never orders;
+    options = [(name, position 0..1, zone_index)] drop onto the bar one by one with a pin;
+    win = dict(zone=2, amount=100000, label='SAVED IN 5 YEARS', at=seconds): the winning zone lights up and its rupee amount counts up big;
+    verdict = text banner at the end when there is no amount (for example 'EV COSTS LESS')."""
     r = t - T0; p, d = I.frame(CY); I.ctext(d, (PW // 2, 52), title, 42, YL)
-    bx0, bx1, by = 70, PW - 70, 215; zw = (bx1 - bx0) / 3
+    bx0, bx1, by = 70, PW - 70, 190; zw = (bx1 - bx0) / 3; end = 1.4 + len(options) * 0.9
+    wt = (win.get('at') if win and win.get('at') is not None else end + 0.3) if win else 0
+    wk = I.ease(I.cl((r - wt) / 0.35)) if win else 0
     for i, (lab, rng, col) in enumerate(zones):
-        k = I.ease(I.cl((r - 0.2 - i * 0.3) / 0.5)); x0 = bx0 + i * zw
-        d.rounded_rectangle((x0 + 4, by - 70 * k, x0 + zw - 4, by + 70 * k), 22, fill=col + (150,), outline=col + (255,), width=4)
+        k = I.ease(I.cl((r - 0.2 - i * 0.3) / 0.5)); x0 = bx0 + i * zw; on = win and i == win.get('zone', 2)
+        g = 8 * wk if on else 0; al = int(150 + 90 * wk) if on else int(150 - 90 * wk); hh = (74 + g) * k
+        if on and wk > 0.05: d.rounded_rectangle((x0 - 3, by - hh - 7, x0 + zw + 3, by + hh + 7), 30, outline=WH + (int(150 + 100 * math.sin(r * 6)) if wk > .95 else int(200 * wk),), width=5)
+        d.rounded_rectangle((x0 + 4, by - hh, x0 + zw - 4, by + hh), 22, fill=col + (al,), outline=col + (255,), width=4)
         if k > 0.7:
-            I.ctext(d, (x0 + zw / 2, by - 18), lab, 38, WH); I.ctext(d, (x0 + zw / 2, by + 26), rng, 24, WH)
+            tc = (8, 16, 40) if on and wk > .5 else WH; I.ctext(d, (x0 + zw / 2, by - 22), lab, int(42 + (6 * wk if on and len(lab) < 9 else 0)), tc); I.ctext(d, (x0 + zw / 2, by + 30), rng, 31, tc)
     for j, (name, pos, zi) in enumerate(options):
         k = I.eout_back(I.cl((r - 1.4 - j * 0.9) / 0.5))
         if k < 0.05: continue
         px = bx0 + pos * (bx1 - bx0); drop = (1 - min(1.0, k)) * 80; col = zones[zi][2]
-        d.polygon([(px, by + 78 - drop), (px - 16, by + 112 - drop), (px + 16, by + 112 - drop)], fill=WH + (255,))
-        yy = by + 150 + (j % 2) * 70 - drop
-        d.rounded_rectangle((px - 110, yy - 26, px + 110, yy + 26), 16, fill=(10, 14, 40, 245), outline=col + (255,), width=4)
-        I.ctext(d, (px, yy), name, int(26 * min(1, k)), WH)
-    if verdict:
-        vk = I.eout_back(I.cl((r - 1.4 - len(options) * 0.9 - 0.4) / 0.4))
+        d.polygon([(px, by + 88 - drop), (px - 16, by + 118 - drop), (px + 16, by + 118 - drop)], fill=WH + (255,))
+        near = any(abs(q[1] - pos) * (bx1 - bx0) < 270 for q in options[:j]); yy = by + 152 + (j % 2 if near else 0) * 66 - drop
+        d.rounded_rectangle((px - 125, yy - 31, px + 125, yy + 31), 16, fill=(10, 14, 40, 245), outline=col + (255,), width=4)
+        I.ctext(d, (px, yy), name, max(8, int(34 * min(1, k))), WH)
+    if win:
+        vk = I.eout_back(I.cl((r - wt) / 0.4)); col = zones[win.get('zone', 2)][2]
         if vk > 0.05:
-            d.rounded_rectangle((PW // 2 - 330 * vk, PH - 100, PW // 2 + 330 * vk, PH - 40), 24, fill=YL + (255,))
-            I.ctext(d, (PW // 2, PH - 70), verdict, int(34 * vk), (20, 20, 40))
+            m = min(1, vk); y0 = PH - 170; d.rounded_rectangle((PW // 2 - 400 * m, y0, PW // 2 + 400 * m, PH - 34), 28, fill=(8, 12, 34, 250), outline=col + (255,), width=6)
+            n = int(round(win['amount'] * I.ease(I.cl((r - wt - 0.1) / 0.9))))
+            I.ctext(d, (PW // 2, y0 + 52), _rs(n), int(74 * m), col); I.ctext(d, (PW // 2, y0 + 108), win.get('label', 'SAVED'), int(34 * m), WH)
+    elif verdict:
+        vk = I.eout_back(I.cl((r - end - 0.4) / 0.4))
+        if vk > 0.05:
+            d.rounded_rectangle((PW // 2 - 360 * vk, PH - 112, PW // 2 + 360 * vk, PH - 40), 24, fill=YL + (255,))
+            I.ctext(d, (PW // 2, PH - 76), verdict, int(42 * vk), (20, 20, 40))
     I.show(cv, p, cx, cy, t, T0)
 
 def rupee_math(cv, t, T0, T1, cx, cy, lines=(), title='THE REAL MATH', total_label='LEFT IN HAND', at=None, tot_at=None, **kw):
