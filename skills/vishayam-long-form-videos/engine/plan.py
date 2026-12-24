@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 import engine as E
 import info as I
-import tnmap, forest2d, anim2d   # painters: info.tn_zoom, info.forest_density, info.clip3d (plays rendered 2D/3D clip frames), charts
+import tnmap, forest2d, anim2d   # painters: info.tn_zoom, info.forest_density, info.clip3d (plays rendered 2D clip frames), charts
 from engine import *   # noqa
 import placement as PL
 import opening as OP
@@ -519,7 +519,7 @@ def render_frame(fr):
 
 def render(a, b, out):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for f in range(a, b): p.stdin.write(render_frame(f).tobytes())
     p.stdin.close(); p.wait()
 

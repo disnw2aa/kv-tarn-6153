@@ -1,5 +1,5 @@
 """clip_render.py PAGE SCENE SECONDS OUTDIR [still_t ...]
-Renders a 2D (kit2d) or 3D (Three.js) scene page frame by frame in headless Chrome -> OUTDIR/0000.jpg ... at 24 fps.
+Renders a 2D (kit2d) scene page frame by frame in headless Chrome -> OUTDIR/0000.jpg ... at 24 fps.
 The page must expose: async setup(name) and draw(t) -> JPEG dataURL, and set window.ready = true.
 Subscribe card: clip_render.py kit2d/subscribe.html subscribe 6 ...  (another channel: CHANNEL="Name" in front)"""
 import sys, base64, os

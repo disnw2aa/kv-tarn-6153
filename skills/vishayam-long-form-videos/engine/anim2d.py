@@ -1,4 +1,4 @@
-"""More 2D story animations + charts + 3D clip player. All registered on info (I.<name>)."""
+"""More 2D story animations + charts + clip player. All registered on info (I.<name>)."""
 import math, os, random
 from PIL import Image, ImageDraw, ImageFilter
 import info as I
@@ -20,7 +20,7 @@ def label(d, txt, r, t0=0.4, y=560, col=YL):
     d.rounded_rectangle((PW / 2 - tw / 2 - 18, y - 24, PW / 2 + tw / 2 + 18, y + 24), 18, fill=(10, 14, 40, 230), outline=col + (255,), width=3)
     I.ctext(d, (PW / 2, y), txt, sz, col)
 
-# ---------------------------------------------------------------- 3D clip player
+# ---------------------------------------------------------------- clip player (clip3d is only its old name)
 _CL = {}
 def clip3d(cv, t, T0, T1, cx, cy, name='dart', cap=None, off=0.0, warp=None, **kw):
     r = t - T0 + off

@@ -22,7 +22,7 @@ Everything is built for maximum reach and click rate (CTR) on YouTube, in the vi
 3. **Description** (written as a mix of English and Tamil, like the title: Tamil script sentences with the English keywords inside them; hashtags stay English; send it in one copy block): one best description: first 2 lines carry the hook and the main keywords (they show before "more"), 1 to 2 line summary, 4 to 5 ✅ points, chapters with timestamps from the topic changes (`plan.py info` prints them; first at 0:00, short topic titles, no "Part 1"; add 2 s to every one after the disclaimer card), one easy comment question, subscribe line, 6 to 9 hashtags (the first 3 are the most relevant).
 4. **Tags**: one comma-separated list for the Tags box (under 500 characters): the main topic in English and Tamil, place names, key people or things, common spellings and misspellings, what people would search ("tamil explainer", "tamil news"), and the channel name ("vishayam enna").
 5. **Pinned comment**: one short English question that is easy to answer (for example a 1/2/3 choice), to post and pin.
-6. **Results log**: if the user later tells you the click rate (CTR), views or watch time of a title / thumbnail, add one line to `references/upload_results.md` (video, title, thumbnail idea, CTR) and read that file before writing the next upload pack, so the choices learn from what worked.
+6. **Results**: only when he asks, save or use the video list (THE TWO LISTS ON GITHUB in SKILL.md). Never ask for the numbers yourself.
 No subtitles unless asked.
 
 **Thumbnail recipe**: huge yellow price number, white question word, red result badge, presenter pointing, one strong picture. Keep all text inside the frame.

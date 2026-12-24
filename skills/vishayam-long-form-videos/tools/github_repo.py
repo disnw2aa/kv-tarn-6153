@@ -9,7 +9,7 @@ OWNER, REPO = 'disnw2aa', 'kv-tarn-6153'
 URL = os.environ.get('GITHUB_REPO_URL') or f'https://github.com/{OWNER}/{REPO}'      # the variable is only for tests
 SKILL = 'vishayam-long-form-videos'
 HERE = os.path.dirname(os.path.abspath(__file__))
-WANTED = ['characters', 'music', 'skills/' + SKILL]          # old-versions/ is not downloaded for videos
+WANTED = ['characters', 'music', 'records', 'skills/' + SKILL]          # old-versions/ is not downloaded for videos
 _fresh = False
 REF = '+refs/heads/main:refs/remotes/origin/main'            # named in full: some clones have no fetch rule of their own
 

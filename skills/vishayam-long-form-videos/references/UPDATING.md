@@ -1,5 +1,5 @@
 # Updating this skill: versions, backups and the record sheet
-Update only when he says "update"; until then only discuss. All fixes of one chat are ONE version, not one each.
+**Update only when he says "update".** Never by yourself, also not because of the mistakes list or video results. Before that: say your suggestions, show the plan as a short numbered list, and wait. All fixes of one chat are ONE version, not one each.
 
 1. `add_repo` (disnw2aa/kv-tarn-6153, access `push`), then `python tools/github_repo.py get`. Copy `skills/vishayam-long-form-videos` from the GitHub copy to a work folder with the same name and edit that copy; the saved skill is read-only. If Claude's version and GitHub's differ, ask him first which one to start from.
 2. Test what was changed.

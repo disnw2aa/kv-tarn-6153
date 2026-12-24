@@ -1,6 +1,6 @@
 ---
 name: "vishayam-long-form-videos"
-description: "Plan and render long-form Tamil explainer videos for the Vishayam Enna YouTube channel (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D/3D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
+description: "Plan and render long-form Tamil explainer videos for the Vishayam Enna YouTube channel (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
 ---
 
 # Vishayam Enna video maker
@@ -12,7 +12,7 @@ Each rule is written once. This file is the flow and the main rules; read the de
 | Read | When |
 |---|---|
 | `references/LESSONS.md` | before the first render (setup recipe, Tamil timing, grouping lines) |
-| `references/VISUALS.md` | before the scene plan (infographics, boards, diagrams, 2D, 3D, maps, lakh / crore) |
+| `references/VISUALS.md` | before the scene plan (infographics, boards, diagrams, 2D, maps, lakh / crore) |
 | `references/scene_plan_example.md` | while writing the plan data |
 | `references/picture_prompt_template.txt` | while writing picture prompts |
 | `references/VISUAL_CHECK.md` | before EVERY render |
@@ -27,7 +27,7 @@ Folders: `engine/` (plan.py, engine.py, info.py, sfx.py, presenter rigs), `tools
 An AI that cannot run code can still do the planning, headings, scene plan and prompts from these files.
 
 ## GITHUB (characters, music, backups)
-The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `skills/` (the newest copy of this skill) and `old-versions/` (backups and `version-records.csv`). Claude keeps only this skill.
+The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `records/`, `skills/` (the newest copy of this skill) and `old-versions/` (backups and `version-records.csv`). Claude keeps only this skill.
 - **Start of every video**: `python tools/github_repo.py get`. It downloads the files in about 2 s without a login and compares the skill version with GitHub; if they differ, follow the line it prints. `tools/get_characters.py` and `tools/music.py` use the same copy by themselves.
 - **Download fails**: call the `add_repo` tool for that repo and try again. Still failing: tell him in one line and ask him to attach the repo zip. Never redraw a character or use other music in place of the missing files.
 - **Save without being asked (user rule)**: a new or fixed character -> `python tools/github_repo.py save "what changed"`; new music and the record of used tracks -> `python tools/music.py save`; a skill update -> `references/UPDATING.md`. Saving needs `add_repo` with access `push` first. Say it is saved only when the tool prints "uploaded to GitHub".
@@ -51,7 +51,7 @@ What the answers mean:
 - **Never asked**: sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
 ## THE JOB, STEP BY STEP
-**Setup once per container**: `bash tools/setup_all.sh`. Work in a project folder: copy `engine/` into it, run `python tools/get_characters.py <project>/engine`, then `python engine/setup.py`. After ANY change to `engine/*.py` run `cd engine && python qa_panels.py ../samples/qa_smoke_plan.py` (must say 0 problems). Number formatting and text fitting live in `engine/fmt.py`; painters never format numbers themselves.
+**Setup once per container**: `bash tools/setup_all.sh`. Work in a project folder: copy `engine/` into it, run `python tools/get_characters.py <project>/engine`, then `python engine/setup.py` (it links the folders by itself) and copy `full.wav` into the engine folder. After ANY change to `engine/*.py` run `cd engine && python qa_panels.py ../samples/qa_smoke_plan.py` (must say 0 problems). Number formatting and text fitting live in `engine/fmt.py`; painters never format numbers themselves.
 
 1. **Audio**: join to `full.wav` (24 kHz mono): `ffmpeg -i in.wav -af adelay=100:all=1 -ar 24000 -ac 1 full.wav`. `adelay=100` is **0.1 s of silence before the first word**. Add it once, at the very start of the whole video, before timing; never at the start of the second section, later files or chapters, never twice (check). The voice itself is not changed. Script to `script.txt`, one line per spoken sentence.
 2. **Time the first 2 minutes** (see TIMING), send that section's picture prompts right away with SendUserMessage, then time the full audio in the same turn (`engine/lines.json`) so the rest is ready.
@@ -61,17 +61,17 @@ What the answers mean:
 6. **Sound**: `python sfx.py` -> `final_audio.wav` (voice + effects); add the board, 2D and subscribe sounds; then music if wanted.
 7. **Render** with `tools/safe_render.py` (see RENDER).
 8. **Look at the result**: about 30 stills across a full section (about 10 for a small fix), the joins between chunks, and a 16-frame strip of the presenter's face while speaking. Fix and re-render what fails.
-9. **Disclaimer**, then (full video only) **ending**, then deliver.
+9. **Finish** with `tools/finish.py`: disclaimer, volume and (full video only) the ending in one go. Then deliver.
 10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, how many 2D scenes are new, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
 
-When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
+**Never update this skill by yourself (user rule 2026-12-24).** You may suggest improvements and fixes at any time; first show the update plan, then change the skill only after he says "update". When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
 
 ## FIRST 2 MINUTES, THEN THE REST (user rule)
 A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
 1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00. Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
 2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
 3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
-4. **Join**: keep a clean copy of section 1 (no disclaimer, no ending). Join clean section 1 + section 2, mux the full audio, add the disclaimer once and the ending once. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
+4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
 5. **Pictures decide what can be built.** Count the sheets he sent, say in one line which section they cover, and never render a section before its pictures are there or fill the rest with section 1 pictures. If sheets are missing, name them and wait. If he says "I uploaded everything" and files are missing, list the upload folders (`/mnt/user-data/uploads`, `/root/.claude/uploads`, `/tmp/claude-0/*/images`) and say what is and is not there.
 
 **No part cards**: the script has no spoken "பகுதி 1 / Part 1" lines and the video never shows PART or chapter title cards. A `CH` line is a normal scene with its own heading and visual; it only changes the background mood, and `PT` gives the YouTube chapter title (`plan.py info` prints the list). If an old script still says "பகுதி", put a normal scene on it. (`PART_CARDS=1` brings the old cards back, only if he asks.)
@@ -81,7 +81,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 - Render: `python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Another channel: put `CHANNEL="Name"` in front. English, Tamil and long two-line names fit by themselves. Look at a still of both.
 - Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (usually around 1:30); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
 - Sounds: `python tools/subscribe_sfx.py sub.wav WELCOME_START END:END_START`, mixed at 20 to 30% of the voice.
-- Another channel name also goes on the ending (`tools/add_ending.py video.mp4 final.mp4 --channel "Name"`) and replaces "Vishayam Enna" in the title, description, tags, pinned comment and thumbnail; nothing in that video says Vishayam Enna.
+- Another channel name also goes on the ending (`--channel "Name"` in `tools/finish.py`) and replaces "Vishayam Enna" in the title, description, tags, pinned comment and thumbnail; nothing in that video says Vishayam Enna.
 - Never use any picture or icon that shows a watermark.
 - **Comment ask only once, near the end.** If the script repeats it, cut the repeats from the audio and keep the one before the last subscribe line.
 
@@ -100,7 +100,7 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 | Money-math (mostly ₹ arithmetic): `PROFILE=money` | 30% | 30% | 40% |
 
 - Every picture he sends is used. Logos are never drawn; brand videos and money videos use symbolic pictures (money, bills, meters, shops).
-- 3D: only 1 or 2 scenes in the whole video. Maps and globes only where the script names a place, and then nothing over them.
+- **No 3D scenes (user rule 2026-12-24)**: use a 2D animation instead. `clip3d` is only the old name of the clip player. Maps and the 2D globe only where the script names a place, and then nothing over them.
 - 40 to 50% of the number infographics (by time) are hand-written boards.
 - Money-math: a live ₹ number, subtraction, scoreboard or cutoff graphic at least every 15 to 20 s.
 - **Money story order** (Pocket-Trap, Business P&L, Salary blueprint, Brand decode; his own blueprint wins if he pastes one): hook with the big ₹ number → Scoreboard 1 (`scoreboard`) → Twist 1, the hidden cost (`rupee_math`, a shake, a push-in) → Scoreboard 2 (same rows re-ranked, ▲▼ badges) → 3-zone cutoff (`cutoff_zones`: SKIP / THINK / BUY) → lesson picture → one comment question → subscribe. Over 8 minutes: a second twist near the middle and a 2D scene at the mid-video dip.
@@ -127,7 +127,7 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 Use CTC forced alignment of the script against the audio: `python tools/ctc_align.py full.wav script.txt align.json` (recipe in LESSONS.md). faster-whisper is unreliable for this Tamil voice: whisper `tiny` (`tools/transcribe_align.py`) is only a rough fallback, and proportional or pause guesses drift by 9 s or more. Check 4 to 6 lines spread over each section against the audio (topic changes, the subscribe line, the comment line) and fix any drift before planning. Every heading and number lands on its spoken word; painters take timing values (`bigstat t_on/dur/cap_at/lead`, `flow at`, `vs at/badge`, `rupee_math at/tot_at`, `clip3d off/warp`).
 
 ## PRE-RENDER CHECK (never skip, for a section, the full video or a fix)
-1. `python plan.py info` (money: `PROFILE=money` in front). **2D ANIMATION SHARE must say OK**; if TOO LOW, build 2D scenes for the strongest beats. Not counted as 2D: clips named `wb_...` (boards), `map_...`, `3d_...` and `hook`, so name them that way. Fix every WARNING.
+1. `python plan.py info` (money: `PROFILE=money` in front). **2D ANIMATION SHARE must say OK**; if TOO LOW, build 2D scenes for the strongest beats. Not counted as 2D: clips named `wb_...` (boards), `map_...` and `hook`, so name them that way. Fix every WARNING.
 2. `python check2.py`: overlaps 0.
 3. `python qa_panels.py my_plan_data.py`: 0 problems.
 4. **Look at real stills of every scene** and follow `references/VISUAL_CHECK.md`: all text fully inside its box, nothing overlapping, clean curves, numbers equal to the voice. The tools do not replace looking.
@@ -142,18 +142,25 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 - **Only at key moments, at most 30% of the video, less is fine (user rule 2026-12-23)**: a big reveal, a twist, an emotional moment, the payoff. None under normal explanation, heavy calculations or serious stretches. If no moment needs it, use none.
 - None in the first 10 seconds. Each block 15 to about 30 s, with clear gaps. Level 20% of the voice. The mood follows the line.
 - Never the same track or tune twice in a video, nor one from the previous video.
-- Before rendering show him the music plan: start, end, mood, the lines it sits under, total %. Moods, commands and new tracks: `references/MUSIC.md`.
+- There are 8 moods with 2 tracks each. Before rendering show him the music plan: start, end, mood, the lines it sits under, total %. Moods, commands and new tracks: `references/MUSIC.md`.
 - The tracks are on GitHub (see GITHUB). If they cannot be downloaded, say so in one line and ask: try again, or continue without music? Run `python tools/music.py save` before delivering each section with music.
 - "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
 
 ## DISCLAIMER CARD (every video)
 A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences. It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
-- `python tools/add_disclaimer.py video.mp4 out.mp4 --lines engine/lines.json` picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only, after the sound mix and before the ending. It re-encodes the whole video: run long ones in the background. Chapters after it move 2 s later.
+- It is added by `tools/finish.py` (see FINISH), which picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only. Chapters after it move 2 s later.
 - It says: education purpose only, no company / brand / person targeted, Copyright Act, 1957 (India) Section 52 (fair dealing), trademarks belong to their owners. Do not add US law. Put the same text in the description.
 - It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
 
-## FIXED ENDING (every full video)
-15 s of "Thanks for watching" with music bars, no voice: `python tools/add_ending.py video.mp4 final.mp4`. Always the last step, also without background music. Never redesign it (`assets/ending/`). Check the join and the last frame.
+## FINISH (the last step, one compression)
+`python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending` (section 1: without `--ending`). It adds the disclaimer card, the ending and the same volume for every video (-14 LUFS; the balance of voice, music and effects stays) in ONE pass. Always start from the clean render, never from a finished file. Run long ones in the background.
+- **Ending (every full video)**: 15 s of "Thanks for watching" with its own music bars, no voice, also without background music. Never redesign it (`assets/ending/`). Check the join and the last frame.
+
+## THE TWO LISTS ON GITHUB (user rule 2026-12-24)
+`python tools/records.py` (its help shows the commands).
+- **Video list** (old videos and how they did): optional, ONLY when he asks ("add this video", "save these results", "use my old results"). Never ask about old results and never add a row by yourself. He can send a YouTube Studio screenshot; read the numbers from it. When he asks to use them, look for a pattern over about 5 videos, not one. No earnings.
+- **Mistakes list**: read it at the start of a video (`records.py mistakes`) and check those points. Add one only when he says to save it.
+- Neither list ever changes a rule of this skill.
 
 ## AFTER THE FULL VIDEO
 Ask exactly one question: **"Do you want the rest now (3 titles with the best pick marked, 1 thumbnail + prompt, description, tags, pinned comment)? yes / no"**. Yes -> send all of it in one go from `references/UPLOAD_PACK.md`. No -> stop. Shorts cuts only if he asks.

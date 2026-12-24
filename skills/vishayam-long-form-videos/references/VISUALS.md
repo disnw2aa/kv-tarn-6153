@@ -44,7 +44,7 @@ Rules: one message per infographic, motion follows the voice beat, ease in and o
 - Sound is soft and different per board (kalimba, marimba, vibraphone).
 1. Write one JSON per board (model: `samples/whiteboard_example.json`), name it `wb_...`.
 2. `python tools/whiteboard.py render board.json ...` then in `plan.py`: `INFO = {i: ('clip3d', 'L1', dict(name='wb_costs'))}`.
-3. After `sfx.py`: `python tools/whiteboard.py mix final_audio.wav final_audio_wb.wav board.json@SCENE_START ...` and use `final_audio_wb.wav` for muxing (before add_ending).
+3. After `sfx.py`: `python tools/whiteboard.py mix final_audio.wav final_audio_wb.wav board.json@SCENE_START ...` and use `final_audio_wb.wav` for muxing (before finish.py).
 4. Look at a still of every board before rendering. The panel is smaller than full screen, so keep each board to 5 or 6 rows at most.
 
 ## DIAGRAMS (use often, wherever the script explains how something works)
@@ -92,16 +92,13 @@ For every 2D line write: sentence -> idea -> why this shows it. Think of 3 ideas
 **6. After the video** add genuinely new reusable pieces (a prop, an actor, an infographic painter) to `kit2d/` or `engine/`, not whole scenes. The bundled code is a starting point, not a limit.
 
 ## KIT2D PAGES (maps, diagrams, the subscribe card, older 2D pieces)
-Use `kit2d/kit2d.js` in a browser page (Canvas 2D, every frame a pure function of t), rendered to frames with `python tools/clip_render.py page.html scene SECONDS clips/scene` and shown in the panel by the engine painter `clip3d` (`INFO = {i: ('clip3d', 'L1', dict(name='scene'))}`, frames in `engine/clips/scene/0000.jpg...`, 24 fps, 1068x588). The page exposes `async setup(name)`, `draw(t)` returning a JPEG dataURL, and `window.ready = true` (same contract as the 3D pages).
+Use `kit2d/kit2d.js` in a browser page (Canvas 2D, every frame a pure function of t), rendered to frames with `python tools/clip_render.py page.html scene SECONDS clips/scene` and shown in the panel by the engine painter `clip3d` (`INFO = {i: ('clip3d', 'L1', dict(name='scene'))}`, frames in `engine/clips/scene/0000.jpg...`, 24 fps, 1068x588). The page exposes `async setup(name)`, `draw(t)` returning a JPEG dataURL, and `window.ready = true`.
 - Look: flat vector explainer style, smooth motion with easing, 3 to 5 parallax layers (`stage().layer(depth, fn)`, camera `cam.x/y/zoom`), moods `MOOD.dawn/day/dusk/night/fog`, soft light rays, fog bands, vignette, ambient tint. Something moves every 1.5 to 3 s; slow camera pan or push on every shot.
 - Scenery: `sky`, `cloud`, `hills`, `ground`, `path`, `tree`, `bush`, `grass`, `forestBand`, `rays`, `fogBand`, `vignette`, `tint`, `shadow`.
 - Working example scenes for a whole video (escape, dense bush + dart clock, no clear shot, quiet team, camera traps, watch tower, bush run, drone scan, fog, homes nearby, no crowds, fake forwards, flowcharts, count-up, exact maps, map → place): `kit2d/scenes2d_example.html`. Copy it next to `kit2d.js`, `map2d.js`, `districts.json`, run `npm i d3-geo@3` there, and use an import map pointing at `node_modules/d3-geo/dist/d3-geo.mjs`, `node_modules/d3-array/dist/d3-array.mjs` and `node_modules/internmap/src/index.js`.
 - Rigged actors (side view, walk/run cycles from a phase): `tiger(c,x,y,s,{ph,gait,face,lie,look})`, `elephant({ph,gait,face,rider,riderPose})`, `person({ph,gait,face,pose:'stand'|'walk'|'aim'|'binoc'|'point'|'hush'|'sit',col})`, `drone`, `jeep({siren})`, `house(lit)`, `camtrap(flash)`, `dart`, `fence(k)`, `tower`, `cage`, `heat`, `soundWaves`.
 - Motion graphics: `barChart`, `lineChart`, `donut`, `flow` (nodes pop in, dashed arrows draw on), `callout` (leader line + label), `counter`, `card`, `text`, `xMark`, `check`, `clock`.
 - Keyframes: `key(t, [[t0, v0], [t1, v1, E.back], ...])`, `prog(t, a, b, ease)`, `rng(seed)` at build time only.
-
-## 3D ANIMATION (1 or 2 scenes per video, never more)
-Build with the **threejs-3d-shorts** skill (cartoon toon + outline, or low-poly flatShading, CamRig moves: push-in, orbit, crane, fly, punch). Render the panel-size version (1068x588, 16:9) to frames with `tools/clip_render.py` (or that skill's `render.js`) into `engine/clips/<name>/`, play with `clip3d`. One clear story beat per 3D shot (dart flight, drone over canopy, fence ring rising, view from an elephant's back). Smooth shapes, never box-like animals; check stills before rendering the clip.
 
 ## MAPS (exact places only, always moving, never a static picture)
 - Never use an unrelated India picture for a place. Show the real map, decided by the content: **which place does this line talk about?** Then:
