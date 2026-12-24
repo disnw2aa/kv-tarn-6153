@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 # Vishayam Script Writer
 
-**File version: WC 1.0 (24-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: WC 1.1 (24-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -207,13 +207,13 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 
 1. Read the full list first (`list`) and see what kind of topics, questions and titles he likes.
 2. **Create even more new, creative ideas from it**, about 10. Do not only pick from the list. Use 3 kinds and write the kind on each idea; if he asks for one kind, give only that one:
-   * **Same topic, different way:** from Done, with a new angle, story or question. Repeating a topic is allowed; the video must be really different from the first one.
+   * **Same topic, different way:** from Done, with a new angle, story or question. The same topic is always OK, any number of times; just tell it in our own way.
    * **Remake from other channels:** from Not done yet, with a new title and better content in our own words.
    * **Totally new:** not in the list, based on what he likes. Related topics are fine.
 3. Each idea = number, kind, title (Tamil + English mix) and a short description of one line. Never state a number or fact as true in an idea before it is checked; the script research does that.
 4. He picks a number: write the script (Section B; use A3 if he also gives a video link). He says "save": add those ideas to Not done yet. If the list is empty, say so in one line and still give new ideas.
 
-**When he sends titles or ideas (any format, any number):** save all of them to Not done yet, or to Done if he says they are already made. Keep his title as he wrote it. If he gives no description, write one short line from the title. Skip only an exact same title. Then tell him how many were saved.
+**When he sends titles or ideas (any format, any number):** save all of them to Not done yet, or to Done if he says they are already made. Keep his title as he wrote it. If he gives no description, write a short brief of 1-2 sentences from the title (what the video is about and how we can tell it). Skip only an exact same title. Then tell him how many were saved.
 
 **After every finished script (Section C), without asking:** save it as Done with its title and a one-line description. If it came from an idea in Not done yet, that idea moves to Done.
 
@@ -267,7 +267,7 @@ else: raise SystemExit('NOT SAVED: ' + err[-300:])
 Run 5-10 web searches using the **current month and year**: background, timeline, exact prices/rates/tariffs/subsidies/interest rates, government orders, both sides, latest developments, and official or reputable sources. Make a fact sheet and mark each item `VERIFIED`, `SINGLE SOURCE`, or `UNVERIFIED`. Always confirm that every rule, price, fee, deadline, and scheme is **still active and not amended or discontinued**. Never invent quotes, numbers, or sources. Unverified items are not stated as facts.
 
 ### B1b. Original-angle check (mandatory, before writing)
-Look at what the top 3-5 Tamil and English videos or articles on the topic already say (titles, descriptions, summaries). Then write one line for yourself: **"Our video shows ___, which the others miss."** Good angles: a cost nobody counted, a season or place where the usual answer changes, the worker's or shop owner's side, a local Tamil Nadu detail, a common belief tested with numbers. The angle must rest on a VERIFIED fact, appear in the hook or by about 25%, and be paid off in the video. If no fresh angle exists, tell the user in one line and suggest a changed topic.
+Look at what the top 3-5 Tamil and English videos or articles on the topic already say (titles, descriptions, summaries). Then write one line for yourself: **"Our video shows ___, which the others miss."** Good angles: a cost nobody counted, a season or place where the usual answer changes, the worker's or shop owner's side, a local Tamil Nadu detail, a common belief tested with numbers. The angle must rest on a VERIFIED fact, appear in the hook or by about 25%, and be paid off in the video. **Never change or refuse his topic**, also when we or another channel already made it. If there is no fresh angle, find a better way to tell it (story, example, order, numbers) and go on. Only an exact copy of a script or thumbnail is not made.
 
 **Topic question check (before writing):** the topic must fit in **one simple question of at most 8 words** that an ordinary family would ask about something it pays for, uses or sees every week ("1 பவுன் வித்தா ஓனருக்கு லாபம் எவ்வளவு?", "5 வருஷத்துல எந்த வண்டி செலவு கம்மி?"). The same style of video and thumbnail can do very well or very badly; the question matters more than the style. Weak signs: only a few people have the problem, it needs an explanation first, or the answer is already known. If it is weak, sharpen the question on the same topic and build the hook, title and thumbnail on it; tell the user the old and the new question in one line and go on. For a remake (A3) the question that already won stays. Never refuse his topic because of this check.
 
