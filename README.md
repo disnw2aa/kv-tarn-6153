@@ -10,7 +10,9 @@
   - `studio/` - the tunes as code and how to compose a new one
 - `records/` - `video-list.csv` (old videos and how they did, filled only on request) and `mistakes.csv` (points to check before a new video)
 - `skills/vishayam-long-form-videos/` - the newest version of the long-form skill (number in `VERSION`)
+- `skills/vishayam-script-writer/` - the newest version of the script skill (number at the top of the file)
 - `old-versions/` - backups
   - `version-records.csv` - what was added, changed and removed in every version
   - `long-form-<number>.skill` - each old version; download and save it in Claude to go back
   - `music-before-24-12-2026/` - the 21 older tracks
+  - `script-writer/` - each old version of the script skill and `script-records.csv`
