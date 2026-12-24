@@ -11,6 +11,7 @@ SKILL = 'vishayam-long-form-videos'
 HERE = os.path.dirname(os.path.abspath(__file__))
 WANTED = ['characters', 'music', 'skills/' + SKILL]          # old-versions/ is not downloaded for videos
 _fresh = False
+REF = '+refs/heads/main:refs/remotes/origin/main'            # named in full: some clones have no fetch rule of their own
 
 
 def folder():
@@ -46,7 +47,7 @@ def get():
                              'one line and ask him to attach the repo zip (GitHub: Code > Download ZIP); unzip it and set ASSETS_DIR to that folder.')
     else:
         try:
-            git('fetch', '-q', 'origin', 'main'); git('merge', '-q', '--ff-only', 'origin/main')
+            git('fetch', '-q', 'origin', REF); git('merge', '-q', '--ff-only', 'origin/main')
         except RuntimeError as e:
             print(f'WARNING: using the copy already here, it could not be brought up to date ({e})', file=sys.stderr)
     _fresh = True
@@ -67,7 +68,7 @@ def push(paths, message):
         r = git('push', '-q', 'origin', 'HEAD:main', ok=True)
         if r.returncode:
             raise SystemExit(f'NOT UPLOADED: call the add_repo tool for {OWNER}/{REPO} with access "push", then run the same command again. ({r.stderr.strip()[-300:]})')
-    git('fetch', '-q', 'origin', 'main')
+    git('fetch', '-q', 'origin', REF)
     if git('rev-parse', 'HEAD').stdout != git('rev-parse', 'origin/main').stdout: raise SystemExit('NOT UPLOADED: GitHub does not show the new commit')
     return True
 

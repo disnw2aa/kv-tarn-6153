@@ -54,6 +54,8 @@ def main():
     a = p.parse_args(sys.argv[3:])
     if not all(getattr(a, k).strip() for k in ('added', 'changed', 'removed', 'why')): raise SystemExit('fill every column; write "Nothing" where it is nothing')
     if not (added or changed or removed): raise SystemExit('nothing changed: no new version')
+    if gh.git('status', '--porcelain').stdout.strip(): raise SystemExit('the GitHub copy has changes that are not uploaded: save them first (github_repo.py save)')
+    start = gh.git('rev-parse', 'HEAD').stdout.strip()
     gh.git('sparse-checkout', 'disable')                     # the old versions are needed now
     box = os.path.join(repo, 'old-versions'); sheet = os.path.join(box, 'version-records.csv')
     rows = list(csv.DictReader(open(sheet, encoding='utf-8', newline='')))
@@ -71,7 +73,9 @@ def main():
     with open(sheet, 'a', encoding='utf-8', newline='') as f:
         csv.DictWriter(f, FIELDS, lineterminator='\n').writerow(dict(zip(FIELDS, (new_v, ist.strftime('%d-%m-%Y'), a.added, a.changed, a.removed, a.why, note,
                                                              f'long-form-{new_v}.skill (made at the next update)'))))
-    gh.push(['skills/' + gh.SKILL, 'old-versions'], f'Long-form skill {new_v}')
+    try: gh.push(['skills/' + gh.SKILL, 'old-versions'], f'Long-form skill {new_v}')
+    except (SystemExit, RuntimeError) as e:                   # put the local copy back, so the same command can simply run again
+        gh.git('reset', '-q', '--hard', start); raise SystemExit(f'NOT PUBLISHED, nothing was lost. {e}')
     os.makedirs(a.out, exist_ok=True)
     print(f'backup: long-form-{old_v}.skill | new version: {new_v} | uploaded to GitHub')
     print('send this file:', pack(new, os.path.join(a.out, gh.SKILL + '.skill')))
