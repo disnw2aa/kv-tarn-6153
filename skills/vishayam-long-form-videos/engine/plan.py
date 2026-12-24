@@ -46,6 +46,7 @@ WID = {2: 'failx', 4: 'bonus', 16: 'costdown', 19: 'stat30'}
 PARTNER = {2: 'b03', 19: 'b02'}
 ROUND = set()   # normal pictures whose main subject sits near the centre, checked by eye, e.g. {'a07'}. Only these may appear in a round frame, see round_ok()
 CALL = {}
+SRC = {}   # small source text on a scene, only where the voice names the source: {first line of the scene: 'EB RATE CARD'}
 TM = {0: ['a01', 'a02'], 1: ['a03'], 2: ['a04'], 3: ['a07'], 4: ['a10'], 7: ['a06'], 12: ['b04'], 16: ['b05'], 17: ['a09'], 19: ['b01']}
 SETS = [['a'], ['b']]   # theme 0..8
 POSE = {'n': ['explain', 'present', 'point'], 'q': ['think', 'idea'], 's': ['idea', 'point', 'explain'], 'h': ['thumbs', 'explain', 'present'],
@@ -476,12 +477,22 @@ def build():
 build()
 BO = [s['t0'] for s in SC]
 
+def source_tag(cv, txt, sc, k):
+    """small 'Source: ...' label on the content side, above the bottom margin"""
+    f = fnt(28); txt = 'Source: ' + txt; w = f.getlength(txt); x = (sc.get('host') or {}).get('x', 0); cx = 1290 if x < 800 else 640 if x > 1100 else 1480
+    im = Image.new('RGBA', (int(w) + 40, 36), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, im.width - 1, 35), 11, fill=(8, 10, 28, 215)); d.text((im.width / 2, 18), txt, font=f, fill=(225, 230, 245, 255), anchor='mm')
+    if k < 1: im.putalpha(im.getchannel('A').point(lambda a: int(a * k)))
+    cv.alpha_composite(im, (int(cx - im.width / 2), H - 38 - 36))
+
+
 def scene_draw(sc, cv, t, fr, outgoing=False):
     t0 = sc['t0']
     if sc.get('back'): sc['back'](cv, t)
     for p in sc['pics']: draw_pic(cv, p, t, outgoing)
     if sc.get('host'): draw_host(cv, sc['host'], t, fr, t0, outgoing)
     for fn in sc['texts']: fn(cv, t)
+    if SRC.get(sc['lines'][0]) and t - t0 > 0.5 and not outgoing: source_tag(cv, SRC[sc['lines'][0]], sc, min(1, (t - t0 - 0.5) / 0.4))
 
 _idx = [0]
 def opening_frame(fr, t):
@@ -536,6 +547,10 @@ if __name__ == '__main__':
         for c in CH:
             if not PART_CARDS and not HD.get(c, ('',))[0]: print('WARNING: topic-change line', c, 'has no heading in HD (it is a normal scene now, not a card)')
         print(Counter(s['trans'] for s in SC))
+        import re
+        for _l in sorted(set(HD) | set(INFO)):   # on-screen words show results, never orders (user rule 2026-12-24)
+            _w = re.findall(r"\b(?:BUY|SELL|INVEST|SKIP|BEST CHOICE|MUST HAVE|PICK THIS|DON'T BUY)\b", (repr(HD.get(_l, '')) + repr(INFO.get(_l, ''))).upper())
+            if _w: print('WARNING: line', _l, 'has advice words on screen:', ', '.join(sorted(set(_w))), '- show the result instead (COSTS LESS, SAVES MORE)')
         print('placement:', PLACEMENT)
         two = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
         t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_'))))

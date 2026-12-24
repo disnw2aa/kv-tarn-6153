@@ -251,10 +251,10 @@ def scoreboard(cv, t, T0, T1, cx, cy, rows=(), title='SCOREBOARD 1', title2='SCO
             I.ctext(d, (PW // 2, PH - 64), twist, int(30 * tk), WH)
     I.show(cv, p, cx, cy, t, T0)
 
-def cutoff_zones(cv, t, T0, T1, cx, cy, zones=(('SKIP', 'BELOW \u20b92L', RD), ('THINK', '\u20b92L TO \u20b95L', YL), ('BUY', 'ABOVE \u20b95L', GR)),
+def cutoff_zones(cv, t, T0, T1, cx, cy, zones=(('COSTLY', 'BELOW \u20b92L', RD), ('DEPENDS', '\u20b92L TO \u20b95L', YL), ('SAVES MORE', 'ABOVE \u20b95L', GR)),
                  options=(), title='3-ZONE CUTOFF', verdict=None, **kw):
-    """zones = 3 (label, range text, colour) left to right; options = [(name, position 0..1, zone_index)] drop onto the bar one by one with a pin;
-    verdict = text banner at the end (for example 'ONLY B PASSES')."""
+    """zones = 3 (label, range text, colour) left to right, always results (COSTLY / DEPENDS / SAVES MORE, LOSS / BREAK-EVEN / PROFIT), never orders (BUY, SKIP); options = [(name, position 0..1, zone_index)] drop onto the bar one by one with a pin;
+    verdict = text banner at the end (for example 'B COSTS LESS')."""
     r = t - T0; p, d = I.frame(CY); I.ctext(d, (PW // 2, 52), title, 42, YL)
     bx0, bx1, by = 70, PW - 70, 215; zw = (bx1 - bx0) / 3
     for i, (lab, rng, col) in enumerate(zones):
