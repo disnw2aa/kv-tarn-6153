@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Last step of every video, all in ONE compression: disclaimer card, fixed 15 s ending, same volume in every video.
    python tools/finish.py clean.mp4 out.mp4 --lines engine/lines.json              section 1 (disclaimer only)
-   python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending   full video
+   python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending --channel "Name"   full video
    --at SECONDS = place the disclaimer by hand (a sentence start)    --no-disclaimer = only if the user asks
-   --channel "Name" = another channel's name on the ending
+   --channel "Name" = the channel picked for this video, written on the ending (needed with --ending)
 The input is always the CLEAN render (never a file that already went through this tool). The disclaimer goes to the sentence start
 nearest 45 s; everything after it moves 2 s later. One fixed gain brings the video to -14 LUFS, so the balance of voice, music and effects does not change."""
 import argparse, json, os, subprocess, tempfile
@@ -38,6 +38,7 @@ def main():
     g.add_argument('--lines'); g.add_argument('--at', type=float); g.add_argument('--no-disclaimer', action='store_true')
     ap.add_argument('--ending', action='store_true'); ap.add_argument('--channel', default='')
     a = ap.parse_args()
+    if a.ending and not a.channel.strip(): raise SystemExit('add --channel "Name": the channel picked for this video')
     if os.path.abspath(a.video) == os.path.abspath(a.out): raise SystemExit('give the output another name: the clean render must stay')
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:format_tags=comment', '-of', 'json', a.video]))['format']
     if 'finished' in info.get('tags', {}).get('comment', ''): raise SystemExit(a.video + ' is already finished: use the clean render')

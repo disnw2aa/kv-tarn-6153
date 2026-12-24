@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 2, 2026-12-24: the channel question offers Vithai Enna, Vishayam Untold or a typed name, with no default; the picked name is used on the card, the ending and the upload texts, and is compared with the welcome line of the script.
 - 1.9, 2026-12-24: new thumbnail style: 5 layouts chosen from the script, new people and reactions every time, two-line Tamil + English money question, one real number and one hidden "₹?", dark red against teal blue; 2 different prompts each time.
 - 1.8, 2026-12-24: click rules for the thumbnail and its prompt (one trigger, one face, one object, short text inside the prompt); "generate thumbnail" gives only the image, "thumbnail prompt" only the prompt, also from a script and title; title and description from the script chat are kept and get their chapters.
 - 1.7, 2026-12-24: titles up to 95 characters, 2 as `Tamil + English mix | English search words` and 1 long mix without `|`; `tools/title_check.py` counts them and stops orders to the viewer; source links in the description. Thumbnail rules unchanged.

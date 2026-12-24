@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Background music for Vishayam Enna videos (user-approved rules, 2026-12-21).
+"""Background music for the long-form videos (user-approved rules, 2026-12-21).
 
   python tools/music.py mix plan.json voice_in.wav out.wav VIDEO_NAME   add music under the voice
   python tools/music.py list                                             show the library

@@ -1,11 +1,11 @@
 ---
 name: "vishayam-long-form-videos"
-description: "Plan and render long-form Tamil explainer videos for the Vishayam Enna YouTube channel (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
+description: "Plan and render long-form Tamil explainer videos for his YouTube channels Vithai Enna and Vishayam Untold, or any channel name he types (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
 ---
 
-# Vishayam Enna video maker
+# Long-form video maker (Vithai Enna / Vishayam Untold)
 
-Channel: விஷயம் என்ன / Vishayam Enna (Tamil, YouTube). Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
+Channels (Tamil, YouTube): விதை என்ன? | Vithai Enna, Vishayam Untold, or a name he types; asked for every video. Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
 
 Each rule is written once. This file is the flow and the main rules; read the detail file at the step that needs it:
 
@@ -36,9 +36,9 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `records/
 ## FIRST REPLY (every new video, before any other work)
 **A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If the download fails, follow GITHUB, and go on to B.
 
-**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default.
+**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
 1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
-2. **Channel name**: "Default: Vishayam Enna" / "New channel (type the name)". If he taps New channel without a name, ask only for the name. [default: Vishayam Enna]
+2. **Which channel is this video for?** "விதை என்ன? | Vithai Enna" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
 3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
 4. **Background music?** Yes / No. [default: yes]
 5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
@@ -71,17 +71,19 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00. Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
 2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
 3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
-4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
+4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending --channel "Name"` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
 5. **Pictures decide what can be built.** Count the sheets he sent, say in one line which section they cover, and never render a section before its pictures are there or fill the rest with section 1 pictures. If sheets are missing, name them and wait. If he says "I uploaded everything" and files are missing, list the upload folders (`/mnt/user-data/uploads`, `/root/.claude/uploads`, `/tmp/claude-0/*/images`) and say what is and is not there.
 
 **No part cards**: the script has no spoken "பகுதி 1 / Part 1" lines and the video never shows PART or chapter title cards. A `CH` line is a normal scene with its own heading and visual; it only changes the background mood, and `PT` gives the YouTube chapter title (`plan.py info` prints the list). If an old script still says "பகுதி", put a normal scene on it. (`PART_CARDS=1` brings the old cards back, only if he asks.)
 
 ## CHANNEL NAME AND SUBSCRIBE CARD
-**One card for every channel, Vishayam Enna too (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
-- Render: `python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Another channel: put `CHANNEL="Name"` in front. English, Tamil and long two-line names fit by themselves. Look at a still of both.
+**The channel he picked (user rule 2026-12-24)**: on screen it is written `Vithai Enna`, `Vishayam Untold` or exactly the custom name. Once the script is there, compare its welcome line ("வணக்கம் மக்களே, இது ...": விதை என்ன = Vithai Enna, விஷயம் Untold = Vishayam Untold). If the voice says another channel, tell him in one line and ask what to do before making the video.
+
+**One card for every channel (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
+- Render, always with the picked name: `CHANNEL="Name" python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Without a name the tool stops. English, Tamil and long two-line names fit by themselves. Look at a still of both.
 - Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (usually around 1:30); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
 - Sounds: `python tools/subscribe_sfx.py sub.wav WELCOME_START END:END_START`, mixed at 20 to 30% of the voice.
-- Another channel name also goes on the ending (`--channel "Name"` in `tools/finish.py`) and replaces "Vishayam Enna" in the title, description, tags, pinned comment and thumbnail; nothing in that video says Vishayam Enna.
+- The same name goes on the ending (`--channel "Name"` in `tools/finish.py`) and is the only channel name used in the title, description, tags, pinned comment and thumbnail. No other channel name appears anywhere in that video.
 - Never use any picture or icon that shows a watermark.
 - **Comment ask only once, near the end.** If the script repeats it, cut the repeats from the audio and keep the one before the last subscribe line.
 
@@ -155,7 +157,7 @@ A 2 s card with its own sound **at about 45 s**, after the hook and story start,
 - It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
 
 ## FINISH (the last step, one compression)
-`python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending` (section 1: without `--ending`). It adds the disclaimer card, the ending and the same volume for every video (-14 LUFS; the balance of voice, music and effects stays) in ONE pass. Always start from the clean render, never from a finished file. Run long ones in the background.
+`python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending --channel "Name"` (section 1: without `--ending` and `--channel`). It adds the disclaimer card, the ending and the same volume for every video (-14 LUFS; the balance of voice, music and effects stays) in ONE pass. Always start from the clean render, never from a finished file. Run long ones in the background.
 - **Ending (every full video)**: 15 s of "Thanks for watching" with its own music bars, no voice, also without background music. Never redesign it (`assets/ending/`). Check the join and the last frame.
 
 ## THE TWO LISTS ON GITHUB (user rule 2026-12-24)
