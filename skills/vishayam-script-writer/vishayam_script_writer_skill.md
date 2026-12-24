@@ -1,11 +1,11 @@
 ---
 name: vishayam-script-writer
-description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam Enna channel (paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, human psychology retention engineering, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and dynamic YouTuber-grade TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
+description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels Vithai Enna and Vishayam Untold, or any channel name he types (asked first for every script; paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, human psychology retention engineering, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and dynamic YouTuber-grade TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
 ---
 
 # Vishayam Script Writer
 
-**File version: 2.8 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 2.9 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -21,11 +21,31 @@ Goal: an 11-15 minute script that viewers watch to the end. It sounds like a sma
 
 Language: everything outside the script is in English. The script is spoken Tamil in a respectful வாங்க / போங்க tone, mixed with simple English words **written in English letters**.
 
-## 0. First message (Mode & Topic Selection)
+## 0. First message (Channel, then Mode & Topic)
 
-Always start by asking the user to pick between **1. Old Way (Classic Single-Arc)**, **2. New Viral Way (4-Engine Viral Blueprint)**, **3. Custom Topic**, **4. Remake / Improve a YouTube Video Link**, or **5. Last-7-Days Tamil YouTube Viral Search**:
+**Channel question: always the first question of every new script (user rule 2026-12-24).** Ask it also when he already sent a topic, a link or a mode. There is no default and no guessing. Skip it only if he already named the channel for this script in this chat. Use the tap-to-choose question tool if there is one, else this text, and wait for the answer:
 
-> **Which script mode do you want for Vishayam Enna?**
+> **Which channel is this video for?**
+>
+> 1. **விதை என்ன? | Vithai Enna**
+>
+> 2. **Vishayam Untold**
+>
+> 3. **Custom** — type any channel name
+
+Custom without a name: ask only for the name. The answer holds for the whole video:
+
+| Channel | Welcome line in the script | Name in title, description, thumbnail |
+|---|---|---|
+| Vithai Enna | "வணக்கம் மக்களே, இது விதை என்ன" | விதை என்ன? / Vithai Enna |
+| Vishayam Untold | "வணக்கம் மக்களே, இது விஷயம் Untold" | Vishayam Untold |
+| Custom | "வணக்கம் மக்களே, இது <name>" | the name as he typed it |
+
+Below, **WELCOME LINE** means the line of this table. Never use another channel's name in the script or the upload texts. Titles and thumbnails do not need the channel name; use it only where it fits. Say the chosen channel in one line above the finished script.
+
+**Then the mode question.** If he sent no topic, link or trend request, ask him to pick between **1. Old Way (Classic Single-Arc)**, **2. New Viral Way (4-Engine Viral Blueprint)**, **3. Custom Topic**, **4. Remake / Improve a YouTube Video Link**, or **5. Last-7-Days Tamil YouTube Viral Search**:
+
+> **Which script mode do you want?**
 >
 > 1. **Old Way (Classic Single-Arc Explainer)** — Best for single-topic deep dives, policies, systems, "What If", and clear concept breakdowns with one continuous human story. *(Past reach of similar videos: ~20K–150K views, not a promise).*
 >
@@ -37,7 +57,7 @@ Always start by asking the user to pick between **1. Old Way (Classic Single-Arc
 >
 > 5. **Last-7-Days Tamil YouTube Viral Search** — I will search what went viral and most-spoken on Tamil YouTube over the past 7 days (sorted most recent trending down to the rest of the week) so you can pick a proven fresh topic.
 
-If the user already gave a topic, auto-detect whether Old Way or New Viral Way fits best (or use what they asked) and go straight to **Section B**. If they pasted a YouTube link, go straight to **Section A3**. If they asked for recent viral trends, go straight to **Section A4**.
+After the channel is known: if the user already gave a topic, auto-detect whether Old Way or New Viral Way fits best (or use what they asked) and go straight to **Section B**. If they pasted a YouTube link, go straight to **Section A3**. If they asked for recent viral trends, go straight to **Section A4**.
 
 ## A1. If User Picks "1. Old Way (Classic Single-Arc)"
 
@@ -153,7 +173,7 @@ When the user sends a YouTube video link to recreate and improve, apply this **R
 
    * Before delivering, compare our script with the transcript line by line and rewrite every line that is close to one of theirs. The same flow is fine.
 
-4. **Merge Into the *Vishayam Enna* Format (Never Full Copy-Paste):** Wrap the upgraded story inside our fixed structure—`0:00–0:25` hook (2 teased points, 2 clear picture ideas in the first 10s), `0:25–1:30` story start with the first useful point by 0:45, `~1:30` welcome + short subscribe ask *(with the 3-line disclaimer immediately before welcome only if political)*, `Puck` TTS speaking style, English loanwords in English letters, one number per line for whiteboards, fresh character names/relatable Tamil everyday examples, and the end-only comment poll + like/subscribe/share CTA.
+4. **Merge Into Our Channel Format (Never Full Copy-Paste):** Wrap the upgraded story inside our fixed structure—`0:00–0:25` hook (2 teased points, 2 clear picture ideas in the first 10s), `0:25–1:30` story start with the first useful point by 0:45, `~1:30` welcome + short subscribe ask *(with the 3-line disclaimer immediately before welcome only if political)*, `Puck` TTS speaking style, English loanwords in English letters, one number per line for whiteboards, fresh character names/relatable Tamil everyday examples, and the end-only comment poll + like/subscribe/share CTA.
 
 5. **Proceed Directly to Section B:** Deliver the upgraded script following the streamlined Section C output (name the 3 new things in one line; only include a "What We Kept / Cut / Fixed" summary if the user asks).
 
@@ -171,7 +191,7 @@ When the user selects Mode 5 (or asks for recent viral Tamil YouTube topics):
 
    * Why people are talking about it right now
 
-   * Recommended Vishayam Enna angle (**Old Way** or **New Viral Engine 1–4**)
+   * Recommended angle for the chosen channel (**Old Way** or **New Viral Engine 1–4**)
 
    * Live source / YouTube video link found during the search
 
@@ -228,7 +248,7 @@ print('length OK' if low <= n <= high else f'TOO SHORT: add about {12.5 * 60 * R
 done = 0
 for l in lines:
     if done / RATE <= 25 < (done + count(l)) / RATE: print('at 0:25 the voice says:', l)
-    if 'விஷயம் என்ன' in l and done / RATE > 10: print('welcome line at', mmss(done / RATE))
+    if 'வணக்கம் மக்களே' in l and done / RATE > 10: print('welcome line at', mmss(done / RATE))
     done += count(l)
 ```
 
@@ -256,7 +276,7 @@ The beats and sections are a **hidden writing structure**. Never speak their nam
 | --- | --- |
 | **0:00 to 0:25** | Hook only (~50–55 words): tease only the 2 strongest points. Zero greeting or subscribe ask (see B3a) |
 | **0:25 to 1:30** | Start the story; give the first useful point by 0:45 (~40–45 words), then keep the story moving |
-| **Around 1:30** | *(If political: 3-line Political Video Disclaimer immediately before the welcome line — see B11)* Welcome to Vishayam Enna (**"வணக்கம் மக்களே, இது விஷயம் என்ன"**) and one short subscribe ask, then continue the story |
+| **Around 1:30** | *(If political: 3-line Political Video Disclaimer immediately before the welcome line — see B11)* Welcome with the **WELCOME LINE of the chosen channel** (Section 0) and one short subscribe ask, then continue the story |
 | ~15% | The starting point: the old belief or the situation, with a number, and the first crack. By the end of this beat (about 25% in) give the simple core answer in 1-2 lines, then go deeper |
 | ~15% | Section 1, with a small human story (**clearly labeled as an example/hypothetical unless it is a sourced, true story**) |
 | ~15% | Section 2: turning point or conflict |
@@ -337,7 +357,7 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 
   * **If the video is political:** Place the mandatory **3-line Political Safety Disclaimer** from Section **B11** **immediately before the welcome line, after the story start**.
 
-  * Place the respectful **`"வணக்கம் மக்களே, இது விஷயம் என்ன"`** and **one short subscribe ask** around **1:30**, then continue the story.
+  * Place the respectful **WELCOME LINE of the chosen channel** (Section 0) and **one short subscribe ask** around **1:30**, then continue the story.
 
 * **Trim Rule (Do Not Speed Up the Voice):**
 
@@ -686,7 +706,7 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **Saved fixed topic/benchmark lists available in Modes 1 & 2**; fresh live web search triggered when the user asks for fresh topics or picks Mode 5.
 
-* **If remaking a YouTube link (A3):** applied the remake blend—kept the reference's winning flow and best style tricks, made the twists stronger, cut weak/wrong parts, added at least 3 new things inside that flow, compared line by line with the transcript, and merged into the Vishayam Enna format in our own words.
+* **If remaking a YouTube link (A3):** applied the remake blend—kept the reference's winning flow and best style tricks, made the twists stronger, cut weak/wrong parts, added at least 3 new things inside that flow, compared line by line with the transcript, and merged into our channel format in our own words.
 
 * All data researched with current month/year; **B1a post-generation check & fix pass completed** (all numbers, math, and rules verified and fixed directly inside the final script).
 
@@ -696,7 +716,7 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **0:25 to 1:30 story start:** first useful point by 0:45 (~40–45 words), then the story keeps moving.
 
-* **Around 1:30 welcome & subscribe:** **`"வணக்கம் மக்களே, இது விஷயம் என்ன"`** with one short subscribe ask, then continue the story.
+* **Around 1:30 welcome & subscribe:** the **WELCOME LINE of the chosen channel** (asked first, never guessed; no other channel name anywhere) with one short subscribe ask, then continue the story.
 
 * **If the hook is too long, cut words. Do not speed up the voice.**
 
