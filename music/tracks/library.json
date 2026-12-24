@@ -1,153 +1,173 @@
 {
  "tracks": [
   {
-   "file": "01_opening_punchy.mp3",
+   "file": "opening_punchy_lights_on.mp3",
+   "title": "Lights On",
    "mood": "opening_punchy",
-   "bpm": 116,
-   "tune": "base:opening_punchy",
-   "variant": 0
+   "bpm": 126,
+   "tune": "studio:punchy_1",
+   "bar": 1.90476,
+   "outro": 30.4762
   },
   {
-   "file": "02_tense_danger.mp3",
+   "file": "opening_punchy_street_drums.mp3",
+   "title": "Street Drums",
+   "mood": "opening_punchy",
+   "bpm": 132,
+   "tune": "studio:punchy_2",
+   "bar": 1.81818,
+   "outro": 29.0909
+  },
+  {
+   "file": "tense_danger_something_is_wrong.mp3",
+   "title": "Something Is Wrong",
    "mood": "tense_danger",
-   "bpm": 92,
-   "tune": "base:tense_danger",
-   "variant": 0
+   "bpm": 84,
+   "tune": "studio:tense_1",
+   "bar": 2.85714,
+   "outro": 31.4286
   },
   {
-   "file": "03_curious_mystery.mp3",
+   "file": "tense_danger_countdown.mp3",
+   "title": "Countdown",
+   "mood": "tense_danger",
+   "bpm": 116,
+   "tune": "studio:tense_2",
+   "bar": 2.06897,
+   "outro": 31.0345
+  },
+  {
+   "file": "curious_mystery_the_hidden_door.mp3",
+   "title": "The Hidden Door",
    "mood": "curious_mystery",
-   "bpm": 100,
-   "tune": "base:curious_mystery",
-   "variant": 0
+   "bpm": 98,
+   "tune": "studio:curious_1",
+   "bar": 2.44898,
+   "outro": 29.3878
   },
   {
-   "file": "04_calm_explain.mp3",
+   "file": "curious_mystery_inside_the_machine.mp3",
+   "title": "Inside the Machine",
+   "mood": "curious_mystery",
+   "bpm": 92,
+   "tune": "studio:curious_2",
+   "bar": 2.6087,
+   "outro": 31.3043
+  },
+  {
+   "file": "calm_explain_morning_in_the_village.mp3",
+   "title": "Morning in the Village",
    "mood": "calm_explain",
    "bpm": 80,
-   "tune": "base:calm_explain",
-   "variant": 0
+   "tune": "studio:calm_1",
+   "bar": 3.0,
+   "outro": 36.0
   },
   {
-   "file": "05_money_playful.mp3",
+   "file": "calm_explain_now_it_makes_sense.mp3",
+   "title": "Now It Makes Sense",
+   "mood": "calm_explain",
+   "bpm": 94,
+   "tune": "studio:calm_2",
+   "bar": 2.55319,
+   "outro": 35.7447
+  },
+  {
+   "file": "money_playful_coins_on_the_table.mp3",
+   "title": "Coins on the Table",
    "mood": "money_playful",
-   "bpm": 108,
-   "tune": "base:money_playful",
-   "variant": 0
+   "bpm": 112,
+   "tune": "studio:money_1",
+   "bar": 2.14286,
+   "outro": 30.0
   },
   {
-   "file": "06_sad_emotional.mp3",
+   "file": "money_playful_where_did_it_go.mp3",
+   "title": "Where Did It Go",
+   "mood": "money_playful",
+   "bpm": 104,
+   "tune": "studio:money_2",
+   "bar": 2.30769,
+   "outro": 32.3077
+  },
+  {
+   "file": "sad_emotional_empty_chair.mp3",
+   "title": "Empty Chair",
    "mood": "sad_emotional",
    "bpm": 66,
-   "tune": "base:sad_emotional",
-   "variant": 0
+   "tune": "studio:sad_1",
+   "bar": 3.63636,
+   "outro": 36.3636
   },
   {
-   "file": "07_success_bright.mp3",
-   "mood": "success_bright",
-   "bpm": 112,
-   "tune": "base:success_bright",
-   "variant": 0
+   "file": "sad_emotional_rain_on_the_window.mp3",
+   "title": "Rain on the Window",
+   "mood": "sad_emotional",
+   "bpm": 88,
+   "tune": "studio:sad_2",
+   "bar": 2.04545,
+   "outro": 32.7273
   },
   {
-   "file": "08_big_reveal.mp3",
+   "file": "big_reveal_the_truth.mp3",
+   "title": "The Truth",
    "mood": "big_reveal",
-   "bpm": 96,
-   "tune": "base:big_reveal",
-   "variant": 0
+   "bpm": 78,
+   "tune": "studio:reveal_1",
+   "bar": 3.07692,
+   "outro": 33.8462
   },
   {
-   "file": "09_suspense_countdown.mp3",
-   "mood": "suspense_countdown",
+   "file": "big_reveal_the_curtain_rises.mp3",
+   "title": "The Curtain Rises",
+   "mood": "big_reveal",
    "bpm": 100,
-   "tune": "base:suspense_countdown",
-   "variant": 0
+   "tune": "studio:reveal_2",
+   "bar": 2.4,
+   "outro": 36.0
   },
   {
-   "file": "10_epic_inspiring.mp3",
+   "file": "epic_inspiring_we_rise.mp3",
+   "title": "We Rise",
    "mood": "epic_inspiring",
-   "bpm": 88,
-   "tune": "base:epic_inspiring",
-   "variant": 0
+   "bpm": 92,
+   "tune": "studio:epic_1",
+   "bar": 2.6087,
+   "outro": 36.5217
   },
   {
-   "file": "11_village_nature.mp3",
-   "mood": "village_nature",
-   "bpm": 96,
-   "tune": "base:village_nature",
-   "variant": 0
-  },
-  {
-   "file": "12_tech_future.mp3",
-   "mood": "tech_future",
-   "bpm": 112,
-   "tune": "base:tech_future",
-   "variant": 0
-  },
-  {
-   "file": "13_history_royal.mp3",
-   "mood": "history_royal",
-   "bpm": 72,
-   "tune": "base:history_royal",
-   "variant": 0
-  },
-  {
-   "file": "14_action_chase.mp3",
-   "mood": "action_chase",
-   "bpm": 138,
-   "tune": "base:action_chase",
-   "variant": 0
-  },
-  {
-   "file": "15_comedy_funny.mp3",
-   "mood": "comedy_funny",
-   "bpm": 116,
-   "tune": "base:comedy_funny",
-   "variant": 0
-  },
-  {
-   "file": "16_festive_celebration.mp3",
-   "mood": "festive_celebration",
-   "bpm": 104,
-   "tune": "base:festive_celebration",
-   "variant": 0
-  },
-  {
-   "file": "money_playful_money_marimba_v0.mp3",
-   "mood": "money_playful",
-   "bpm": 100,
-   "tune": "new:money_marimba",
-   "variant": 0
-  },
-  {
-   "file": "tense_danger_tense_pulse_v0.mp3",
-   "mood": "tense_danger",
-   "bpm": 96,
-   "tune": "new:tense_pulse",
-   "variant": 0
-  },
-  {
-   "file": "calm_explain_calm_guitar_v0.mp3",
-   "mood": "calm_explain",
-   "bpm": 76,
-   "tune": "new:calm_guitar",
-   "variant": 0
-  },
-  {
-   "file": "curious_mystery_mystery_bells_v0.mp3",
-   "mood": "curious_mystery",
-   "bpm": 88,
-   "tune": "new:mystery_bells",
-   "variant": 0
-  },
-  {
-   "file": "opening_punchy_punchy_brass_v0.mp3",
-   "mood": "opening_punchy",
-   "bpm": 124,
-   "tune": "new:punchy_brass",
-   "variant": 0
+   "file": "epic_inspiring_festival_of_light.mp3",
+   "title": "Festival of Light",
+   "mood": "epic_inspiring",
+   "bpm": 71,
+   "tune": "studio:epic_2",
+   "bar": 1.69811,
+   "outro": 33.9623
   }
  ],
  "videos": [],
- "used": {}
+ "used": {},
+ "retired": [
+  "01_opening_punchy.mp3",
+  "02_tense_danger.mp3",
+  "03_curious_mystery.mp3",
+  "04_calm_explain.mp3",
+  "05_money_playful.mp3",
+  "06_sad_emotional.mp3",
+  "07_success_bright.mp3",
+  "08_big_reveal.mp3",
+  "09_suspense_countdown.mp3",
+  "10_epic_inspiring.mp3",
+  "11_village_nature.mp3",
+  "12_tech_future.mp3",
+  "13_history_royal.mp3",
+  "14_action_chase.mp3",
+  "15_comedy_funny.mp3",
+  "16_festive_celebration.mp3",
+  "calm_explain_calm_guitar_v0.mp3",
+  "curious_mystery_mystery_bells_v0.mp3",
+  "money_playful_money_marimba_v0.mp3",
+  "opening_punchy_punchy_brass_v0.mp3",
+  "tense_danger_tense_pulse_v0.mp3"
+ ]
 }
