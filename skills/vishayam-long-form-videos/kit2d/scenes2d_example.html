@@ -1,0 +1,123 @@
+<html><body style="margin:0;background:#000"><canvas id=c width=1068 height=588></canvas>
+<script type="importmap">{"imports":{"d3-geo":"./node_modules/d3-geo/dist/d3-geo.mjs","d3-array":"./node_modules/d3-array/dist/d3-array.mjs","internmap":"./node_modules/internmap/src/index.js"}}</script>
+<script type=module>
+import * as K from './kit2d.js';
+import * as MAP from './map2d.js';
+const cv=document.getElementById('c'), st=K.stage(cv), {ctx:c,W,H,cam,layer}=st;
+await MAP.load('./districts.json');
+const P=(t,a,b,e)=>K.prog(t,a,b,e);
+function world(t,m,o={}){ // shared 2.5D landscape: sky, 3 hill layers, back forest, ground
+  layer(0,()=>K.sky(c,W,H,m,t,o));
+  layer(.15,()=>K.hills(c,W,H*.62,60,m.hill[0],2,300));
+  layer(.3,()=>K.hills(c,W,H*.7,50,m.hill[1],5,220));
+  layer(.5,()=>{K.hills(c,W,H*.76,30,m.hill[2],8,180);K.forestBand(c,W,H*.78,70,m,3,22,t*.6)});
+  layer(1,()=>{K.ground(c,W,H,H*.8,m);K.grass(c,-W,W*2,H*.82,m,4,t,260)});
+}
+
+// mapThen: map zooms to a place, then a quick zoom-through crossfade into a 2D scene of that place.
+function mapThen(t,mapOpts,tSwitch,sceneFn){
+ if(t<tSwitch+.6){MAP.draw(c,W,H,Object.assign({},mapOpts,{t}));K.vignette(c,W,H,.35)}
+ if(t>=tSwitch){const k=P(t,tSwitch,tSwitch+.6,K.E.inOut);const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;
+  const saved=c.getImageData(0,0,W,H);c.save();c.globalAlpha=1;sceneFn(t-tSwitch);const scene=c.getImageData(0,0,W,H);c.restore();
+  if(k<1){c.putImageData(saved,0,0);const z=1+(1-k)*.35;tmp.getContext('2d').putImageData(scene,0,0);c.save();c.globalAlpha=k;c.translate(W/2,H/2);c.scale(z,z);c.drawImage(tmp,-W/2,-H/2);c.restore();
+   c.fillStyle=`rgba(255,255,255,${.5*Math.sin(k*Math.PI)})`;c.fillRect(0,0,W,H)}}
+}
+function finish(t,m){K.tint(c,W,H,m);K.vignette(c,W,H,.4)}
+const SC={
+ mapToForest(t){mapThen(t,{views:[[0,{lon:80.2,lat:12.88,span:2.4}],[2.4,{lon:80.1,lat:12.88,span:.5}]],highlight:'Tamil Nadu',hiAt:0,hiLabel:false,
+   pins:[{name:'VANDALUR RESERVE FOREST',lon:80.082,lat:12.879,at:.5,col:[70,230,150],side:1}]},3.0,
+   u=>{cam.x=0;cam.y=0;cam.zoom=1;SC.traps(u+1)})},
+ mapToCity(t){mapThen(t,{views:[[0,{lon:79,lat:22,span:30}],[2.4,{lon:80.27,lat:13.08,span:.8}]],highlight:'Tamil Nadu',hiAt:1,hiLabel:false,
+   pins:[{name:'CHENNAI',lon:80.27,lat:13.08,at:2.0,col:[54,214,255],side:1}]},3.0,
+   u=>{cam.x=0;cam.y=0;cam.zoom=1;SC.homes(u+1)})},
+
+ flow3(t){c.fillStyle='#0b1230';c.fillRect(0,0,W,H);K.text(c,'3 BIG THINGS TODAY',W/2,60,42,K.UI.yl,P(t,0,.4),'center',16);
+  const N=[['ESCAPE','+ DAY 8'],['CAPTURE','PLAN'],['WHY SO','HARD?']].map(([a,b],i)=>({x:70+i*340,y:220,w:250,h:150,label:a,sub:b,col:[K.UI.cy,K.UI.mg,K.UI.yl][i],fs:34}));
+  K.flow(c,{nodes:N,edges:[[0,1],[1,2]],t,t0:.3,step:1.1})},
+ densebush(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,0],[7,90]]);cam.zoom=K.key(t,[[0,1],[7,1.08]]);world(t,m);
+  layer(1,()=>{const tx=K.key(t,[[0,200],[2.4,560]]);K.tiger(c,tx,H*.9,190,{ph:t*7,gait:t<2.4?1:0,look:t>2.4?-.4:0});});
+  layer(1.05,()=>{for(let i=0;i<16;i++)K.bush(c,-40+i*80,H*.95,95,m,70+i)});
+  layer(1.35,()=>{K.bush(c,-60,H*1.03,130,m,91);K.bush(c,1160,H*1.04,130,m,92)});finish(t,m);
+  K.callout(c,W*.52,H*.72,W*.3,H*.16,'THICK THORNY BUSH',t,2.6,K.UI.yl);
+  if(t>3.2){const k=P(t,3.2,3.6,K.E.back);K.clock(c,W*.82,H*.24,70*k,P(t,3.6,6.5,K.E.linear),'15-20');K.text(c,'MIN DART TIME',W*.82,H*.24+100,22,K.UI.rd,k)}},
+ noshot(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,0],[7,60]]);world(t,m);
+  layer(1,()=>{K.tiger(c,860,H*.9,200,{gait:0,face:-1,look:Math.sin(t)*.4});for(let i=0;i<7;i++)K.bush(c,520+i*70,H*.95,90,m,100+i);K.person(c,150,H*.93,170,{pose:'aim',col:[78,96,58]});
+   const k=P(t,.6,1.8,K.E.linear);c.strokeStyle='rgba(255,216,74,.95)';c.lineWidth=4;c.setLineDash([12,10]);c.beginPath();c.moveTo(250,H*.93-150);c.lineTo(K.lerp(250,820,k),K.lerp(H*.93-150,H*.78,k));c.stroke();c.setLineDash([]);
+   K.xMark(c,560,H*.8,30,P(t,1.9,2.3,K.E.linear))});
+  finish(t,m);K.text(c,'BUSHES BLOCK THE LINE OF SIGHT',W/2,46,30,K.UI.yl,P(t,2.2,2.6),'center',14)},
+ traps(t){const m=K.MOOD.night;cam.x=K.key(t,[[0,0],[8,140]]);world(t,m,{sunX:W*.2,sunY:H*.16});
+  layer(1,()=>{K.path(c,[[-200,H*.93],[400,H*.9],[900,H*.94],[1400,H*.91]],60,[60,52,44]);c.fillStyle='rgba(70,140,230,.8)';c.beginPath();c.ellipse(820,H*.97,180,26,0,0,7);c.fill();
+   const tx=K.key(t,[[0,-150],[8,1100,K.E.linear]]);K.tiger(c,tx,H*.92,170,{ph:t*7,gait:1});
+   [[200,0],[560,1],[980,2]].forEach(([x,i])=>{c.fillStyle='#5a3d26';c.fillRect(x-8,H*.62,16,H*.3);const fl=Math.abs(tx-x)<120?1:0;K.camtrap(c,x,H*.7,70,fl)})});
+  finish(t,m);K.text(c,'CAMERA TRAPS ON PATHS + WATER SPOTS',W/2,46,28,K.UI.yl,P(t,.4,.8),'center',14)},
+ towers(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,0],[8,120]]);cam.zoom=K.key(t,[[0,1.1],[8,1]]);world(t,m);
+  layer(1,()=>{K.tower(c,260,H*.86,150);K.person(c,262,H*.86-275,95,{pose:'binoc',col:[78,96,58]});
+   c.save();c.globalCompositeOperation='lighter';const a=-.15+.25*Math.sin(t*.6);c.fillStyle='rgba(255,240,150,.16)';c.beginPath();c.moveTo(285,H*.86-290);c.lineTo(285+900*Math.cos(a-.08),H*.86-290+900*Math.sin(a-.08)+200);c.lineTo(285+900*Math.cos(a+.08),H*.86-290+900*Math.sin(a+.08)+260);c.fill();c.restore();
+   K.tiger(c,900,H*.9,160,{gait:0,face:-1});K.bush(c,950,H*.95,80,m,120)});
+  finish(t,m);K.text(c,'WATCH TOWERS: EYES FROM ABOVE',W/2,46,30,K.UI.yl,P(t,.4,.8),'center',14)},
+ bushrun(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,0],[1.4,0],[4,220]]);world(t,m);
+  const run=P(t,1.3,3.6,K.E.in);layer(1,()=>{K.tiger(c,K.lerp(380,1150,run),H*.9,210,{ph:t*11,gait:t>1.3?2:0,look:t<1.3?-.3:0});});
+  layer(1.05,()=>{for(let i=0;i<8;i++)K.bush(c,880+i*90,H*.95,110,m,140+i)});
+  const dk=P(t,.1,1.2,K.E.linear);if(t<1.25)K.dart(c,K.lerp(-40,W*.42,dk),H*.66,90,0);if(t>1.2&&t<1.6){c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(W*.44,H*.66,60*P(t,1.2,1.6),0,7);c.fill()}
+  finish(t,m);K.text(c,'DART HIT. TIGER RAN INTO THE BUSH',W/2,46,30,K.UI.yl,P(t,1.8,2.2),'center',14)},
+ fog(t){const m=K.MOOD.fog;cam.x=K.key(t,[[0,0],[8,80]]);world(t,m);
+  layer(1,()=>{K.tiger(c,K.key(t,[[0,520],[8,640]]),H*.9,190,{ph:t*5,gait:1});K.person(c,150,H*.93,160,{pose:'aim',col:[78,96,58]})});
+  const f=P(t,.5,3.5);for(let i=0;i<3;i++)K.fogBand(c,W,H*(.55+i*.15),H*.3,.32*f,t+i);finish(t,m);
+  K.card(c,40,40,360,70,K.UI.cy);c.fillStyle='rgba(255,255,255,.15)';c.fillRect(60,62,320,26);c.fillStyle=f>.5?'#ff5064':'#46e696';c.fillRect(60,62,320*(1-.8*f),26);K.text(c,'VISIBILITY',220,130,22,[40,50,80]);
+  K.text(c,'FOG = NO SAFE DART AIM',W/2,H-50,30,K.UI.rd,P(t,3,3.4),'center',14)},
+ nogo(t){const m=K.MOOD.day;cam.x=K.key(t,[[0,0],[8,100]]);world(t,m);
+  layer(1,()=>{for(let i=0;i<9;i++)K.person(c,560+i*55,H*.93,140,{pose:i%3?'stand':'point',col:[[200,80,80],[80,110,200],[230,170,60]][i%3],face:-1,skin:[160,110,80]});
+   K.xMark(c,780,H*.62,70,P(t,1.8,2.3,K.E.linear))});
+  layer(1.35,()=>{K.bush(c,-60,H*1.03,130,m,150)});finish(t,m);K.text(c,'NO CROWDS AT THE FOREST EDGE',W/2,46,30,K.UI.rd,P(t,.5,.9),'center',14)},
+ forward(t){c.fillStyle='#0b1230';c.fillRect(0,0,W,H);const px=360,py=30;c.fillStyle='#14161e';c.beginPath();c.roundRect(px,py,340,528,40);c.fill();c.fillStyle='#e6ece4';c.beginPath();c.roundRect(px+16,py+44,308,440,18);c.fill();
+  ['OLD VIDEO: TIGER ON ROAD!!','FORWARD TO EVERYONE!!','UNVERIFIED NEWS'].forEach((msg,i)=>{const k=P(t,.4+i*.6,.8+i*.6,K.E.back);if(k<=0)return;const y=py+80+i*130;c.fillStyle='#cdf5c0';c.beginPath();c.roundRect(px+36,y,268*k,86,16);c.fill();if(k>.6){c.fillStyle='#333';c.font='bold 17px Arial';c.textAlign='center';c.fillText(msg,px+170,y+48)}K.xMark(c,px+170,y+43,40,P(t,2.6+i*.3,3+i*.3,K.E.linear))});
+  K.card(c,740,200,300,150,K.UI.gr,P(t,3.8,4.3));K.text(c,'CHECK FIRST',890,250,32,K.UI.gr,P(t,4,4.4));K.text(c,'SHARE ONLY OFFICIAL',890,300,20,K.UI.wh,P(t,4.1,4.5))},
+ mapDec5(t){MAP.draw(c,W,H,{t,views:[[0,{lon:79,lat:22,span:30}],[1.6,{lon:79,lat:22,span:30}],[4.2,{lon:80.05,lat:12.85,span:1.6}]],highlight:'Tamil Nadu',hiAt:2.6,hiLabel:false,
+  pins:[{name:'CHENNAI',lon:80.27,lat:13.08,at:4.2,col:[54,214,255],side:1},{name:'VANDALUR RESCUE CENTRE',lon:80.082,lat:12.879,at:4.6,col:[255,80,100],side:-1}],title:'DEC 5, 2026: ESCAPE AT DAWN'});K.vignette(c,W,H,.35)},
+ mapClosed(t){MAP.draw(c,W,H,{t,views:[[0,{lon:80.05,lat:12.85,span:1.6}],[3,{lon:80.03,lat:12.8,span:1.2}]],highlight:'Tamil Nadu',hiAt:0,hiLabel:false,
+  pins:[{name:'ZOO CLOSED',lon:80.082,lat:12.879,at:.4,col:[255,80,100],side:1},{name:'CHENGALPATTU: SCHOOLS SHUT',lon:79.989,lat:12.682,at:1.6,col:[255,216,74],side:1}],title:'PARK CLOSED. SCHOOLS SHUT.'});K.vignette(c,W,H,.35)},
+ mapReserve(t){MAP.draw(c,W,H,{t,views:[[0,{lon:80.2,lat:12.88,span:2.4}],[4,{lon:80.22,lat:12.88,span:.9}]],highlight:'Tamil Nadu',hiAt:0,hiLabel:false,
+  pins:[{name:'T37: INSIDE THE RESERVE',lon:80.082,lat:12.879,at:.8,col:[70,230,150],side:1}],title:'HEALTHY. ACTIVE. NOT OUT.'});K.vignette(c,W,H,.35)},
+
+ escape(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,-60],[8,260]]);cam.zoom=K.key(t,[[0,1],[8,1.12]]);world(t,m);
+  layer(.5,()=>K.rays(c,W,H,W*.8,.07));
+  layer(1,()=>{K.fence(c,-200,260,H*.86,120,1);K.fence(c,420,700,H*.86,120,1);
+   const tx=K.key(t,[[0,40],[1.2,120],[7.5,980,K.E.linear]]);K.tiger(c,tx,H*.9,220,{ph:t*7,gait:t>1?1:.2,look:t<1?-.6:0});
+   K.bush(c,820,H*.9,70,m,7);K.bush(c,1150,H*.92,80,m,9)});
+  layer(1.35,()=>{K.bush(c,-80,H*1.02,120,m,11);K.bush(c,1250,H*1.03,130,m,12)});
+  finish(t,m);K.callout(c,W*.36,H*.6,W*.36,H*.18,'DEC 5: GATE TO THE FOREST',t,1.5)},
+ kumki(t){const m=K.MOOD.day;cam.x=K.key(t,[[0,0],[8,180]]);world(t,m);
+  layer(1,()=>{for(let i=0;i<6;i++)K.bush(c,780+i*70,H*.93,75,m,20+i);K.tiger(c,900,H*.9,200,{gait:0,face:-1,look:Math.sin(t)*.5});for(let i=0;i<5;i++)K.bush(c,800+i*80,H*.97,70,m,40+i);
+   K.elephant(c,K.key(t,[[0,180],[8,420]]),H*.92,330,{ph:t*4,gait:1,rider:true,riderPose:t>3?'aim':'sit'})});
+  finish(t,m);K.callout(c,W*.42,H*.35,W*.5,H*.12,'HIGH VIEW = CLEAR DART ANGLE',t,3.2)},
+ drone(t){const m=K.MOOD.night;cam.x=0;cam.zoom=K.key(t,[[0,1.05],[8,1]]);world(t,m,{sunX:W*.2,sunY:H*.16});
+  layer(1,()=>{K.heat(c,560,H*.86,90,.35+.3*Math.abs(Math.sin(t*3)));K.tiger(c,560,H*.9,170,{gait:0,face:-1})});
+  layer(1.1,()=>{for(let i=0;i<14;i++)K.tree(c,-60+i*90,H*.98,110,m,60+i,Math.sin(t+i))});
+  const dx=K.key(t,[[0,-80],[6,W*.62]]),dy=H*.14;c.save();c.globalCompositeOperation='lighter';const g=c.createLinearGradient(0,dy,0,H*.6);g.addColorStop(0,'rgba(255,150,60,.35)');g.addColorStop(1,'rgba(255,150,60,0)');c.fillStyle=g;c.beginPath();c.moveTo(dx-12,dy+14);c.lineTo(dx+12,dy+14);c.lineTo(dx+150,H*.58);c.lineTo(dx-150,H*.58);c.fill();c.restore();
+  K.drone(c,dx,dy,170,t);for(let i=0;i<3;i++)K.xMark(c,dx-80+i*80,H*.5,20,P(t,2.4+i*.2,2.8+i*.2,K.E.linear));
+  finish(t,m);K.text(c,'HEAT SIGNAL BLOCKED BY LEAVES',W/2,H*.08+10,30,K.UI.yl,P(t,3,3.4))},
+ quiet(t){const m=K.MOOD.dawn;cam.x=K.key(t,[[0,0],[8,120]]);world(t,m);
+  layer(1,()=>{K.tiger(c,900,H*.9,210,{lie:1,look:Math.sin(t*.7)*.4});for(let i=0;i<2;i++)K.person(c,K.key(t,[[0,150+i*70],[8,330+i*70]]),H*.92,150,{ph:t*3.2+i,gait:1,pose:i?'hush':'walk',col:[78,96,58]});
+   K.soundWaves(c,350,H*.72,t,[120,230,160],2,60,0,.7)});
+  layer(1.35,()=>{K.bush(c,-60,H*1.02,120,m,31);K.bush(c,1150,H*1.03,120,m,32)});
+  finish(t,m);K.callout(c,W*.33,H*.55,W*.3,H*.16,'SMALL TEAM. NO NOISE.',t,1.2,K.UI.gr)},
+ homes(t){const m=K.MOOD.dusk;cam.x=K.key(t,[[0,0],[8,160]]);world(t,m,{sunX:W*.1,sunY:H*.45});
+  layer(1,()=>{K.path(c,[[-300,H*.95],[1400,H*.95]],40,[70,70,78]);for(let i=0;i<5;i++)K.house(c,700+i*120,H*.86,110,1);K.jeep(c,K.key(t,[[0,1300],[8,900]]),H*.97,200,t,{face:-1,siren:true});
+   K.soundWaves(c,900,H*.8,t,[255,90,110],3,200,Math.PI,1.0);K.tiger(c,K.key(t,[[0,380],[4,300]]),H*.88,180,{ph:t*8,gait:t<4?1.6:0,face:-1})});
+  finish(t,m);K.text(c,'NOISE + LIGHT CAN PUSH IT TOWARD HOMES',W/2,46,30,K.UI.yl,P(t,1,1.4),'center',14)},
+ flow4(t){c.fillStyle='#0b1230';c.fillRect(0,0,W,H);K.text(c,'4 STRATEGIES',W/2,56,44,K.UI.yl,P(t,0,.4),'center',16);
+  const N=[['QUIET','SMALL TEAM'],['SEAL','THE EDGES'],['NIGHT','FOCUS'],['BAIT','CAGES']].map(([a,b],i)=>({x:40+i*258,y:230,w:210,h:130,label:a,sub:b,col:[K.UI.cy,K.UI.mg,K.UI.yl,K.UI.gr][i]}));
+  K.flow(c,{nodes:N,edges:[[0,1],[1,2],[2,3]],t,t0:.4,step:.9});K.counter(c,W/2,470,7,t,4,1.2,64,K.UI.gr,' VETS READY')},
+ stat6(t){c.fillStyle='#0b1230';c.fillRect(0,0,W,H);K.counter(c,W*.28,H*.45,6,t,.3,2.2,190,K.UI.yl);K.text(c,'SIGHTINGS',W*.28,H*.7,40,K.UI.wh,P(t,.6,1));K.text(c,'FRI NIGHT TO SAT MORNING',W*.28,H*.8,22,K.UI.cy,P(t,.9,1.3));
+  for(let i=0;i<6;i++){const k=P(t,.4+i*.35,.7+i*.35,K.E.back);if(k<=0)continue;const x=W*.58+(i%3)*150,y=H*.32+Math.floor(i/3)*190;c.save();c.translate(x,y);c.scale(k,k);K.camtrap(c,0,0,90,Math.max(0,1-(t-(.6+i*.35))*2.5)*.35);c.restore()}},
+ mapTN(t){MAP.draw(c,W,H,{t,views:[[0,{lon:79,lat:22,span:34}],[2.2,{lon:79,lat:22,span:34}],[4.6,{lon:78.3,lat:11.6,span:8.5}]],highlight:'Tamil Nadu',hiAt:4.2,hiText:'Tamil Nadu',hiDy:40,
+  pins:[{name:'NILGIRIS',lon:76.70,lat:11.41,at:4.9,col:[255,216,74],side:-1},{name:'VANDALUR ZOO',lon:80.082,lat:12.879,at:7.0,col:[255,80,100],side:1}],
+  route:{from:[76.70,11.41],to:[80.082,12.879],t0:5.4,t1:7.2,walker:'tiger'}});K.vignette(c,W,H,.35)},
+ mapKumki(t){MAP.draw(c,W,H,{t,views:[[0,{lon:78.3,lat:11.9,span:8}],[1,{lon:78.3,lat:11.9,span:8}]],highlight:'Tamil Nadu',hiAt:0,hiText:'Tamil Nadu',hiDy:60,
+  pins:[{name:'MUDUMALAI (THEPPAKADU)',lon:76.583,lat:11.580,at:.4,col:[255,216,74],side:1},{name:'VANDALUR',lon:80.082,lat:12.879,at:3.2,col:[255,80,100],side:-1}],
+  route:{from:[76.583,11.580],to:[80.082,12.879],t0:.9,t1:3.4,walker:'elephant'},title:'KUMKIS GIRI + BOMMAN BROUGHT IN'});K.vignette(c,W,H,.35)},
+};
+let CUR;window.setup=n=>{CUR=SC[n];return true};
+window.draw=t=>{cam.x=0;cam.y=0;cam.zoom=1;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);CUR(t);return cv.toDataURL('image/jpeg',.9)};
+window.ready=true;
+</script></body></html>

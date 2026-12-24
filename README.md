@@ -8,3 +8,6 @@
   - `tracks/*.mp3` - 21 tracks in 16 moods
   - `tracks/library.json` - mood, speed, tune and use record of each track
   - `composers/*.py` - tunes for composing new tracks
+- `skills/` - copies of the skills
+  - `vishayam-long-form-videos/` - the full long-form video skill
+  - `vishayam-characters/SKILL.md`, `vishayam-music/SKILL.md` - instructions only; their files are in `characters/` and `music/` above

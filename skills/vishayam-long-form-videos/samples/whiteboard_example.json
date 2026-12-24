@@ -1,0 +1,167 @@
+{
+ "name": "wb_example",
+ "board": "green",
+ "seconds": 6.5,
+ "note": "EXAMPLE NUMBERS",
+ "items": [
+  {
+   "type": "text",
+   "text": "DAILY COSTS",
+   "x": 660,
+   "y": 80,
+   "size": 110,
+   "color": "yellow",
+   "at": 0.2,
+   "dur": 0.7
+  },
+  {
+   "type": "draw",
+   "icon": "milkcan",
+   "x": 230,
+   "y": 285,
+   "color": "cyan",
+   "at": 1.0,
+   "dur": 0.35,
+   "scale": 0.9
+  },
+  {
+   "type": "text",
+   "text": "MILK",
+   "x": 420,
+   "y": 270,
+   "size": 90,
+   "color": "chalk",
+   "at": 1.35,
+   "dur": 0.35
+  },
+  {
+   "type": "text",
+   "text": "₹1,200",
+   "x": 1200,
+   "y": 270,
+   "size": 90,
+   "color": "chalk",
+   "at": 1.7,
+   "dur": 0.2
+  },
+  {
+   "type": "draw",
+   "icon": "cup",
+   "x": 230,
+   "y": 415,
+   "color": "cyan",
+   "at": 1.9,
+   "dur": 0.35,
+   "scale": 0.9
+  },
+  {
+   "type": "text",
+   "text": "TEA + SUGAR",
+   "x": 420,
+   "y": 400,
+   "size": 90,
+   "color": "chalk",
+   "at": 2.25,
+   "dur": 0.35
+  },
+  {
+   "type": "text",
+   "text": "₹500",
+   "x": 1200,
+   "y": 400,
+   "size": 90,
+   "color": "chalk",
+   "at": 2.5999999999999996,
+   "dur": 0.2
+  },
+  {
+   "type": "draw",
+   "icon": "cylinder",
+   "x": 230,
+   "y": 545,
+   "color": "cyan",
+   "at": 2.8,
+   "dur": 0.35,
+   "scale": 0.9
+  },
+  {
+   "type": "text",
+   "text": "GAS",
+   "x": 420,
+   "y": 530,
+   "size": 90,
+   "color": "chalk",
+   "at": 3.15,
+   "dur": 0.35
+  },
+  {
+   "type": "text",
+   "text": "₹350",
+   "x": 1200,
+   "y": 530,
+   "size": 90,
+   "color": "chalk",
+   "at": 3.5,
+   "dur": 0.2
+  },
+  {
+   "type": "draw",
+   "icon": "house",
+   "x": 230,
+   "y": 675,
+   "color": "yellow",
+   "at": 3.7,
+   "dur": 0.35,
+   "scale": 0.9
+  },
+  {
+   "type": "text",
+   "text": "RENT",
+   "x": 420,
+   "y": 660,
+   "size": 90,
+   "color": "chalk",
+   "at": 4.05,
+   "dur": 0.35
+  },
+  {
+   "type": "text",
+   "text": "₹400",
+   "x": 1200,
+   "y": 660,
+   "size": 90,
+   "color": "chalk",
+   "at": 4.4,
+   "dur": 0.2
+  },
+  {
+   "type": "underline",
+   "x": 400,
+   "y": 825,
+   "w": 1120,
+   "color": "chalk",
+   "at": 4.6,
+   "dur": 0.3
+  },
+  {
+   "type": "text",
+   "text": "TOTAL",
+   "x": 420,
+   "y": 850,
+   "size": 110,
+   "color": "pink",
+   "at": 4.95,
+   "dur": 0.4
+  },
+  {
+   "type": "text",
+   "text": "₹2,450",
+   "x": 1150,
+   "y": 850,
+   "size": 110,
+   "color": "pink",
+   "at": 5.35,
+   "dur": 0.5
+  }
+ ]
+}

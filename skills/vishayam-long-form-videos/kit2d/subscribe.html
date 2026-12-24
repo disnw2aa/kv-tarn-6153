@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AN;src:url(anton.ttf)}body{margin:0;background:#000}</style></head><body>
+<canvas id="cv"></canvas>
+<script src="hand.js"></script>
+<script>
+// Hanging signboard subscribe card for EVERY channel, Vishayam Enna too: name only, no channel picture, no logo, no phone page.
+// Timing (welcome: tap 2.3 s, bell 3.55 s; ending: 1.7 s, 2.95 s), so tools/subscribe_sfx.py fits.
+// The name comes from window.CHANNEL (clip_render.py fills it from the CHANNEL environment variable).
+const W=1068,H=588,cv=document.getElementById('cv');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+let MODE='subscribe';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,b)=>cl((t-a)/(b-a)),out=k=>1-Math.pow(1-k,3),back=k=>1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);
+const FONT=s=>`700 ${s}px AN, 'Noto Sans Tamil', sans-serif`,LFONT=s=>FONT(s).replace('700','400');
+const INK='#8e1b1b',CREAM='#fff1cf',GOLD='#ffc83d',WOOD='#5b2c17';
+const font=(s,z)=>/[\u0B80-\u0BFF]/.test(s)?FONT(z):LFONT(z);
+function txt(s,x,y,z,col,a=1){c.save();c.globalAlpha*=a;c.font=font(s,z);c.textAlign='center';c.textBaseline='alphabetic';
+ const m=c.measureText(s);c.fillStyle=col;c.fillText(s,x,y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);c.restore()}
+const wid=(s,z)=>{c.font=font(s,z);return c.measureText(s).width};
+function layout(name){ // one line if it stays big, else the most even two-line split
+ const fit=(ls,mx)=>Math.min(mx,...ls.map(l=>mx*770/wid(l,mx)));let L=[name],z=fit(L,124);const w=name.split(' ');
+ if(z<84&&w.length>1){let b=null;for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],q=fit(l,84);if(!b||q>b.q+.01||(Math.abs(q-b.q)<.01&&Math.max(...l.map(s=>wid(s,q)))<b.m))b={l,q,m:Math.max(...l.map(s=>wid(s,q)))}}
+  if(b.q>z){L=b.l;z=b.q}}
+ return{L,z,w:Math.max(480,...L.map(l=>wid(l,z)+150))}}
+function chain(x0,y0,x1,y1){const n=Math.max(1,Math.round(Math.hypot(x1-x0,y1-y0)/15));for(let i=0;i<n;i++){const k=(i+.5)/n;c.save();c.translate(x0+(x1-x0)*k,y0+(y1-y0)*k);c.rotate(Math.atan2(y1-y0,x1-x0));
+ c.strokeStyle='#d9a441';c.lineWidth=3.2;c.beginPath();c.ellipse(0,0,9,i%2?2:5,0,0,7);c.stroke();c.restore()}}
+function bell(on,sw){c.save();c.rotate(sw);c.scale(2.6,2.6);c.fillStyle=c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(-8,5);c.lineTo(8,5);c.lineTo(6.5,1);c.lineTo(6.5,-4);c.quadraticCurveTo(6.5,-10,0,-10.5);c.quadraticCurveTo(-6.5,-10,-6.5,-4);c.lineTo(-6.5,1);c.closePath();on?c.fill():c.stroke();
+ c.beginPath();c.arc(0,8,2.3,0,7);on?c.fill():c.stroke();c.restore()}
+const seg=s=>[...new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(s)].map(x=>x.segment);
+function scene(t,end){
+ const tap1=end?1.7:2.3,tap2=tap1+1.25,on=t>tap1,bon=t>tap2;
+ // wall, planks, warm lamp light
+ c.fillStyle='#0f5a5c';c.fillRect(0,0,W,H);
+ for(let i=0;i<9;i++){c.fillStyle=i%2?'#0d5254':'#11605f';c.fillRect(0,i*68,W,66);c.fillStyle='rgba(0,0,0,.22)';c.fillRect(0,i*68+66,W,2)}
+ const fl=.9+.05*Math.sin(t*2.1),g=c.createRadialGradient(W/2,120,20,W/2,190,640);g.addColorStop(0,`rgba(255,214,120,${.5*fl})`);g.addColorStop(.55,'rgba(255,190,90,.1)');g.addColorStop(1,'rgba(0,10,20,.62)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const name=(window.CHANNEL||'Vishayam Enna').toUpperCase(),{L,z,w}=layout(name);
+ const bh=L.length>1?300:250,by=70,drop=back(P(t,0,.75)),oy=-340*(1-drop);
+ let sw=.045*Math.exp(-1.6*t)*Math.sin(t*5.2)+.006*Math.sin(t*1.7);for(const q of [tap1,tap2])if(t>q)sw+=.012*Math.exp(-3*(t-q))*Math.sin((t-q)*9);
+ c.save();c.translate(W/2,-160);c.rotate(sw);c.translate(-W/2,160+oy);
+ const x0=W/2-w/2;chain(x0+60,-60,x0+60,by+8);chain(x0+w-60,-60,x0+w-60,by+8);
+ // board
+ const rr=(x,y,ww,hh,r,f)=>{c.beginPath();c.roundRect(x,y,ww,hh,r);c.fillStyle=f;c.fill()};
+ c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=26;c.shadowOffsetY=16;rr(x0,by,w,bh,20,WOOD);c.restore();
+ rr(x0+9,by+9,w-18,bh-18,13,CREAM);c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.roundRect(x0+18,by+18,w-36,bh-36,8);c.stroke();
+ for(const [sx,sy] of [[x0+32,by+32],[x0+w-32,by+32],[x0+32,by+bh-32],[x0+w-32,by+bh-32]]){c.fillStyle='#d9a441';c.beginPath();c.arc(sx,sy,5,0,7);c.fill()}
+ txt(end?'SUBSCRIBE TO':'WELCOME TO',W/2,by+53,34,'#0f5a5c',P(t,.4,.7));
+ // the name paints itself on, letter by letter
+ const gs=L.map(seg),tot=gs.flat().length;let gi=0;
+ const cy=L.length>1?[by+123,by+218]:[by+150];
+ L.forEach((l,li)=>{const f=font(l,z);c.font=f;const m=c.measureText(l),bx=W/2-m.width/2,base=cy[li]+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;let pre='';
+  for(const ch of gs[li]){const k=P(t,.6+.8*gi/tot,.6+.8*gi/tot+.22);gi++;const xx=bx+c.measureText(pre).width;pre+=ch;if(k<=0)continue;const cw=c.measureText(ch).width;
+   c.save();c.globalAlpha=k;c.translate(xx+cw/2,base-z*.4);const s=.6+.4*back(k);c.scale(s,s);c.fillStyle=INK;c.textAlign='left';c.textBaseline='alphabetic';c.fillText(ch,-cw/2,z*.4);c.restore();c.font=f}});
+ // subscribe plank and bell disc hang from the board
+ const a=back(P(t,.75,1.25)),py=by+bh+88-60*(1-a),bw=350,bhh=98,bxx=W/2-60,blx=bxx+bw/2+76;
+ if(t>.75){c.save();c.globalAlpha=P(t,.75,.95);
+  for(const x of [bxx-95,bxx+95,blx])chain(x,by+bh-4,x,py-46);
+  const pr=1-.07*Math.exp(-Math.pow((t-tap1)/.07,2));
+  c.save();c.translate(bxx,py);c.scale(pr,pr);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=16;c.shadowOffsetY=9;rr(-bw/2,-bhh/2,bw,bhh,16,on?'#2f7d46':'#e0262b');c.shadowColor='transparent';
+  c.strokeStyle='rgba(255,241,207,.85)';c.lineWidth=2.5;c.beginPath();c.roundRect(-bw/2+7,-bhh/2+7,bw-14,bhh-14,10);c.stroke();txt(on?'SUBSCRIBED':'SUBSCRIBE',on?-20:0,0,50,'#fff');
+  if(on){const k=P(t,tap1,tap1+.3);c.strokeStyle='#fff';c.lineWidth=6;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(110,1);c.lineTo(110+12*cl(k*2),1+12*cl(k*2));if(k>.5)c.lineTo(122+22*(k*2-1),13-29*(k*2-1));c.stroke()}c.restore();
+  c.save();c.translate(blx,py);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=16;c.shadowOffsetY=9;c.fillStyle=bon?GOLD:CREAM;c.beginPath();c.arc(0,0,49,0,7);c.fill();c.shadowColor='transparent';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.arc(0,0,41,0,7);c.stroke();
+  bell(bon,bon?.5*Math.sin((t-tap2)*22)*Math.exp(-(t-tap2)*3):0);c.restore();c.restore()}
+ c.restore();
+ for(const [q,x] of [[tap1,bxx],[tap2,blx]]){const k=P(t,q,q+.55);if(k>0&&k<1){c.save();c.globalAlpha=1-k;for(let i=0;i<12;i++){const an=i/12*6.283+.3,r=(x===bxx?0:58)+50*out(k);if(x===bxx){const sx=Math.cos(an),sy=Math.sin(an),e=1/Math.max(Math.abs(sx)/190,Math.abs(sy)/62)+34*out(k);c.strokeStyle=i%2?GOLD:CREAM;c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(x+e*sx,py+e*sy);c.lineTo(x+(e+16)*sx,py+(e+16)*sy);c.stroke();continue}c.strokeStyle=i%2?GOLD:CREAM;c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(x+r*Math.cos(an),py+r*Math.sin(an));c.lineTo(x+(r+16)*Math.cos(an),py+(r+16)*Math.sin(an));c.stroke()}c.restore()}}
+ // hand taps subscribe, then the bell, then leaves; it holds low so the words stay readable
+ const K=[[tap1-.9,W*.62,H+60],[tap1-.1,bxx+60,py+34],[tap1+.3,bxx+60,py+34],[tap2-.1,blx+4,py+16],[tap2+.35,blx+4,py+16],[tap2+1.1,W*.84,H+260]];
+ let hx=K[0][1],hy=K[0][2];for(let i=1;i<K.length;i++){const [t0,a0,b0]=K[i-1],[t1,a1,b1]=K[i];if(t>t0){const k=P(t,t0,t1),e=k*k*(3-2*k);hx=a0+(a1-a0)*e;hy=b0+(b1-b0)*e}}
+ if(t>tap1-.9){c.save();c.translate(hx,hy+2*Math.sin(t*3));c.scale(.72,.72);c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=14;drawHand(c);c.restore()}
+}
+window.setup=n=>{MODE=n};
+window.draw=t=>{scene(t,MODE==='subscribeEnd');return cv.toDataURL('image/jpeg',.94)};
+document.fonts.load('400 20px AN').then(()=>window.ready=true);
+</script></body></html>

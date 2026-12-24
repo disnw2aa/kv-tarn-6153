@@ -1,0 +1,26 @@
+NOTE (2026-12-20): the sheet sizes below (10 wide + 6 square) are only an example for a 2 minute story section. Always size the sheets to the section's minutes: pictures = section_seconds x picture_share / 5 (share 0.40 story, 0.30 money-math), split into sheets by that count. See SKILL.md 'Picture prompts'.
+
+SPACEX VIDEO - FIRST 2 MINUTES - GEMINI IMAGE PROMPTS (2 sheets)
+Generate each as ONE image. Highest quality setting. No text, no logos, no real people's faces in any picture.
+
+=== SHEET 1 - WIDE (10 pictures) ===
+Create ONE image on a pure white background: a grid of 2 columns x 5 rows = 10 separate WIDE landscape pictures (16:9 each), with clear white gaps between them, no text, no letters, no logos, no borders, no real people's faces. Consistent cinematic semi-illustrated painterly style, rich saturated colours with neon glow accents, dramatic lighting, high detail, sharp. The 10 pictures, in order:
+1 A tall white rocket lifting off at dawn with a huge fire plume and smoke, wide cinematic shot.
+2 A rocket's first stage falling and crashing into the dark ocean with a big splash, stormy sky, wasted and sad mood.
+3 A rocket booster landing upright on a landing pad with four legs deployed, flames at the base, dusk sky, triumphant mood.
+4 A rocket exploding in a fireball just after launch, seen from far away, debris in the sky, no people visible.
+5 A small spacecraft capsule docking with a space station above the glowing blue Earth, solar panels, cinematic.
+6 A long path made of stacked failed rocket parts and blueprints leading up to a bright rising sun on the horizon, symbolic, hopeful.
+7 A tall silver stainless-steel giant rocket (a future Mars rocket) standing on a launch tower at sunset, epic scale.
+8 A large rocket-factory hangar in California at early morning, workers as small silhouettes, a rocket lying on its side, warm light through big doors.
+9 A small neat rocket standing alone on a launch pad on a tropical island at sunrise, calm and hopeful.
+10 A single glowing gift box on a launch pad with a rocket behind it, light rays, a warm lesson-learned mood.
+
+=== SHEET 2 - SQUARE (6 pictures) ===
+Create ONE image on a pure white background: a grid of 3 columns x 2 rows = 6 separate SQUARE (1:1) pictures, with clear white gaps, no text, no letters, no logos, no borders, no real people's faces. Same cinematic semi-illustrated painterly style, rich saturated colours with neon glow accents, dramatic lighting, high detail, sharp. The 6 pictures, in order:
+1 A wallet or small money bag almost empty with a few coins left on a dark table, worried mood, dramatic side light.
+2 A pile of money being split into two parts on a table under a spotlight, tense mood, no people.
+3 A calendar page showing the year 2008 with a rocket sketch drawn beside it on a desk, blueprint paper around.
+4 Close-up of a rocket engine nozzle firing with blue-orange flame, extreme detail.
+5 A rocket upright on a pad next to a tall price tag with a big number, symbolic cost, no readable text.
+6 Mission-control room with glowing screens and rows of empty chairs seen from behind, a rocket launch on the main screen, tense and hopeful.

@@ -1,0 +1,150 @@
+---
+name: "vishayam-long-form-videos"
+description: "Plan and render long-form Tamil explainer videos for the Vishayam Enna YouTube channel (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D/3D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
+---
+
+# Vishayam Enna video maker
+
+Channel: விஷயம் என்ன / Vishayam Enna (Tamil, YouTube). Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
+
+Each rule is written once. This file is the flow and the main rules; read the detail file at the step that needs it:
+
+| Read | When |
+|---|---|
+| `references/LESSONS.md` | before the first render (setup recipe, Tamil timing, grouping lines) |
+| `references/VISUALS.md` | before the scene plan (infographics, boards, diagrams, 2D, 3D, maps, lakh / crore) |
+| `references/scene_plan_example.md` | while writing the plan data |
+| `references/picture_prompt_template.txt` | while writing picture prompts |
+| `references/VISUAL_CHECK.md` | before EVERY render |
+| `references/MUSIC.md` | if the user wants music |
+| `references/UPLOAD_PACK.md` | after the full video, if the user says yes; also for Shorts cuts |
+| `references/EDITING.md` | to change a finished video |
+| `references/PLACEMENT_NEW.md` | only if the user asks for the new picture placement |
+
+Folders: `engine/` (plan.py, engine.py, info.py, sfx.py, presenter rigs), `tools/`, `kit2d/` (2D kit, exact-place maps, subscribe card), `samples/` (working code for each technique), `assets/` (disclaimer card, 15 s ending with its music). **Two partner skills**: the presenter pictures are in `vishayam-characters` (found by `tools/get_characters.py`), the background music is in `vishayam-music` (found by `tools/music.py`).
+An AI that cannot run code can still do the planning, headings, scene plan and prompts from these files.
+
+## FIRST REPLY (every new video, before any other work)
+**A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If that says the characters skill is missing, tell the user in one line to save and turn on `vishayam-characters` (or attach it), and go on to B.
+
+**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default.
+1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
+2. **Channel name**: "Default: Vishayam Enna" / "New channel (type the name)". If he taps New channel without a name, ask only for the name. [default: Vishayam Enna]
+3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
+4. **Background music?** Yes / No. [default: yes]
+5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
+
+**C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
+
+What the answers mean:
+- **Presenter** -> `CHAR=H1|M2|F1|M3`. "New" -> follow NEW CHARACTER BUILD in the `vishayam-characters` skill.
+- **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. Each answer holds for the whole video.
+- **Never asked**: sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
+
+## THE JOB, STEP BY STEP
+**Setup once per container**: `bash tools/setup_all.sh`. Work in a project folder: copy `engine/` into it, run `python tools/get_characters.py <project>/engine`, then `python engine/setup.py`. After ANY change to `engine/*.py` run `cd engine && python qa_panels.py ../samples/qa_smoke_plan.py` (must say 0 problems). Number formatting and text fitting live in `engine/fmt.py`; painters never format numbers themselves.
+
+1. **Audio**: join to `full.wav` (24 kHz mono): `ffmpeg -i in.wav -af adelay=100:all=1 -ar 24000 -ac 1 full.wav`. `adelay=100` is **0.1 s of silence before the first word**. Add it once, at the very start of the whole video, before timing; never at the start of the second section, later files or chapters, never twice (check). The voice itself is not changed. Script to `script.txt`, one line per spoken sentence.
+2. **Time the first 2 minutes** (see TIMING), send that section's picture prompts right away with SendUserMessage, then time the full audio in the same turn (`engine/lines.json`) so the rest is ready.
+3. **Scene plan**: read the script scene by scene and fill the data block of `engine/plan.py`: `HD` (heading, sub heading, mood per line), `CH` (lines where the topic changes) and `PT` (a short title for each), `INFO` (infographics, 2D, maps), `WID` (gap widgets), `PARTNER`, `CAM` (rare camera effects), `TM` (pictures per line), `ROUND`. Keep `MUSIC = {}`. Send the user a short plan with the list of 2D scenes, one line each.
+4. **Pictures**: when the sheets arrive, cut each cell into `tiles2/a01_master.png`, `b01_master.png` ... (`engine/cut_sets.py` for 5x2 sheets, white gutters for others), then upscale every one: `python tools/upscale.py tiles2/a01_master.png tiles2/a01_master.png ...` (about 3 s each). Fill `TM`.
+5. **Check the plan** (see PRE-RENDER CHECK), fix, repeat until clean.
+6. **Sound**: `python sfx.py` -> `final_audio.wav` (voice + effects); add the board, 2D and subscribe sounds; then music if wanted.
+7. **Render** with `tools/safe_render.py` (see RENDER).
+8. **Look at the result**: about 30 stills across a full section (about 10 for a small fix), the joins between chunks, and a 16-frame strip of the presenter's face while speaking. Fix and re-render what fails.
+9. **Disclaimer**, then (full video only) **ending**, then deliver.
+10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, how many 2D scenes are new, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
+
+When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folders.
+
+## FIRST 2 MINUTES, THEN THE REST (user rule)
+A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
+1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00. Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
+2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
+3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
+4. **Join**: keep a clean copy of section 1 (no disclaimer, no ending). Join clean section 1 + section 2, mux the full audio, add the disclaimer once and the ending once. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
+5. **Pictures decide what can be built.** Count the sheets he sent, say in one line which section they cover, and never render a section before its pictures are there or fill the rest with section 1 pictures. If sheets are missing, name them and wait. If he says "I uploaded everything" and files are missing, list the upload folders (`/mnt/user-data/uploads`, `/root/.claude/uploads`, `/tmp/claude-0/*/images`) and say what is and is not there.
+
+**No part cards**: the script has no spoken "பகுதி 1 / Part 1" lines and the video never shows PART or chapter title cards. A `CH` line is a normal scene with its own heading and visual; it only changes the background mood, and `PT` gives the YouTube chapter title (`plan.py info` prints the list). If an old script still says "பகுதி", put a normal scene on it. (`PART_CARDS=1` brings the old cards back, only if he asks.)
+
+## CHANNEL NAME AND SUBSCRIBE CARD
+**One card for every channel, Vishayam Enna too (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
+- Render: `python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Another channel: put `CHANNEL="Name"` in front. English, Tamil and long two-line names fit by themselves. Look at a still of both.
+- Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (usually around 1:30); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
+- Sounds: `python tools/subscribe_sfx.py sub.wav WELCOME_START END:END_START`, mixed at 20 to 30% of the voice.
+- Another channel name also goes on the ending (`tools/add_ending.py video.mp4 final.mp4 --channel "Name"`) and replaces "Vishayam Enna" in the title, description, tags, pinned comment and thumbnail; nothing in that video says Vishayam Enna.
+- Never use any picture or icon that shows a watermark.
+- **Comment ask only once, near the end.** If the script repeats it, cut the repeats from the audio and keep the one before the last subscribe line.
+
+## OPENING (first 15 seconds)
+The first line must stop a scroller: the headline number or question, motion and one sound hit. No background music in the first 10 seconds.
+- **AI clip = yes**: send ONE copy-ready prompt (fill `references/hook_clip_prompt_template.txt` from the first line: one visual idea, no text, logos or real faces) and wait. Then `python tools/prep_hook_clip.py hook.mp4 engine/clips/hook 10`, `INFO = {0: ('clip3d', 'L3', dict(name='hook'))}`, and `HOOK_CLIP=1` on every `plan.py` and render command. The clip's own sound is dropped; add a `rise` + `hit` on the beat. The heading and big ₹ number are drawn by the engine, never inside the clip. For videos over 8 minutes you may offer ONE more clip at the mid-video dip.
+- **AI clip = no**: the first 10 s are pictures only (no infographic, 2D scene or `bigstat`), done by `engine/opening.py`: **0-3 s** two pictures with the presenter in the middle, **3-6 s** one big picture left and presenter right, **6-10 s** one full-screen picture with a big presenter left and heading right. Set `OPENING = ['a01','a02','a03','a04']` (strongest first) or leave it empty for the first 4 of `TM`; the first sheet's prompt starts with these 4.
+- **Opening pictures are decent and professional (user rule)**: clean, polished, well lit, even for loss, dirt or danger; show a hard topic through a clean symbol (an empty wallet, a falling graph, a locked shop). No blood, wounds, rotting food, insects, waste, vomit, distorted faces or hands, nothing scary, vulgar or revealing. Add to those 4 prompts: "clean, professional, tasteful, family-friendly; nothing disgusting, gory, dirty, scary or revealing; natural faces and hands". Ask for a redo if one breaks this.
+
+## SCENE MIX
+A guide: shift it to fit the script (numbers -> charts, places -> maps, story -> pictures and 2D, how it works -> diagrams), but the 2D share is a minimum. Tell him which profile was picked and why.
+
+| Profile | Pictures | 2D animation | Infographics + diagrams + maps |
+|---|---|---|---|
+| Story, brand decode (default) | 40% | 35% | 25% |
+| Money-math (mostly ₹ arithmetic): `PROFILE=money` | 30% | 30% | 40% |
+
+- Every picture he sends is used. Logos are never drawn; brand videos and money videos use symbolic pictures (money, bills, meters, shops).
+- 3D: only 1 or 2 scenes in the whole video. Maps and globes only where the script names a place, and then nothing over them.
+- 40 to 50% of the number infographics (by time) are hand-written boards.
+- Money-math: a live ₹ number, subtraction, scoreboard or cutoff graphic at least every 15 to 20 s.
+- **Money story order** (Pocket-Trap, Business P&L, Salary blueprint, Brand decode; his own blueprint wins if he pastes one): hook with the big ₹ number → Scoreboard 1 (`scoreboard`) → Twist 1, the hidden cost (`rupee_math`, a shake, a push-in) → Scoreboard 2 (same rows re-ranked, ▲▼ badges) → 3-zone cutoff (`cutoff_zones`: SKIP / THINK / BUY) → lesson picture → one comment question → subscribe. Over 8 minutes: a second twist near the middle and a 2D scene at the mid-video dip.
+
+**2D TYPE**: **High 2D** = the full standard in `references/VISUALS.md`. **Basic 2D** (saves time) = one idea per line instead of 3, a flat simple scene mostly from the ready pieces in `kit2d/story_kit.js` and `kit2d.js`, one background plus one foreground layer, one simple action, little or no camera move, no extra secondary motion, clips of 6 s or less, built one after another. Same line match, no-repeat limit, 2D share and visual check. Do not promise saved minutes before they are measured.
+
+## SCENE GRAMMAR (one scene per script line or short group)
+- **Look**: dark blue-black background with slow colour glows that change with the mood, thin progress line at the bottom, smiling positive presenter looking at the camera, no subtitles.
+- **Heading** on every scene: main heading (max 3 words, big) plus a smaller sub heading, one pair per line, on the spoken word, never a sentence late.
+- **Layouts**, never the same twice in a row: presenter left; presenter right; content centre with presenter in a corner; big presenter with text.
+- **Presenter**: full body, one pose per scene, never the same pose twice in a row. Poses: explain, idea, present, point, count, thumbs, think, arms, phone, cheer, wave, clap. Cheer and namaste only once or twice per video. Pose and mouth details per character are in the `vishayam-characters` skill.
+- **Pictures**: at most about 6 s each; a longer scene needs 2 or more. Zoom (max 10%, half in, half out, 30% none) and idle motion are automatic; never add a constant wobble. Vary the frames (neon, card, TV, film strip, polaroid, panel). A picture that would be small is shown as a pair. **One BIG plus one SMALL may be the same picture (a zoomed detail); two SMALL side by side are always different**, so give each its own prompt with a clearly different subject. Fill the gap between presenter and picture with a small widget.
+- **ROUND FRAME (user rule 2026-12-23)**: allowed but rare: about 5% of the picture time, about 3 s each (max 4 s), at least 30 s apart. Prompts never ask for a round picture. Look at the finished pictures and list in `ROUND` only those whose main subject sits near the centre and loses nothing important in a circle, on lines of 4 s or less; the engine keeps the limits and `plan.py info` prints the share. Check a still of each.
+- **Margins**: everything about 40 px above the bottom edge.
+- **Effects are rare**: a shake on shocking lines, a slow push-in on key lines, one punch-in on the biggest twist. Sounds: soft pops, ticks, hits, chimes, rises (`samples/sfx_mix.py`), a whoosh on about one in five scene changes, a chime on map pins. No loud neon grid.
+
+## PICTURE PROMPTS
+**All prompts (pictures, characters, clips, thumbnail) go out as copy-ready text in chat, never as a file**: each complete prompt in its own code block, in order, with a one-line label above it ("SHEET 1 - wide, 10 pictures"). Full text every time: no summaries, placeholders, "same as before" or explanations inside the block.
+1. **Count from the time**: `python tools/picture_count.py --seconds 130 [--profile money] [--hook]` = section seconds x picture share (0.40 story, 0.30 money) / 5, rounded up, split into sheets. First 2 minutes: about 10 (story) or 8 (money). The other 11 minutes: about 53 (story) or 40 (money). Once the plan exists, count the lines that really show pictures instead. Add 1 or 2 only for a closing lesson or twist.
+2. **Tell him the total first**: "First section: 2.1 min, 10 pictures (1 sheet)". Sheets hold up to 10 wide pictures (2 columns x 5 rows); 11 to 16 = one wide sheet plus one square sheet (3 x 2); more = extra sheets of up to 10. A sheet is its exact count, not padded, with a simple grid.
+3. **Write them** from `references/picture_prompt_template.txt`: one image on pure white, clear white gaps, no text, logos, borders or real people's faces, cinematic semi-illustrated painterly style with neon accents, then a numbered list matching the script beats in time order, with symbolic pictures for money, failure, success and the closing lesson. Ask for exactly 16:9 pictures, not thin strips. Normal full pictures only: nothing about circles. Low resolution is fine; upscale instead of asking again.
+
+## TIMING (never guess)
+Use CTC forced alignment of the script against the audio: `python tools/ctc_align.py full.wav script.txt align.json` (recipe in LESSONS.md). faster-whisper is unreliable for this Tamil voice: whisper `tiny` (`tools/transcribe_align.py`) is only a rough fallback, and proportional or pause guesses drift by 9 s or more. Check 4 to 6 lines spread over each section against the audio (topic changes, the subscribe line, the comment line) and fix any drift before planning. Every heading and number lands on its spoken word; painters take timing values (`bigstat t_on/dur/cap_at/lead`, `flow at`, `vs at/badge`, `rupee_math at/tot_at`, `clip3d off/warp`).
+
+## PRE-RENDER CHECK (never skip, for a section, the full video or a fix)
+1. `python plan.py info` (money: `PROFILE=money` in front). **2D ANIMATION SHARE must say OK**; if TOO LOW, build 2D scenes for the strongest beats. Not counted as 2D: clips named `wb_...` (boards), `map_...`, `3d_...` and `hook`, so name them that way. Fix every WARNING.
+2. `python check2.py`: overlaps 0.
+3. `python qa_panels.py my_plan_data.py`: 0 problems.
+4. **Look at real stills of every scene** and follow `references/VISUAL_CHECK.md`: all text fully inside its box, nothing overlapping, clean curves, numbers equal to the voice. The tools do not replace looking.
+5. Confirm: every picture used, music within its limits, the time estimate given.
+
+## RENDER AND TIME REPORT
+- **Always `tools/safe_render.py`, in the background** (a shell call dies at 300 s). Inside the engine folder: `CHAR=M2 PLACEMENT=old setsid nohup python ../tools/safe_render.py --audio final_audio.wav --out ../final.mp4 > ../render.log 2>&1 &` (use the music mix as `--audio` when there is one), then wait for `final.mp4.done` or `final.mp4.failed`.
+- It splits into chunks, checks each, retries once and joins only when all are good. On a failure read `seg/cNN.log`, fix, run the same command again: good chunks are reused if nothing changed. `--fresh` renders all again. Use another `--work` folder for section 2. Never join chunks by hand unchecked. For a small late fix use the overlay method in EDITING.md.
+- **One time estimate**: `python ../tools/safe_render.py --estimate SECONDS` gives the render minutes. Before anything is measured it uses 1.5 min per video minute; section 1 measures the real speed and the estimate for the rest uses that. Add your own time for setup, pictures, 2D scenes and checks (about 10 to 20 min). Say the estimate at the start and the real minutes at the end.
+
+## MUSIC (only if he said yes)
+- **Only at key moments, at most 30% of the video, less is fine (user rule 2026-12-23)**: a big reveal, a twist, an emotional moment, the payoff. None under normal explanation, heavy calculations or serious stretches. If no moment needs it, use none.
+- None in the first 10 seconds. Each block 15 to about 30 s, with clear gaps. Level 20% of the voice. The mood follows the line.
+- Never the same track or tune twice in a video, nor one from the previous video.
+- Before rendering show him the music plan: start, end, mood, the lines it sits under, total %. Moods, commands and new tracks: `references/MUSIC.md`.
+- The tracks are in the `vishayam-music` skill. If it is missing, say so in one line and ask: turn it on, or continue without music? After a full video with music, send him the updated `vishayam-music.skill` to save.
+- "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
+
+## DISCLAIMER CARD (every video)
+A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences. It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
+- `python tools/add_disclaimer.py video.mp4 out.mp4 --lines engine/lines.json` picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only, after the sound mix and before the ending. It re-encodes the whole video: run long ones in the background. Chapters after it move 2 s later.
+- It says: education purpose only, no company / brand / person targeted, Copyright Act, 1957 (India) Section 52 (fair dealing), trademarks belong to their owners. Do not add US law. Put the same text in the description.
+- It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
+
+## FIXED ENDING (every full video)
+15 s of "Thanks for watching" with music bars, no voice: `python tools/add_ending.py video.mp4 final.mp4`. Always the last step, also without background music. Never redesign it (`assets/ending/`). Check the join and the last frame.
+
+## AFTER THE FULL VIDEO
+Ask exactly one question: **"Do you want the rest now (3 titles with the best pick marked, 1 thumbnail + prompt, description, tags, pinned comment)? yes / no"**. Yes -> send all of it in one go from `references/UPLOAD_PACK.md`. No -> stop. Shorts cuts only if he asks.

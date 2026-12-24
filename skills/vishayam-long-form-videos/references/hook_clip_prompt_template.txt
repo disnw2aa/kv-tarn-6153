@@ -1,0 +1,5 @@
+OPENING HOOK CLIP - copy-ready video prompt template (send filled-in, as a code block, one per clip)
+
+Create a 6 to 8 second cinematic 16:9 video clip, no text, no letters, no logos, no watermark, no real people's faces, no speech, no music. One strong, simple visual idea that stops a scroller in the first second, slow smooth camera move (push-in or orbit), dramatic lighting, rich saturated colours with a subtle neon glow, high detail, sharp. The idea: <ONE SENTENCE FROM THE VIDEO'S FIRST LINE, e.g. a glowing electricity meter dial spinning backwards while a pile of Indian 500-rupee notes burns beside it, close-up, dark room, orange firelight>.
+
+Fill the idea from the script's first line. Rules: one idea only, no on-screen text (the heading and numbers are added by the video engine), nothing that needs a face.
