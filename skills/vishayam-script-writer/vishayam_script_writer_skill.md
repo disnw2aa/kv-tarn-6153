@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for the Vishayam
 
 # Vishayam Script Writer
 
-**File version: 2.5 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 2.6 (24-12-2026).** The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill is for script creation only.**
 
@@ -204,7 +204,7 @@ Look at what the top 3-5 Tamil and English videos or articles on the topic alrea
 
 ### B2. Length
 
-11-15 minutes, default 12-14. Write about 1,450-1,950 words (default about **1,600-1,850**). **Natural long-form flow (user rule):** the voice speaks at normal speed for the whole video, never speeded up, and its natural pauses stay in. So write no extra text for gaps that would be cut. The times below are a guide for the shape of the script; the predicted time comes from B2a.
+11-15 minutes, default 12-14. Write about 1,450-1,950 words (default about **1,600-1,850**). **Natural long-form flow (user rule):** the voice speaks like a real YouTuber: lively normal speed, a little faster where the moment needs it, never dragging or sleepy anywhere (see B12). The finished audio is never speeded up or slowed down, and its natural pauses stay in. So write no extra text for gaps that would be cut. The times below are a guide for the shape of the script; the predicted time comes from B2a.
 
 ### B2a. Exact syllable count for the timing (mandatory)
 
@@ -317,7 +317,7 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 
 ### B3a. Opening Timing & Retention Rule (Strongest 0:00–0:10 Hook, Calibrated for `Puck` TTS)
 
-* **Default TTS Pace (`Puck`):** natural speed, about **2.2 spoken Tamil words/sec** (about 5.5 syllables/sec, see B2a). Never rushed.
+* **Default TTS Pace (`Puck`):** natural speed, about **2.2 spoken Tamil words/sec** (about 5.5 syllables/sec on average, see B2a), lively like a real YouTuber: never rushed, never slow.
 
 * **0:00 to 0:25 — Hook Only (~50–55 words):**
 
@@ -553,11 +553,13 @@ After finalizing and auditing the script, output:
 
    * **Natural spoken-Tamil YouTuber accent** (warm, conversational, authentic Tamil Nadu/Chennai cadence—never robotic newsreader Tamil)
 
-   * **Speaking flow & rhythm** (varied tempo: punchy and crisp in the 0:00–0:10 hook, engaging and rhythmic in the math/storytelling, slightly slower and grounded during key reveals and moral)
+   * **Speaking flow & rhythm** (varied tempo: punchy and crisp in the 0:00–0:10 hook, engaging and rhythmic in the math/storytelling, grounded but not slow in the moral)
 
-   * **Natural long-form speed** (always include: *"Speak at a natural, relaxed speed for the whole script, never rushed. Take a small pause before and after every big number and reveal."*)
+   * **Real YouTuber speed (always include, adapted to the script):** *"Speak like a popular Tamil YouTuber talking to a friend: lively normal speed, not slow, not rushed. Go a little faster in the hook, in exciting parts, in lists and when the tension builds. Come back to normal speed for explanations. Only the one biggest reveal line may be slightly slower. Never drag, never sound sleepy, never read like a news reader or a teacher. Pauses are short."*
 
-   * **Strategic pauses & breathing** (micro-pauses right before big numbers, reveals, and short punchy lines)
+   * **Tempo map:** name the 4-6 places of THIS script where the speed changes, by their first words (for example: hook fast and sharp; the calculation steady and clear; the twist faster with rising energy; a short pause right before the big number; ending warm at normal speed).
+
+   * **Strategic pauses & breathing** (short micro-pauses, under half a second, right before big numbers, reveals, and short punchy lines)
 
    * **Energy shifts & vocal modulation** (curiosity → tension/surprise → clarity/relief → warm closing energy)
 
@@ -628,6 +630,8 @@ Change only what the user asks, then run the post-generation check & fix pass an
 * **If the hook is too long, cut words. Do not speed up the voice.**
 
 * **Political Video Disclaimer added immediately before the welcome line, after the story start** (3 exact Tamil lines) if the topic is political; **Company Safety respected** (facts with proof only, never call a named company `"scam"` or `"cheating"`).
+
+* **Voice style prompt sounds like a real YouTuber (B12):** lively normal speed, faster where needed, no slow or sleepy part, with the tempo map of this script.
 
 * Opening calibrated for **`Puck` TTS at natural speed (~2.2 words/sec)** without speeding up the voice.
 
