@@ -1,7 +1,7 @@
 # Music: moods, commands and library
 The rules (when, how much, how loud) are in SKILL.md, MUSIC. This file is the how-to.
 
-- **8 moods, 2 tracks each (user rule 2026-12-24).** Use a track only if it matches the line's tone AND pace.
+- **8 moods (user rule 2026-12-24)**, 2 tracks each at the start. Use a track only if it matches the line's tone AND pace.
 
 | Mood name | Use it when the line is about |
 |---|---|
@@ -16,9 +16,9 @@ The rules (when, how much, how loud) are in SKILL.md, MUSIC. This file is the ho
 
 The older 16 names still work and are read as the nearest of these.
 
-**How to run:** write `music_plan.json` as `[[start, end, "mood"], ...]` in seconds of the finished video (take times from the line timings; an optional 4th item sets the pace `"slow"` / `"medium"` / `"fast"`), then `python tools/music.py mix music_plan.json final_audio.wav final_music.wav VIDEO_NAME` (see Video name below; the same name on every re-mix of it). `python tools/music.py list` shows the library. The tool refuses a plan that breaks the 10 s, 15 s or 30% rules, picks an unused track, and cuts it on a bar line so every block closes with the track's own ending. Keep `MUSIC = {}` in the plan data block.
+**How to run:** write `music_plan.json` as `[[start, end, "mood"], ...]` in seconds of the finished video (take times from the line timings; an optional 4th item sets the pace `"slow"` / `"medium"` / `"fast"`), then `python tools/music.py mix music_plan.json final_audio.wav final_music.wav VIDEO_NAME` (see Video name below; the same name on every re-mix of it). `python tools/music.py list` shows the library. The tool refuses a plan that breaks the 10 s, 15 s or 30% rules, picks an unused track, cuts it on bar lines and fits it so the block is filled to its end and closes with the track's own ending. Keep `MUSIC = {}` in the plan data block.
 
-**No unused track left for a mood**: choose a neighbour mood that also suits the line, or leave the block out. A new track is composed only when he agrees, with `music/studio/` of the GitHub repo (read `music/studio/README.md` there: recorded orchestra + sound bank, written melody, real mix). It must be a new tune at that quality, never an old one in another key and never a quick basic one. Send it to him to judge by ear before it goes into a video; never claim professional-artist quality.
+**A track may be used in at most 2 videos (user rule 2026-12-24).** `python tools/music.py list` shows the uses left. When a mood you need has no usable track, compose a new one without asking, with `music/studio/` of the GitHub repo (read `music/studio/README.md` there: recorded orchestra + sound bank, written melody, real mix; about 10 minutes). It must be a new tune at that quality, never an old one in another key and never a quick basic one. Send it to him to hear before it goes into the video, save it to GitHub, and say it is new. Never claim professional-artist quality. Used-up tracks stay in the library as a record; never delete them.
 
 **The music lives in `music/` of the GitHub repo** (`tracks/` with `library.json`, `studio/`). `tools/music.py` downloads it by itself and works on a copy in the project folder, `PROJECT/vishayam-music`; run it from the project folder or its engine folder. Start with `python tools/music.py check`. If it cannot be downloaded, tell him in one line and ask whether to try again (or attach the repo zip) or go on without background music; never stop the video for it.
 

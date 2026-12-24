@@ -11,8 +11,8 @@ Rules enforced: nothing before 10 s, each block at least 15 s, total at most 30%
 music level 20% of the voice (RMS). The 15 s ending is separate (tools/finish.py).
 Moods (8): opening_punchy tense_danger curious_mystery calm_explain money_playful sad_emotional big_reveal epic_inspiring
 (the older 16 names still work and are read as the nearest of these)
-NO REPEATS (user rule): inside one video no track and no tune is used twice, and tracks of the previous video are skipped.
-Every block closes with the track's own ending: the tool cuts on bar lines, not in the middle of a phrase.
+NO REPEATS (user rules): a track is used in at most 2 videos, then a new one is composed; never twice in one video, and tracks of the previous video are skipped.
+Every block is filled to its end and closes with the track's own ending: the tool cuts on bar lines, not in the middle of a phrase.
 New tracks are composed with music/studio in the GitHub repo, never by this tool. The library is music/tracks/ in the repo (github_repo.py).
 `mix` works on a copy: PROJECT/vishayam-music (or $MUSIC_DIR). Run it from the project
 folder or its engine folder, so both sections of a video share one copy.
@@ -22,7 +22,7 @@ import sys, os, json, subprocess, tempfile, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
-LEVEL, MIN_LEN, MAX_SHARE, NO_MUSIC_BEFORE = 0.20, 15.0, 0.30, 10.0
+LEVEL, MIN_LEN, MAX_SHARE, NO_MUSIC_BEFORE, MAX_USES = 0.20, 15.0, 0.30, 10.0, 2
 
 
 MOODS = {   # the 8 moods and the older names that mean the same
@@ -79,6 +79,7 @@ def save_to_github():
 
 
 LIB = ''
+TEMPO = 'rubberband=tempo=%.5f' if 'rubberband' in subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout else 'atempo=%.5f'
 
 
 def use(copy=False):
@@ -106,43 +107,63 @@ def save_library(lib):
     json.dump(lib, open(os.path.join(LIB, 'library.json'), 'w'), indent=1)
 
 
+def join(x, B, O, order, end):
+    """the bars in `order`, then the ending; a short crossfade only where bars do not follow each other"""
+    f = int(.05 * SR); up = np.sqrt(np.linspace(0, 1, f))[:, None]; bars = int(round(O / B)); runs = []
+    for i in order:
+        if runs and runs[-1][1] == i: runs[-1][1] = i + 1
+        else: runs.append([i, i + 1])
+    parts = [(int(a * B), int(b * B)) for a, b in runs]
+    if runs[-1][1] == bars: parts[-1] = (parts[-1][0], O + end)          # the ending follows by itself
+    else: parts.append((O, O + end))
+    out = np.zeros((sum(b - a for a, b in parts), 2)); p = 0
+    for j, (a, b) in enumerate(parts):
+        g = x[a:min(len(x), b + f)].copy()
+        if j: g[:f] *= up
+        if j < len(parts) - 1: g[-f:] *= up[::-1]
+        g = g[:len(out) - p]; out[p:p + len(g)] += g; p += b - a
+    return out
+
+
 def fit(x, n, e):
-    """cut or extend a track to n samples on its bar lines, so that it still closes with its own real ending"""
+    """make a track exactly n samples long: whole bars are left out or repeated, it closes with its own ending, and the last sound falls on
+    the end of the block. The held last chord is faded a little earlier or later, and the speed changes by at most 7% (the pitch stays)."""
     bar, outro = e.get('bar'), e.get('outro')
     if not bar or not outro:                                     # an own track without bar times: plain cut with a fade
         while len(x) < n: x = np.concatenate([x, x])
         x = x[:n].copy(); f = min(SR, n // 2); x[-f:] *= np.linspace(1, 0, f)[:, None]; return x
-    B, O = bar * SR, int(round(outro * SR)); end = x[O:]; bars = int(round(O / B)); room = (n - len(end)) / B
-    order = list(range(bars))
-    while len(order) + 1 <= room: order += list(range(bars // 2, bars))      # longer than the track: repeat its second half
-    k = max(1, int(min(len(order), room)))
-    if k * B + len(end) > n: end = end[:max(SR, int(n - k * B))].copy(); f = min(len(end), SR); end[-f:] *= np.linspace(1, 0, f)[:, None]
-    f = int(.05 * SR); up = np.sqrt(np.linspace(0, 1, f))[:, None]; out = np.zeros((max(n, int(k * B) + len(end)), 2)); runs = []
-    for i in order[:k]:                                          # join bars that follow each other: only real cuts get a crossfade
-        if runs and runs[-1][1] == i: runs[-1][1] = i + 1
-        else: runs.append([i, i + 1])
-    if runs[-1][1] == bars and len(end) == len(x) - O: runs[-1][1] = len(x) / B; end = end[:0]          # nothing cut before the ending
-    pos = 0.0
-    for a, b in runs:
-        i0 = int(a * B); i1 = min(len(x), int(b * B)); p = int(pos * B); g = x[i0:min(len(x), i1 + f)].copy()
-        if pos > 0: g[:f] *= up
-        if i1 + f <= len(x) and i1 < len(x): g[-f:] *= up[::-1]
-        g = g[:len(out) - p]; out[p:p + len(g)] += g; pos += b - a
-    if len(end):
-        p = int(pos * B); g = end.copy(); g[:f] *= up; g = g[:len(out) - p]; out[p:p + len(g)] += g
-    return out[:n]
+    B, O = bar * SR, int(round(outro * SR)); loud = np.where(np.abs(x[O:]).max(1) > .012)[0]
+    e1 = int(loud[-1]); e0 = max(int(e1 - 2.4 * SR), int(e1 * .55)); bars = int(round(O / B)); order = list(range(bars))
+    while len(order) * B + e1 < n * 1.1: order += list(range(bars // 2, bars))      # longer than the track: repeat its second half
+    best = None
+    for k in range(1, len(order) + 1):
+        end = min(max(n - k * B, e0), e1); r = (k * B + end) / n
+        if best is None or abs(np.log(r)) < best[0] - 1e-9: best = (abs(np.log(r)), k, int(end), r)
+    _, k, end, r = best; out = join(x, B, O, order[:k], end); r = min(1.07, max(.935, r))
+    f = min(int(1.3 * SR), len(out) // 3); out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.3
+    if abs(r - 1) > .002:
+        q = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', TEMPO % r, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                           input=out.astype(np.float32).tobytes(), capture_output=True, check=True)
+        out = np.frombuffer(q.stdout, np.float32).reshape(-1, 2).astype(float)
+    y = np.zeros((n, 2)); m = min(n, len(out)); y[:m] = out[:m]; g = int(.03 * SR); y[-g:] *= np.linspace(1, 0, g)[:, None]
+    return y
 
 
-def pick(lib, mood, secs, pace, files, tunes, previous):
+def uses(lib, e, video=''):
+    """in how many finished videos a track was used (both sections of one video count once), without `video` itself"""
+    return len({n.split('#')[0] for n, v in lib['used'].items() if e['file'] in v} - {video.split('#')[0]})
+
+
+def pick(lib, mood, secs, pace, files, tunes, previous, video):
     """(samples, entry). files / tunes = already used in this video, previous = last video's files"""
     if mood not in CANON: raise SystemExit(f'unknown mood {mood}; use one of {", ".join(MOODS)}')
     want = CANON[mood]
     ok = [e for e in lib['tracks'] if CANON.get(e['mood']) == want and (not pace or pace_of(e['bpm']) == pace)
-          and e['file'] not in files and e['file'] not in previous and e['tune'] not in tunes]
+          and e['file'] not in files and e['file'] not in previous and e['tune'] not in tunes and uses(lib, e, video) < MAX_USES]
     if not ok:
-        raise SystemExit(f'no unused {want} track (pace {pace or "any"}). Tracks are never repeated inside a video or from the previous one: choose a neighbour mood that '
-                         'also suits the line, leave this block out, or compose a new track with music/studio (see references/MUSIC.md), then run again')
-    e = min(ok, key=lambda e: sum(e['file'] in v for v in lib['used'].values()))
+        raise SystemExit(f'no unused {want} track (pace {pace or "any"}). A track is used in at most {MAX_USES} videos, never twice in one video and never '
+                         'in two videos in a row: compose a new one with music/studio (see references/MUSIC.md), then run again')
+    e = min(ok, key=lambda e: uses(lib, e, video))
     return fit(decode(os.path.join(LIB, e['file'])), int(secs * SR), e), e
 
 
@@ -187,7 +208,7 @@ def mix(plan_file, voice_file, out_file, video):
     for p in sorted(plan):
         a, b, mood = p[:3]
         pace = p[3] if len(p) > 3 else None
-        m, e = pick(lib, mood, b - a, pace, files, tunes, previous)
+        m, e = pick(lib, mood, b - a, pace, files, tunes, previous, video)
         files.append(e['file']); tunes.append(e['tune'])
         print(f'{a:7.1f} - {b:6.1f} s  {mood:19s} {e["file"]}')
         m = m / (np.sqrt((m ** 2).mean()) + 1e-9)
@@ -209,5 +230,6 @@ if __name__ == '__main__':
     elif sys.argv[1:] == ['save']: save_to_github()
     elif sys.argv[1:] == ['list']:
         use()
-        for e in load_library()['tracks']: print(f'{e["mood"]:19s} {pace_of(e["bpm"]):6s} {e["bpm"]:4d} bpm  {e["file"]}')
+        lib = load_library()
+        for e in lib['tracks']: print(f'{e["mood"]:19s} {pace_of(e["bpm"]):6s} {e["bpm"]:4d} bpm  {max(0, MAX_USES - uses(lib, e))} uses left  {e["file"]}')
     else: print(__doc__)
