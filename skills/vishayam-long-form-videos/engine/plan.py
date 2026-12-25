@@ -233,6 +233,21 @@ def fit(txt, size, maxw, lo=56):
     return size
 
 SC = []; SFX = []
+def edge_x(target, scale, poses, m=22):
+    '''presenter x as near the screen edge as target, but with every pose of the scene (hands too) inside the frame'''
+    lo, hi = -9999, 9999
+    for _, p in poses:
+        im, (gx, _, _) = E.host_img(p, 1, E.mouth_frame(0, True)); b = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox(); k = scale * E.HSC
+        lo = max(lo, m + (gx - b[0]) * k); hi = min(hi, W - m - (b[2] - gx) * k)
+    return max(lo, min(hi, target))
+def big_back(fn, cx, k=1.17, ncy=686):
+    '''draw a content panel (centre cx, 659) and show it k times larger, centred on ncx, ncy'''
+    ncx = 1235 if cx > 960 else 685
+    def f(cv, t):
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(ov, t)
+        ov = ov.transform((W, H), Image.AFFINE, (1 / k, 0, cx - ncx / k, 0, 1 / k, 659 - ncy / k), Image.BICUBIC)
+        cv.alpha_composite(ov)
+    return f
 # round frame (user rule 2026-12-23): about 5% of the picture time, about 3 s each (never over 4 s), at least 30 s apart, only pictures listed in ROUND
 ROUND_SHARE, ROUND_MAX, ROUND_GAP = 0.05, 4.0, 30.0
 _rnd = dict(used=0.0, last=-99.0, total=0.0)
@@ -380,27 +395,27 @@ def build():
                 w = main.split(' '); best = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(' '.join(w[k:]))))
                 lines = [' '.join(w[:best]), ' '.join(w[best:])]
             else: lines = [main]
-            size = fit(max(lines, key=len), 150 if len(lines) == 1 else 120, mw)
+            size = fit(max(lines, key=len), 180 if len(lines) == 1 else 144, mw)
             y = 380 if len(lines) == 1 else 330
             for j, ln_ in enumerate(lines):
                 sc['texts'].append(lambda cv, t, m=ln_, s=size, c=col, x=tcx, yy=y + j * (size * 1.05), st=ms, dl=j * 0.35, T0=t0: tx(cv, m, s, c, x, yy, t, T0 + 0.3 + dl, st))
             SFX.append((t0 + 0.3, 'pop'))
             if sub:
                 yy = y + (len(lines) - 1) * size * 1.05 + 190
-                sc['texts'].append(lambda cv, t, s=sub, x=tcx, yy=yy, ST=sub_t, cc=(MG if col != MG else CY): sticker(cv, s, fit(s, 60, 900, 36), cc, WH, x, yy, t, ST, -3))
+                sc['texts'].append(lambda cv, t, s=sub, x=tcx, yy=yy, ST=sub_t, cc=(MG if col != MG else CY): sticker(cv, s, fit(s, 72, 900, 36), cc, WH, x, yy, t, ST, -3))
                 SFX.append((sub_t, 'pop'))
         # host
-        if lay == 'L1': sc['host'] = dict(x=420, scale=0.58, bottom=H - 40, poses=pl, expr=expr)
-        elif lay == 'L2': sc['host'] = dict(x=1500, scale=0.58, bottom=H - 40, poses=pl, expr=expr)
+        if lay == 'L1': sc['host'] = dict(x=edge_x(230, .58, pl), scale=0.58, bottom=H - 40, poses=pl, expr=expr)
+        elif lay == 'L2': sc['host'] = dict(x=edge_x(1690, .58, pl), scale=0.58, bottom=H - 40, poses=pl, expr=expr)
         elif lay == 'L3': sc['host'] = dict(x=1640, scale=0.55, bottom=H - 40, poses=pl, expr=expr)
         elif lay in PL.NEW_LAYS: sc['host'] = PL.host_for(lay, g['n'], pl, expr)
         elif lay == 'L4': sc['host'] = dict(x=1480, scale=0.92, top=100, poses=pl, expr=expr)
-        else: sc['host'] = dict(x=440, scale=0.92, top=100, poses=pl, expr=expr)
+        else: sc['host'] = dict(x=edge_x(330, .92, pl), scale=0.92, top=100, poses=pl, expr=expr)
         if g['lines'][0] in INFO:
             kind = INFO[g['lines'][0]][0]; icx = 1290 if lay == 'L1' else 640
             sc['kind'] = kind; sc['clip'] = str(INFO[g['lines'][0]][2].get('name', '')) if kind == 'clip3d' else ''
             fn = getattr(I, kind); kw = INFO[g['lines'][0]][2] if len(INFO[g['lines'][0]]) > 2 else {}
-            sc['back'] = lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw)
+            sc['back'] = big_back(lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw), icx)
             if kind == 'bigstat': SFX.append((t0 + 0.5, 'rise')); SFX.append((t0 + 2.9, 'hit'))
             elif kind in ('flow',): [SFX.append((t0 + 0.6 + k * (max(2.0, dur - 1.0)) / 3, 'tick')) for k in range(3)]
             elif kind == 'vs': SFX.append((t0 + 0.3, 'tick')); SFX.append((t0 + 0.75, 'tick')); SFX.append((t0 + 0.9, 'hit'))
@@ -427,11 +442,11 @@ def build():
                 st, ar = SHP[(zc + j + sc['n']) % len(SHP)]
                 if lay == 'L3' and st in ('phone', 'tv') and not ar: st, ar = 'neon', 1.6
                 if g['lines'][0] not in WID and round_ok(tk, t0 + 0.25 + j * slice_, slice_): st, ar = 'circle', 1.0
-                cx = {'L1': 1290, 'L2': 640, 'L3': 900}[lay] if ar else {'L1': 1360, 'L2': 560, 'L3': 960}[lay]
-                hh = 500 if ar else {'phone': 620, 'circle': 540}.get(st, 560)
+                cx = {'L1': 1240, 'L2': 680, 'L3': 830}[lay] if ar else {'L1': 1360, 'L2': 560, 'L3': 960}[lay]
+                hh = 610 if ar else {'phone': 620, 'circle': 540}.get(st, 560)
                 ent = ENT[(zc + j) % len(ENT)]
                 sc['pics'].append(dict(tile=tk, t0=t0 + 0.25 + j * slice_, t1=t0 + 0.25 + (j + 1) * slice_, style=st, ar=ar, cx=cx + (0 if j % 2 == 0 else 20),
-                                       cy=665, h=hh, zoom='in' if (zc + j) % 2 == 0 else 'out', enter=ent, rot=[-3, 2, 0, 3][(zc + j) % 4] if not ar else [-2, 1.5, 0, 2][(zc + j) % 4]))
+                                       cy=675, h=hh, zoom='in' if (zc + j) % 2 == 0 else 'out', enter=ent, rot=[-3, 2, 0, 3][(zc + j) % 4] if not ar else [-2, 1.5, 0, 2][(zc + j) % 4]))
                 SFX.append((t0 + 0.25 + j * slice_, 'whoosh2'))
             zc += len(tl)
         if False and g['lines'][0] in CALL and tl:
@@ -439,18 +454,18 @@ def build():
             sc['texts'].append(lambda cv, t, b=big, s_=small, X=ccx, ST=t0 + 1.0: sticker(cv, f'{b}  {s_}', 50, YL, NV, X, 935, t, ST, -4))
             SFX.append((t0 + 1.0, 'pop'))
         if tl and g['lines'][0] in WID and lay in ('L1', 'L2', 'L3'):
-            X0 = {'L1': 1360, 'L2': 560, 'L3': 900}[lay]
+            X0 = {'L1': 1385, 'L2': 535, 'L3': 900}[lay]
             sc['pics'] = []
             pair = PARTNER.get(g['lines'][0]); tk0 = tl[0]
             if pair == tk0: pair = None   # never the same picture twice on screen
             if pair:
-                specs = [(tk0, 'neon', X0 - 150, 585, -2.0, 330), (pair, 'card', X0 + 150, 790, 2.5, 330)]
+                specs = [(tk0, 'neon', X0 - 150, 565, -2.0, 390), (pair, 'card', X0 + 150, 800, 2.5, 390)]
             else:
-                specs = [(tk0, 'neon', X0, 670, 0, 440)]
+                specs = [(tk0, 'neon', X0, 675, 0, 590)]
             for jj, (tk, st_, px, py, rt, hh_) in enumerate(specs):
                 sc['pics'].append(dict(tile=tk, t0=t0 + 0.25 + jj * 0.35, t1=t1 - 0.1, style=st_, ar=1.5, cx=px, cy=py, h=hh_, zoom='in' if jj == 0 else 'out',
                                        enter=['pop', 'slide_up'][jj % 2], rot=rt))
-            wx = {'L1': 745, 'L2': 1175, 'L3': 250}[lay]
+            wx = {'L1': 720, 'L2': 1200, 'L3': 250}[lay]
             sc['texts'].append(lambda cv, t, k=WID[g['lines'][0]], T0=t0, x=wx: I.widget(cv, t, T0, k, x, 640))
             SFX.append((t0 + 0.9, 'pop')); SFX.append((t0 + 1.5, 'tick'))
         SC.append(sc)

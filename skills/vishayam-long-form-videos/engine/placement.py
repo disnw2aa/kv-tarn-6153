@@ -133,7 +133,7 @@ def pictures(lay, tiles, t0, t1, dur, n_idx, zc, SHP, ENT):
     if lay in ('R1', 'R2'):   # ONE round picture, big, on the side opposite the presenter
         cx = 1300 if lay == 'R1' else 620
         ent = ENT[(zc + n_idx) % len(ENT)]
-        return [dict(tile=tiles[0], t0=t0 + 0.2, t1=t1 - 0.05, style='circle', ar=1.0, cx=cx, cy=640, h=520, zoom='in' if (zc + n_idx) % 2 == 0 else 'out', enter=ent, rot=0)]
+        return [dict(tile=tiles[0], t0=t0 + 0.2, t1=t1 - 0.05, style='circle', ar=1.0, cx=cx, cy=675, h=610, zoom='in' if (zc + n_idx) % 2 == 0 else 'out', enter=ent, rot=0)]
     # DUO: two similar-size pictures must be different; with only one, show it BIG plus a small zoomed detail of it
     tiles = list(dict.fromkeys(tiles))
     left_host = lay == 'D1'

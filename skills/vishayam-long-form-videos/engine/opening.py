@@ -23,13 +23,13 @@ def scene(n, four, t0, t1, PL, pose='present'):
     def pic(tk, cx, cy, h, style, ar, enter, zoom):
         return dict(tile=tk, t0=a, t1=b, style=style, ar=ar, cx=cx, cy=cy, h=h, zoom=zoom, enter=enter, rot=0)
     if n == 0:
-        two = [pic(four[0], 360, 560, 360, 'neon', 1.6, 'pop', 'in')]
+        two = [pic(four[0], 348, 580, 400, 'neon', 1.6, 'pop', 'in')]
         if four[1] != four[0]:   # never the same picture twice on screen
-            two.append(pic(four[1], 1560, 590, 360, 'neon_m', 1.6, 'slide_up', 'out'))
+            two.append(pic(four[1], 1585, 600, 400, 'neon_m', 1.6, 'slide_up', 'out'))
         return dict(pics=two,
                     host=dict(host, x=960, scale=0.58), head=(960, 160, 1500), lay='D1')
     if n == 1:
-        return dict(pics=[pic(four[2], 690, 640, 620, 'neon', 1.7, 'pop', 'in')],
+        return dict(pics=[pic(four[2], 680, 694, 660, 'neon', 1.7, 'pop', 'in')],
                     host=dict(host, x=1640, scale=0.6), head=(960, 160, 1500), lay='L1')
     return dict(pics=PL.pictures('F3', [four[3]], a - 0.2, b + 0.05, b - a, 0, 0, [], []),
-                host=dict(host, x=440, scale=0.8), head=(1340, 300, 1000), lay='F3')
+                host=dict(host, x=300, scale=0.8), head=(1340, 300, 1000), lay='F3')
