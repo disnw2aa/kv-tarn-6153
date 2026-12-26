@@ -1,0 +1,60 @@
+"""How much of the video shows the presenter (user rule 2026-12-26). HOSTTIME=old: he is in the scenes as always. HOSTTIME=new: about 45% with him,
+55% full screen without him: 70% with him in the first and the last minute of the whole video, 40% in between.
+SECTION=first | rest | full says which part of the video this plan is, so only the real first and last minute get the 70%.
+HOST_ON / HOST_OFF in the plan data (first lines of scenes) decide a scene by hand."""
+import os
+MODE = os.environ.get('HOSTTIME', 'old'); SECTION = os.environ.get('SECTION', 'full')
+MAX_RUN, MAX_SECS = 3, 15.0                 # never more than 3 full-screen scenes or 15 s without him
+EDGE, MID = .30, .60                        # share without him: first / last minute, middle
+# share of each kind's own time that goes full screen (story: pictures 15 of 40, 2D 30 of 35, infographics 10 of 25; money: 12/30, 25/30, 18/40)
+SPLIT = {'story': {'pic': 15 / 40, '2d': 30 / 35, 'info': 10 / 25}, 'money': {'pic': 12 / 30, '2d': 25 / 30, 'info': 18 / 40}}
+SPLIT = SPLIT['money' if os.environ.get('PROFILE') == 'money' else 'story']
+
+
+def zones(total):
+    z = 60.0 if SECTION != 'full' else min(60.0, total / 6)
+    a = z if SECTION in ('first', 'full') else 0.0; b = total - z if SECTION in ('rest', 'full') else total
+    return [(n, lo, hi, s) for n, lo, hi, s in (('first minute', 0.0, min(a, total), EDGE), ('middle', a, b, MID), ('last minute', max(a, b), total, EDGE)) if hi - lo > .5]
+
+
+def choose(items, total):
+    """items: dict(n, t0, t1, kind 'pic'|'2d'|'info'|None, keep=True when he must stay, force=True when he must go) -> set of n without him"""
+    out = {i['n'] for i in items if i.get('force')}
+    def run_ok(n):
+        idx = next(k for k, i in enumerate(items) if i['n'] == n); on = lambda k: 0 <= k < len(items) and (k == idx or items[k]['n'] in out)
+        a = b = idx
+        while on(a - 1): a -= 1
+        while on(b + 1): b += 1
+        return b - a + 1 <= MAX_RUN and items[b]['t1'] - items[a]['t0'] <= MAX_SECS
+    d = lambda i: i['t1'] - i['t0']
+    all_t = {k: sum(d(i) for i in items if i['kind'] == k) for k in SPLIT}
+    for _, lo, hi, share in zones(total):
+        here = [i for i in items if lo <= (i['t0'] + i['t1']) / 2 < hi]; want = share * (hi - lo)
+        while True:
+            left = want - sum(d(i) for i in here if i['n'] in out)
+            c = [i for i in here if i['n'] not in out and i['kind'] and not i.get('keep') and d(i) >= 2.5 and d(i) / 2 <= left and run_ok(i['n'])]
+            if not c: break
+            def score(i):
+                k = i['kind']; used = sum(d(j) for j in items if j['n'] in out and j['kind'] == k); goal = max(.1, SPLIT[k] * all_t[k])
+                near = sum(1 for j in items if j['n'] in out and abs(j['n'] - i['n']) == 1)
+                return ((goal - used) / goal - .22 * near, -i['n'])
+            out.add(max(c, key=score)['n'])
+    return out
+
+
+def report(items, out, total):
+    d = lambda i: i['t1'] - i['t0']; L = []; off = sum(d(i) for i in items if i['n'] in out)
+    want = sum(s * (hi - lo) for _, lo, hi, s in zones(total)) / total * 100
+    L.append('PRESENTER ON SCREEN %.0f%%, full screen without him %.0f%% (plan for this part: %.0f / %.0f)' % (100 - off / total * 100, off / total * 100, 100 - want, want))
+    for n, lo, hi, s in zones(total):
+        o = sum(max(0, min(hi, i['t1']) - max(lo, i['t0'])) for i in items if i['n'] in out); L.append('  %s: with him %.0f%% (plan %.0f%%)' % (n, 100 - o / (hi - lo) * 100, 100 - s * 100))
+    for k, name in (('pic', 'pictures'), ('2d', '2D animation'), ('info', 'infographics, boards, maps')):
+        t = sum(d(i) for i in items if i['kind'] == k); o = sum(d(i) for i in items if i['kind'] == k and i['n'] in out)
+        L.append('  %s: with him %.0f%%, full screen %.0f%% of the video' % (name, (t - o) / total * 100, o / total * 100))
+    if abs(off / total * 100 - want) > 7: L.append('WARNING: presenter time is off the plan. Too much of him: more 2D scenes and infographics as own scenes, or HOST_OFF. Too little: HOST_ON')
+    run = secs = 0
+    for i in items:
+        if i['n'] in out: run += 1; secs += d(i)
+        else: run = secs = 0
+        if run > MAX_RUN or secs > MAX_SECS + .1: L.append('WARNING: too long without him around %.0f s (max %d scenes / %.0f s)' % (i['t0'], MAX_RUN, MAX_SECS)); run = secs = 0
+    return L

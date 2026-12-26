@@ -8,6 +8,7 @@ import tnmap, forest2d, anim2d   # painters: info.tn_zoom, info.forest_density, 
 from engine import *   # noqa
 import placement as PL
 import opening as OP
+import hosttime as HT
 # Picture placement chosen by the user in the first message: 'old' (L1/L2/L3 as before) or 'new' (full-bleed, behind-presenter and
 # two-pictures-at-once layouts with a built-in variety scheduler, see placement.py). Set by the environment variable PLACEMENT.
 PLACEMENT = os.environ.get('PLACEMENT', 'old')
@@ -46,6 +47,8 @@ WID = {2: 'failx', 4: 'bonus', 16: 'costdown', 19: 'stat30'}
 PARTNER = {2: 'b03', 19: 'b02'}
 ROUND = set()   # normal pictures whose main subject sits near the centre, checked by eye, e.g. {'a07'}. Only these may appear in a round frame, see round_ok()
 CALL = {}
+OUTFIT = {}   # M3's clothes, {first line of a scene: 'navy'|'check'|'teal'|'black'|'olive'}, worn until the next entry; empty = a new one at topic changes (CH)
+HOST_ON, HOST_OFF = set(), set()   # HOSTTIME=new: first lines of scenes where the presenter must stay / must go (the rest is chosen by hosttime.py)
 SRC = {}   # small source text on a scene, only where the voice names the source: {first line of the scene: 'EB RATE CARD'}
 TM = {0: ['a01', 'a02'], 1: ['a03'], 2: ['a04'], 3: ['a07'], 4: ['a10'], 7: ['a06'], 12: ['b04'], 16: ['b05'], 17: ['a09'], 19: ['b01']}
 SETS = [['a'], ['b']]   # theme 0..8
@@ -242,7 +245,7 @@ def edge_x(target, scale, poses, m=22):
     return max(lo, min(hi, target))
 def big_back(fn, cx, k=1.17, ncy=686):
     '''draw a content panel (centre cx, 659) and show it k times larger, centred on ncx, ncy'''
-    ncx = 1235 if cx > 960 else 685
+    ncx = 960 if cx == 960 else 1235 if cx > 960 else 685
     def f(cv, t):
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(ov, t)
         ov = ov.transform((W, H), Image.AFFINE, (1 / k, 0, cx - ncx / k, 0, 1 / k, 659 - ncy / k), Image.BICUBIC)
@@ -256,6 +259,15 @@ def round_ok(tile, start, secs):
     if _rnd['used'] + secs > max(ROUND_SHARE * _rnd['total'], 4.0): return False
     _rnd['used'] += secs; _rnd['last'] = start; return True
 
+TWO_D = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
+import outfits as _OF
+HOSTS = []; SOLO = set()   # scenes, and the ones shown full screen without the presenter
+def sc_name(li): return str(INFO[li][2].get('name', ''))
+def full_band(cv):
+    '''soft dark band behind the small heading of a full-screen 2D scene'''
+    if 'fb' not in _base:
+        a = np.zeros((230, W, 4), np.uint8); a[..., :3] = (6, 8, 22); a[..., 3] = (200 * np.clip(1 - np.arange(230) / 230, 0, 1) ** .8).astype(np.uint8)[:, None]; _base['fb'] = Image.fromarray(a, 'RGBA')
+    cv.alpha_composite(_base['fb'], (0, 0))
 def build():
     # 1. group lines into scenes
     items = []       # dict(lines=[i..], t0, t1)
@@ -276,11 +288,25 @@ def build():
     for g in items:
         g['tiles'] = [] if g['card'] else [t for l in g['lines'] for t in TM.get(l, [])]
     _rnd['total'] = sum(g['t1'] - g['t0'] for g in items if g['tiles'] and g['lines'][0] not in INFO)
+    # presenter time and clothes
+    for g in items:
+        li = g['lines'][0]; kind = INFO[li][0] if li in INFO else None; nm = str(INFO[li][2].get('name', '')) if kind == 'clip3d' else ''
+        words = ' '.join(str(w) for w in HD.get(li, ('', ''))[:2]).upper(); last = g['t1'] > TOT - 12 and HT.SECTION != 'first'
+        k = None if g['card'] else ('info' if nm.startswith(('wb_', 'map_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
+        HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
+                          or (g['t0'] < 10 and HT.SECTION != 'rest') or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
+    if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
+    wear = dict(OUTFIT)
+    if not wear:
+        n = 0; at = 0.0; wear[0] = _OF.ORDER[0]
+        for c in CH:
+            if LN[c]['t0'] - at >= 60 and n < 4: n += 1; at = LN[c]['t0']; wear[c] = _OF.ORDER[n]
     # 4. build scene specs
     lay_prev = None; pose_prev = None; ci = 0; zc = 0; sc_i = 0; pic_hist = []; PIC_T = [0.0, 0.0]; PIC_K = {}
     for g in items:
         t0, t1 = g['t0'], g['t1']; dur = t1 - t0; th = g['th']
-        sc = dict(n=g['n'], t0=t0, t1=t1, th=th, pics=[], texts=[], host=None, special=g['special'], lines=g['lines'])
+        sc = dict(n=g['n'], t0=t0, t1=t1, th=th, pics=[], texts=[], host=None, special=g['special'], lines=g['lines'],
+                  wear=wear[max([l for l in wear if l <= g['lines'][0]], default=min(wear))])
         SFX.append((t0, 'whoosh' if not g['card'] else 'chime'))
         if g['card']:
             pn = CH.index(g['lines'][0]) + 1
@@ -360,7 +386,9 @@ def build():
         elif PLACEMENT == 'new' and has_pic:
             lay = PL.choose(g['n'], len(g['tiles']), dur, t0, pic_hist, opening=not HOOK_CLIP, full_t=PIC_T[0], tot_t=PIC_T[1], mood=mood, kt=PIC_K,
                           vs=any(w in (main + ' ' + sub).upper() for w in (' VS', 'VS ', 'VERSUS', 'BEFORE', 'AFTER', 'OLD', 'NEW')))
-        if (PLACEMENT == 'new' and has_pic and g['lines'][0] not in INFO and g['lines'][0] not in WID and len(g['tiles']) == 1 and round_ok(g['tiles'][0], t0, dur)):
+        solo = g['n'] in SOLO
+        if solo: lay = ('S2' if INFO[lines0][0] == 'clip3d' and anim2d.clip_width(sc_name(lines0)) >= 1600 else 'S1') if lines0 in INFO else 'F1'
+        if (not solo and PLACEMENT == 'new' and has_pic and g['lines'][0] not in INFO and g['lines'][0] not in WID and len(g['tiles']) == 1 and round_ok(g['tiles'][0], t0, dur)):
             lay = 'R1' if g['n'] % 2 == 0 else 'R2'      # rare round layout
         if has_pic and g['lines'][0] not in INFO:
             pic_hist.append(lay); PIC_T[1] += dur; PIC_K[PL.KIND(lay)] = PIC_K.get(PL.KIND(lay), 0.0) + dur
@@ -370,7 +398,13 @@ def build():
         sc['cam'] = CAM.get(g['lines'][0])
         # texts
         sub_t = t0 + (1.3 if dur > 3.4 else 0.9)
-        if lay == 'N1':   # news bar: heading + sub heading inside the dark lower-third bar, left side
+        if lay in ('S1', 'S2'):   # full screen without the presenter: small heading at the top, everything else for the content
+            sc['texts'].append(lambda cv, t, m=main, c=col, st=ms, T0=t0: tx(cv, m, fit(m, 84, 1500), c, 960, 66, t, T0 + 0.3, st))
+            SFX.append((t0 + 0.3, 'pop'))
+            if sub:
+                sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL): tx(cv, s, fit(s, 50, 1400), cc, 960, 140, t, ST, 'wipe', box=False))
+                SFX.append((sub_t, 'pop'))
+        elif lay == 'N1':   # news bar: heading + sub heading inside the dark lower-third bar, left side
             size = fit(main, 100, 1180)
             sc['texts'].append(lambda cv, t, m=main, s=size, c=col, st=ms, T0=t0, nx=PL.news_text_x(g['n']): tx(cv, m, s, c, nx, 868, t, T0 + 0.3, st))
             SFX.append((t0 + 0.3, 'pop'))
@@ -405,17 +439,21 @@ def build():
                 sc['texts'].append(lambda cv, t, s=sub, x=tcx, yy=yy, ST=sub_t, cc=(MG if col != MG else CY): sticker(cv, s, fit(s, 72, 900, 36), cc, WH, x, yy, t, ST, -3))
                 SFX.append((sub_t, 'pop'))
         # host
-        if lay == 'L1': sc['host'] = dict(x=edge_x(230, .58, pl), scale=0.58, bottom=H - 40, poses=pl, expr=expr)
+        if solo: pass
+        elif lay == 'L1': sc['host'] = dict(x=edge_x(230, .58, pl), scale=0.58, bottom=H - 40, poses=pl, expr=expr)
         elif lay == 'L2': sc['host'] = dict(x=edge_x(1690, .58, pl), scale=0.58, bottom=H - 40, poses=pl, expr=expr)
         elif lay == 'L3': sc['host'] = dict(x=1640, scale=0.55, bottom=H - 40, poses=pl, expr=expr)
         elif lay in PL.NEW_LAYS: sc['host'] = PL.host_for(lay, g['n'], pl, expr)
         elif lay == 'L4': sc['host'] = dict(x=1480, scale=0.92, top=100, poses=pl, expr=expr)
         else: sc['host'] = dict(x=edge_x(330, .92, pl), scale=0.92, top=100, poses=pl, expr=expr)
         if g['lines'][0] in INFO:
-            kind = INFO[g['lines'][0]][0]; icx = 1290 if lay == 'L1' else 640
+            kind = INFO[g['lines'][0]][0]; icx = 960 if solo else 1290 if lay == 'L1' else 640
             sc['kind'] = kind; sc['clip'] = str(INFO[g['lines'][0]][2].get('name', '')) if kind == 'clip3d' else ''
             fn = getattr(I, kind); kw = INFO[g['lines'][0]][2] if len(INFO[g['lines'][0]]) > 2 else {}
-            sc['back'] = big_back(lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw), icx)
+            sc['back'] = big_back(lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw), icx, *((1.36, 616) if solo else ()))
+            if lay == 'S2':
+                def full2d(cv, t, T0=t0, T1=t1, kw=kw): anim2d.clip3d(cv, t, T0, T1, 960, 540, **dict(kw, full=True)); full_band(cv)
+                sc['back'] = full2d
             if kind == 'bigstat': SFX.append((t0 + 0.5, 'rise')); SFX.append((t0 + 2.9, 'hit'))
             elif kind in ('flow',): [SFX.append((t0 + 0.6 + k * (max(2.0, dur - 1.0)) / 3, 'tick')) for k in range(3)]
             elif kind == 'vs': SFX.append((t0 + 0.3, 'tick')); SFX.append((t0 + 0.75, 'tick')); SFX.append((t0 + 0.9, 'hit'))
@@ -494,7 +532,7 @@ BO = [s['t0'] for s in SC]
 
 def source_tag(cv, txt, sc, k):
     """small 'Source: ...' label on the content side, above the bottom margin"""
-    f = fnt(28); txt = 'Source: ' + txt; w = f.getlength(txt); x = (sc.get('host') or {}).get('x', 0); cx = 1290 if x < 800 else 640 if x > 1100 else 1480
+    f = fnt(28); txt = 'Source: ' + txt; w = f.getlength(txt); x = (sc.get('host') or {}).get('x', 0); cx = 960 if not sc.get('host') else 1290 if x < 800 else 640 if x > 1100 else 1480
     im = Image.new('RGBA', (int(w) + 40, 36), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, im.width - 1, 35), 11, fill=(8, 10, 28, 215)); d.text((im.width / 2, 18), txt, font=f, fill=(225, 230, 245, 255), anchor='mm')
     if k < 1: im.putalpha(im.getchannel('A').point(lambda a: int(a * k)))
@@ -502,7 +540,7 @@ def source_tag(cv, txt, sc, k):
 
 
 def scene_draw(sc, cv, t, fr, outgoing=False):
-    t0 = sc['t0']
+    t0 = sc['t0']; E.set_outfit(sc.get('wear'))
     if sc.get('back'): sc['back'](cv, t)
     for p in sc['pics']: draw_pic(cv, p, t, outgoing)
     if sc.get('host'): draw_host(cv, sc['host'], t, fr, t0, outgoing)
@@ -519,7 +557,7 @@ def opening_frame(fr, t):
     o = OP.scene(n, OP.tiles(TM, OPENING), 0.0, 10.0, PL)
     cv = draw_bg2(t, base['th'], dict(base, bgtile=None))
     for p in o['pics']: draw_pic(cv, p, t, False)
-    draw_host(cv, o['host'], t, fr, OP.PHASES[n][0], False)
+    E.set_outfit(base.get('wear')); draw_host(cv, o['host'], t, fr, OP.PHASES[n][0], False)
     x, y, mw = o['head']
     at = max(base['t0'], OP.PHASES[n][0] if n == 2 else 0.0)
     if main: tx(cv, main, fit(main, 120, mw), YL, x, y, t, at + 0.1, 'pop')
@@ -575,11 +613,20 @@ if __name__ == '__main__':
                 if (re.match(r"(?:DON'T |ALWAYS |JUST )?(?:BUY|SELL|INVEST|SKIP|PICK|CHOOSE)\b", _u) and not re.search(r"\?| OR | VS ", _u)) or re.search(r"\bMUST BUY\b|\bBEST CHOICE\b|\bYOU SHOULD\b", _u):
                     print('WARNING: line', _l, 'orders the viewer on screen:', _t, '- make it a question, a story or a result (BUY OR RENT?, ARVIND BOUGHT AN EV, WINNER: EV)')
         print('placement:', PLACEMENT)
-        two = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
+        two = TWO_D
         t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_'))))
         need = 30 if os.environ.get('PROFILE') == 'money' else 35
         print('2D ANIMATION SHARE', round(t2 / TOT * 100, 1), '% (need', need, '%)', 'OK' if t2 / TOT * 100 >= need else 'TOO LOW')
         for _l in PL.variety_report(SC, HOOK_CLIP, new=PLACEMENT == 'new'): print(_l)
+        if HT.MODE == 'new':
+            for _l in HT.report(HOSTS, SOLO, TOT): print(_l)
+            for s in SC:
+                if s['lay'] == 'S1' and s.get('kind') == 'clip3d' and not s['clip'].startswith(('wb_', 'map_')): print('note: line', s['lines'][0], s['clip'], 'has small frames, shown as a big panel; render it again with HOSTTIME=new for full screen')
+        else: print('presenter time: old (in every scene)')
+        if CHAR == 'M3':
+            _w = [(s['t0'], s['wear']) for k, s in enumerate(SC) if k == 0 or s['wear'] != SC[k - 1]['wear']]
+            print('clothes:', ', '.join('%d:%02d %s' % (a // 60, a % 60, b) for a, b in _w))
+            if len(_w) > 6 or any(b[0] - a[0] < 30 for a, b in zip(_w, _w[1:])): print('WARNING: clothes change too often (3 to 5 times in a full video, at topic changes)')
         print('round frame: %.1f s = %.1f%% of picture time (max 5%%)' % (_rnd['used'], _rnd['used'] / max(.1, _rnd['total']) * 100))
         if not HOOK_CLIP:
             SFX.extend([(3.0, 'pop'), (6.0, 'hit')])

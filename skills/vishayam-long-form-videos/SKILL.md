@@ -36,17 +36,19 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `records/
 ## FIRST REPLY (every new video, before any other work)
 **A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If the download fails, follow GITHUB, and go on to B.
 
-**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
+**B. Ask these 6 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
 1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
-2. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
-3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
-4. **Background music?** Yes / No. [default: yes]
-5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
+2. **Presenter on screen: old or new?** "Old: he is in the scenes as before" / "New: about 45% with him, 55% full screen without him". [default: old]
+3. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
+4. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
+5. **Background music?** Yes / No. [default: yes]
+6. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
 
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
 What the answers mean:
 - **Presenter** -> `CHAR=H1|M2|F1|M3`. "New" -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
+- **Presenter on screen** -> `HOSTTIME=old|new`, see PRESENTER TIME.
 - **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. Each answer holds for the whole video.
 - **Never asked**: sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
@@ -62,7 +64,7 @@ What the answers mean:
 7. **Render** with `tools/safe_render.py` (see RENDER).
 8. **Look at the result**: about 30 stills across a full section (about 10 for a small fix), the joins between chunks, and a 16-frame strip of the presenter's face while speaking. Fix and re-render what fails.
 9. **Finish** with `tools/finish.py`: disclaimer, volume and (full video only) the ending in one go. Then deliver.
-10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, how many 2D scenes are new, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
+10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, with / without the presenter (new), how many 2D scenes are new, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
 
 **Never update this skill by yourself (user rule 2026-12-24).** You may suggest improvements and fixes at any time; first show the update plan, then change the skill only after he says "update". When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
 
@@ -109,6 +111,15 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 - Money-math: a live ₹ number, subtraction, scoreboard or cutoff graphic at least every 15 to 20 s.
 - **Money story order** (Pocket-Trap, Business P&L, Salary blueprint, Brand decode; his own blueprint wins if he pastes one): hook with the big ₹ number → Scoreboard 1 (`scoreboard`) → Twist 1, the hidden cost (`rupee_math`, a shake, a push-in) → Scoreboard 2 (same rows re-ranked, ▲▼ badges) → 3-zone cutoff (`cutoff_zones`: MONEY TRAP / CAREFUL / WINNER with the amount big, or LOSS / BREAK-EVEN / PROFIT) → lesson picture → one comment question → subscribe. Over 8 minutes: a second twist near the middle and a 2D scene at the mid-video dip.
 
+## PRESENTER TIME (question 2, user rule 2026-12-26)
+**Old** (`HOSTTIME=old`): nothing changes, he is in the scenes as before. **New** (`HOSTTIME=new`): over the full video he is on screen about 45% of the time and 55% is full screen without him; the voice goes on. Put `HOSTTIME` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, and in new also `SECTION=first` (first 2 minutes), `rest` (section 2) or `full` (made in one go), so that only the real first and last minute count as such.
+- With him: first minute 70%, middle 40%, last minute 70%. The first 2 minutes alone therefore show him about 55%.
+- With him / without him, in % of the video. Story: pictures 25 / 15, 2D 5 / 30, infographics and maps 15 / 10. Money: pictures 18 / 12, 2D 5 / 25, infographics and maps 22 / 18. The kinds move a little with the script; the 45 / 55 total and the first / middle / last minute matter more.
+- `engine/hosttime.py` picks the scenes. He always stays for the hook, welcome, subscribe, a big twist (`CAM` shake or punch), the comment question and the ending. Never more than 3 full-screen scenes or 15 s without him. Correct single scenes with `HOST_ON` / `HOST_OFF` in the plan (first line of the scene); the closing lesson or a big reveal with him goes into `HOST_ON`.
+- Full screen means: a picture fills the screen, a 2D scene fills the screen, an infographic or map panel becomes much bigger in the middle, with a small heading at the top. Render the 2D scenes with `HOSTTIME=new` (full-size frames) and keep the top 180 px free of text; the checker reports text there. In new, 2D scenes also need enough detail for the full screen.
+- `plan.py info` prints the real shares; fix every WARNING. Tell him the real "with him / without him" % at delivery.
+- 45 / 55 is a judgement, not channel data. If he sends retention graphs, compare and suggest a change; change nothing by yourself.
+
 **2D TYPE**: **High 2D** = the full standard in `references/VISUALS.md`. **Basic 2D** (saves time) = one idea per line instead of 3, a flat simple scene mostly from the ready pieces in `kit2d/story_kit.js` and `kit2d.js`, one background plus one foreground layer, one simple action, little or no camera move, no extra secondary motion, clips of 6 s or less, built one after another. Same line match, no-repeat limit, 2D share and visual check. Do not promise saved minutes before they are measured.
 
 ## SCENE GRAMMAR (one scene per script line or short group)
@@ -117,6 +128,7 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 - **Layouts**, never the same twice in a row: presenter left; presenter right; content centre with presenter in a corner; big presenter with text.
 - **Placement (user rule 2026-12-25)**: the presenter stands near the screen corner with only a small gap (`edge_x` in `plan.py`), and the pictures, round pictures, infographic, map and 2D boxes are a little bigger. The engine does this by itself; do not shrink them back.
 - **Presenter**: full body, one pose per scene, never the same pose twice in a row. Poses: explain, idea, present, point, count, thumbs, think, arms, phone, cheer, wave, clap. Cheer and namaste only once or twice per video. Pose and mouth details per character: `references/CHARACTERS.md`.
+- **M3's clothes and blink (user rule 2026-12-26, in old and new)**: he blinks every 2 to 3.4 s by himself. 5 outfits: `navy`, `check`, `teal`, `black`, `olive` (his old clothes). He changes only when the topic changes, about 3 to 5 times in a full video, never within a topic. The engine does it at the `CH` lines; set it by hand with `OUTFIT = {first line of the scene: 'teal'}`. Section 2 must start in the outfit section 1 ended with, so always give it an `OUTFIT` with an entry for its first line. If he asks for other colours, or a new outfit: `references/CHARACTERS.md`.
 - **Pictures**: at most about 6 s each; a longer scene needs 2 or more. Zoom (max 10%, half in, half out, 30% none) and idle motion are automatic; never add a constant wobble. Vary the frames (neon, card, TV, film strip, polaroid, panel). A picture that would be small is shown as a pair. **One BIG plus one SMALL may be the same picture (a zoomed detail); two SMALL side by side are always different**, so give each its own prompt with a clearly different subject. Fill the gap between presenter and picture with a small widget.
 - **ROUND FRAME (user rule 2026-12-23)**: allowed but rare: about 5% of the picture time, about 3 s each (max 4 s), at least 30 s apart. Prompts never ask for a round picture. Look at the finished pictures and list in `ROUND` only those whose main subject sits near the centre and loses nothing important in a circle, on lines of 4 s or less; the engine keeps the limits and `plan.py info` prints the share. Check a still of each.
 - **Margins**: everything about 40 px above the bottom edge.
@@ -139,7 +151,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 5. Confirm: every picture used, music within its limits, the time estimate given.
 
 ## RENDER AND TIME REPORT
-- **Always `tools/safe_render.py`, in the background** (a shell call dies at 300 s). Inside the engine folder: `CHAR=M2 PLACEMENT=old setsid nohup python ../tools/safe_render.py --audio final_audio.wav --out ../final.mp4 > ../render.log 2>&1 &` (use the music mix as `--audio` when there is one), then wait for `final.mp4.done` or `final.mp4.failed`.
+- **Always `tools/safe_render.py`, in the background** (a shell call dies at 300 s). Inside the engine folder: `CHAR=M2 PLACEMENT=old HOSTTIME=old setsid nohup python ../tools/safe_render.py --audio final_audio.wav --out ../final.mp4 > ../render.log 2>&1 &` (use the music mix as `--audio` when there is one), then wait for `final.mp4.done` or `final.mp4.failed`.
 - It splits into chunks, checks each, retries once and joins only when all are good. On a failure read `seg/cNN.log`, fix, run the same command again: good chunks are reused if nothing changed. `--fresh` renders all again. Use another `--work` folder for section 2. Never join chunks by hand unchecked. For a small late fix use the overlay method in EDITING.md.
 - **One time estimate**: `python ../tools/safe_render.py --estimate SECONDS` gives the render minutes. Before anything is measured it uses 1.5 min per video minute; section 1 measures the real speed and the estimate for the rest uses that. Add your own time for setup, pictures, 2D scenes and checks (about 10 to 20 min). Say the estimate at the start and the real minutes at the end.
 

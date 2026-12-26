@@ -7,7 +7,7 @@ The presenter pictures are in `characters/` of the GitHub repo (see GITHUB in SK
 | H1 | male, glasses, red sweater and dark vest | `faces2/`, `poses2/` |
 | M2 | male, olive jacket, white tee | `m2/` |
 | F1 | female, ponytail, mint jacket | `f1/` |
-| M3 | male, glasses, curly hair, beard, brown-olive jacket | `m3/` |
+| M3 | male, glasses, curly hair, beard, brown-olive jacket (5 outfits, see below) | `m3/` |
 
 - `character_picker.png` is the picture shown to the user before he picks a presenter.
 - `characters/<CODE>/` holds what goes into the `engine/` folder. Do not rename or re-save the pictures.
@@ -20,7 +20,8 @@ The presenter pictures are in `characters/` of the GitHub repo (see GITHUB in SK
 - **Silent poses** (his own drawn face, no lip-sync): walk_side1, walk_side2, lean, glance, laugh. Use them only in gaps with no speech. The bow pose was removed at the user's request: never use a bow.
 - **Pose use (user rule, 2026-12-18)**: most scenes use the same poses as the old characters: explain, idea, present, point, count, thumbs, arms, phone, wave (and `think` -> idea). Use `cheer` (both hands up) and `namaste` (வணக்கம்) only a few times in a whole video, never all the time: namaste once on the welcome or thank-you line, cheer once or twice on the biggest win. Other M3 poses (count2, count3, offer, chest, stop, you, surprised, explain2) are fine as occasional extras for a matching beat.
 - **Mouth (user approved v4)**: `mouth_mix(frame)` builds a smooth continuous mouth from the voice: loudness against the local 400 ms peak gives the opening for each syllable, F1 makes open vowels a little bigger, F2/F1 pick the shape family (ah / ee-eh / oh-oo), jaw attack/release smoothing, mouth 1 frame ahead of the sound, adjacent mouth cells blended by weight. Never wide open (cell 5 and 7 are never used, the largest is a 30% blend toward medium "ah"), never full-teeth grins (cells 9, 12, 13, 15, 16 unused), the mouth closes fully in pauses. Engine integer mouth codes are remapped the same way.
-- **Eyes never move** for M3 and for every new character (no blinks, no brow raises, no glances): user choice. New characters need no eye sheet.
+- **Eyes: M3 blinks (user rule 2026-12-26)**, a quick blink every 2 to 3.4 s, now and then a double one. Nothing else moves: no brow raises, no glances. The eyelids are drawn by `engine/outfits.py` (`lid`) on his face picture, so no eye sheet is needed. A new character keeps still eyes until its own eyelid points (`EYES`) are measured and its rig has `BLINK` and `LIDS`; the points in the file fit only M3's face.
+- **Clothes (user rule 2026-12-26)**: `engine/outfits.py`, `LOOKS`: `navy` (navy jacket, white tee, khaki pants), `check` (red checked shirt, black tee), `teal` (teal jacket, striped tee), `black` (black jacket, yellow tee, blue jeans), `olive` (original). Colours are changed by code on the same drawings, all poses. Another colour or pattern: add a line to `LOOKS` in the project (plain, stripe, check), then look at stills of every pose used: no old colour left on collar or shoulders, watch and phone unchanged. Save it to the skill only when he says "update". Another dress shape (kurta, veshti, formal shirt) cannot be made this way: it needs new pose sheets of him in that dress.
 - Head motion stays tiny (small tilt and nod with the voice) and the body breathes; no other face animation.
 
 ## OTHER PRESENTERS

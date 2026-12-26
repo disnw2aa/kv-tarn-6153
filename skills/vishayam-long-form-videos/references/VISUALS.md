@@ -87,6 +87,7 @@ For every 2D line write: sentence -> idea -> why this shows it. Think of 3 ideas
 - `python tools/story2d_render.py stills scene.js` -> open the stills and LOOK. Look at every CHECK line (a label held half off screen by the camera is a bug: reframe), and at what the checker cannot see: cut-off people, things on faces, signs or counters that do not match the story, washed-out flashes, a scene that looks flat or static (redo it).
 - `python tools/story2d_render.py render scene.js` then `INFO = {i: ('clip3d', 'L1', dict(name='k2_scene'))}`. Set DUR to the scene length.
 - After `sfx.py`: `python tools/story2d_render.py mix final_audio.wav out.wav scene.js@SCENE_START ...` (quiet; voice stays clear).
+- With `HOSTTIME=new` the scene may fill the whole screen: put `HOSTTIME=new` in front of both commands (full-size frames, and the check for text under the heading: keep the top 180 px free of text and faces).
 - The panel is about half screen size: text size 80 or more on the 1920x1080 canvas. Money from 1 lakh up uses `rsName`. Label invented numbers EXAMPLE NUMBERS and reduced diagrams SIMPLIFIED, without leaving out a step the script names.
 
 **6. After the video** add genuinely new reusable pieces (a prop, an actor, an infographic painter) to `kit2d/` or `engine/`, not whole scenes. The bundled code is a starting point, not a limit.

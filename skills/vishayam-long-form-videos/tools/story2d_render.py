@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fresh 2D story scenes. One scene = one .js file (see SKILL.md, STORY 2D SCENES).
   python tools/story2d_render.py stills scene.js      6 stills in <scene>_stills.jpg + text bug report
-  python tools/story2d_render.py render scene.js      -> engine/clips/k2_<scene>/ (play with clip3d), same checks
+  python tools/story2d_render.py render scene.js      -> engine/clips/k2_<scene>/ (play with clip3d), same checks; HOSTTIME=new in front: full-size frames for full screen
   python tools/story2d_render.py video scene.js       -> <scene>.mp4 full screen sample with quiet sound
   python tools/story2d_render.py mix voice.wav out.wav scene.js@START [...]   adds the quiet scene sounds
 """
@@ -39,6 +39,7 @@ def check(pg, dur):
             if x0 < 0 or y0 < 0 or x1 > 1920 or y1 > 1080:      # a sign passing with the camera is fine; standing still cut is a bug
                 now[s] = (x0, y0)
                 if s in last and abs(last[s][0]-x0) < 2 and abs(last[s][1]-y0) < 2: bad.setdefault(f'cut at edge: {s}', t)
+            if os.environ.get('HOSTTIME') == 'new' and y0 < 180 and x0 < 1500 and x1 > 420: bad.setdefault('under the scene heading (keep the top 180 px free of text): ' + re.sub(r'[\d,]+', '#', s), t)
             for s2, a0, b0, a1, b1 in bx[k+1:]:
                 if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1: bad.setdefault(f'overlap: {s} / {s2}', t)
         last = now
@@ -69,7 +70,7 @@ def run(mode, scene):
             if mode == 'render':
                 out = ROOT/f'engine/clips/k2_{stem}'; out.mkdir(parents=True, exist_ok=True)
                 for f in out.glob('*.jpg'): f.unlink()
-                sink = ['-vf','scale=1068:601,crop=1068:588','-q:v','3','-start_number','0',str(out/'%04d.jpg')]
+                sink = ([] if os.environ.get('HOSTTIME') == 'new' else ['-vf','scale=1068:601,crop=1068:588']) + ['-q:v','3','-start_number','0',str(out/'%04d.jpg')]
             else:
                 out = f'{stem}.mp4'; wav_from(meta['sfx'], dur, f'{tmp}/s.wav')
                 sink = ['-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-shortest',out]

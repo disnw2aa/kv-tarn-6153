@@ -3,11 +3,13 @@ prep() -> (P, F, F);  compose(pose, eye, mouth) -> (RGBA PIL, (gcx, gcy, gw)).
 Sprites in engine/m3/ (from characters/ in the GitHub repo): face/A01..A20.png (registered mouth set, A01 = base face),
 poses/<name>.png (RGBA, own head already removed on talking poses), fit.json (head -> pose affine, silent flag).
 Mouth: smooth continuous lip-sync. mouth may be an int (engine code) or a tuple (cellA, cellB, weight) from
-mouth_mix(frame). Eyes never move for M3 (user choice): the eye argument is ignored.
+mouth_mix(frame). eye: 1 = open, 2..5 = steps of a blink (LIDS). The eyes only blink, they never look around (user rule 2026-12-26).
+set_outfit(name) changes his clothes (outfits.py).
 Silent poses (walk_side1, walk_side2, lean, glance, laugh) keep their own drawn face: use them only where he is not speaking."""
 import os, json, math
 import numpy as np, cv2
 from PIL import Image
+import outfits
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm3')
 META = json.load(open(f'{D}/fit.json'))
 SCALE = META.pop('_scale', {'pose': 1.0, 'face': 1.0})   # small pack: files saved smaller, scaled back up at load
@@ -17,6 +19,33 @@ POSES = [k for k in META if not META[k]['silent']]
 SILENT = [k for k in META if META[k]['silent']]
 SHORT = {}
 _c = {}
+BLINK = (2, 3, 3, 4, 5)                                  # eye codes of one blink, one per frame
+LIDS = {2: .45, 3: 1.0, 4: .6, 5: .2}
+OUTFIT = 'olive'
+def set_outfit(name):
+    global OUTFIT
+    if name not in outfits.LOOKS: raise SystemExit(f'unknown outfit {name}: ' + ', '.join(outfits.LOOKS))
+    OUTFIT = name
+
+_dress = {}
+def _refs():
+    if 'ref' not in _dress:
+        a = np.array(_load()['P']['explain']); _dress['ref'] = outfits.recolor(a[..., :3], a[..., 3], 'olive')[1]
+    return _dress['ref']
+def body(pose):
+    c = _load(); k = (OUTFIT, pose)
+    if outfits.LOOKS[OUTFIT] is None: return c['P'][pose]
+    if k not in _dress:
+        a = np.array(c['P'][pose]); a[..., :3] = outfits.recolor(a[..., :3].copy(), a[..., 3], OUTFIT, top=int(a.shape[0] * (.04 if pose == 'lean' else .2)) if META[pose]['silent'] else 0, ref=_refs())[0]
+        _dress[k] = Image.fromarray(a, 'RGBA')
+    return _dress[k]
+def base_face(eye):
+    f = _load()['RA'][1]; p = LIDS.get(eye, 0) if f.shape[1] == 624 else 0; k = ('face', OUTFIT, p)
+    if k not in _dress:
+        if outfits.LOOKS[OUTFIT] is not None:             # only the bit of collar and tee under the chin
+            rgb = np.clip(f, 0, 255).astype(np.uint8)[..., ::-1].copy(); f = outfits.recolor(rgb, np.full(rgb.shape[:2], 255), OUTFIT, top=int(rgb.shape[0] * .69), ref=_refs(), face=True)[0][..., ::-1].astype(np.float32)
+        _dress[k] = outfits.lid(f, p)
+    return _dress[k]
 
 def _load():
     if _c: return _c
@@ -49,27 +78,27 @@ def prep():
 # engine's old integer mouth codes -> M3 cells (no wide-open, no full-teeth shapes)
 INT2CELL = {1: 14, 10: 14, 2: 2, 3: 3, 4: 3, 5: 4, 7: 6, 9: 10, 11: 10, 12: 3}
 
-def head(mouth):
+def head(mouth, eye=1):
     c = _load(); RA, MM, OFF = c['RA'], c['MM'], c['OFF']
     if isinstance(mouth, tuple):
         a, b, w = mouth; m = (RA[a] + OFF[a]) * (1 - w) + (RA[b] + OFF[b]) * w
     else:
         k = INT2CELL.get(mouth, mouth if mouth in RA else 14); m = RA[k] + OFF[k]
-    out = RA[1] * (1 - MM) + m * MM
+    out = base_face(eye) * (1 - MM) + m * MM
     return np.clip(out, 0, 255).astype(np.uint8), c['A']
 
 def compose(pose, eye=1, mouth=14, rot=0.0, dy=0.0):
     """rot (degrees) and dy (px, head canvas) give a small head tilt / nod around the neck; 0 = still"""
     c = _load(); pose = ALIAS.get(pose, pose)
     if pose not in META: pose = 'explain'
-    base = c['P'][pose]; meta = META[pose]
+    base = body(pose); meta = META[pose]
     if meta['silent']:
         return base, (base.width / 2, base.height * 0.08, base.width * 0.25)
     F = np.array(meta['F'], np.float32)
     if rot or dy:
         s0 = c['s']; R = cv2.getRotationMatrix2D((522 * s0, 760 * s0), rot, 1.0); R[1, 2] += dy * s0
         F = (np.vstack([F, [0, 0, 1]]) @ np.vstack([R, [0, 0, 1]]))[:2].astype(np.float32)
-    hd, ha = head(mouth)
+    hd, ha = head(mouth, eye)
     W_, H_ = base.size
     hw = cv2.warpAffine(hd, F, (W_, H_), flags=cv2.INTER_AREA)
     aw = cv2.warpAffine(ha, F, (W_, H_))

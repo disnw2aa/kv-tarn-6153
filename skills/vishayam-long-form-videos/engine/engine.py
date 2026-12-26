@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from host import prep, compose
 CHAR = os.environ.get('CHAR', 'H1')      # H1, M2, F1, M3, or a newer character that ships its own host_<name>.py (characters/ in the GitHub repo)
 HSC = 1.0
+_rig = None
 if CHAR == 'F1':
     from host_f import prep, compose
     HSC = 1206 / 710.0
@@ -13,6 +14,7 @@ elif CHAR == 'M2':
     HSC = 1206 / 707.0                    # F1 sprites are 710 px tall, H1 sprites 1206 px
 elif CHAR == 'M3':
     from host_m3 import prep, compose     # M3: glasses, curly hair, olive bomber, maroon tee (sprites in engine/m3/)
+    import host_m3 as _rig
     HSC = 1206 / 1620.0                   # M3 standing poses are about 1505 px tall (+ headroom for raised hands)
 elif CHAR != 'H1':
     import importlib
@@ -109,8 +111,12 @@ P, E_, M_ = prep()
 _hc = {}
 
 
+def set_outfit(name):
+    if name and hasattr(_rig, 'set_outfit'): _rig.set_outfit(name)
+
+
 def host_img(pose, eye, mouth):
-    k = (pose, eye, mouth)
+    k = (pose, eye, mouth, getattr(_rig, 'OUTFIT', ''))
     if k not in _hc:
         if CHAR not in ('H1', 'F1', 'M2') and len(_hc) > 60: _hc.clear()   # M3 blends mouths: keep the cache small
         _hc[k] = compose(pose, eye, mouth)
@@ -176,11 +182,19 @@ def eye_frame(fr, expr):
 
 
 if CHAR not in ('H1', 'F1', 'M2'):
-    # M3 and newer characters: smooth continuous lip-sync from the voice (loudness + pitch + formants), eyes never move
+    # M3 and newer characters: smooth continuous lip-sync from the voice (loudness + pitch + formants)
     import importlib as _il
     _m3_mix = _il.import_module('host_' + CHAR.lower()).mouth_mix
     def mouth_frame(fr, happy): return _m3_mix(fr, AUD)
-    def eye_frame(fr, expr): return 1
+    def _blinks():                                        # a blink every 2 to 3.4 s, now and then a double one; only for rigs that have eyelids (BLINK)
+        ev = {}; rnd = random.Random(5); t = 1.4; seq = getattr(_rig, 'BLINK', ())
+        while seq and t < 3600:
+            for t2 in (t, t + .35) if rnd.random() < .12 else (t,):
+                for k, e in enumerate(seq): ev[int(t2 * FPS) + k] = e
+            t += rnd.uniform(2.0, 3.4)
+        return ev
+    _BL = _blinks()
+    def eye_frame(fr, expr): return _BL.get(fr, 1)
 
 
 # ------------------------------------------------------------------ helpers

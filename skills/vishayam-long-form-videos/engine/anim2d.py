@@ -22,6 +22,9 @@ def label(d, txt, r, t0=0.4, y=560, col=YL):
 
 # ---------------------------------------------------------------- clip player (clip3d is only its old name)
 _CL = {}
+def clip_width(name):
+    fd = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips', name, '0000.jpg')
+    return Image.open(fd).width if os.path.exists(fd) else 0
 def clip3d(cv, t, T0, T1, cx, cy, name='dart', cap=None, off=0.0, warp=None, **kw):
     r = t - T0 + off
     if warp:
@@ -31,8 +34,13 @@ def clip3d(cv, t, T0, T1, cx, cy, name='dart', cap=None, off=0.0, warp=None, **k
     n = _CL.get(name)
     if n is None: n = _CL[name] = len([f for f in os.listdir(fd) if f.endswith('.jpg')])
     i = max(0, min(n - 1, int(r * 24)))
-    p, d = I.frame(CY)
     fr = Image.open(f'{fd}/{i:04d}.jpg').convert('RGBA')
+    if kw.get('full'):                                   # full screen, no panel (scenes without the presenter)
+        k = max(1920 / fr.width, 1080 / fr.height); fr = fr.resize((round(fr.width * k), round(fr.height * k)), Image.LANCZOS) if abs(k - 1) > .001 else fr
+        cv.paste(fr.crop(((fr.width - 1920) // 2, (fr.height - 1080) // 2, (fr.width - 1920) // 2 + 1920, (fr.height - 1080) // 2 + 1080)), (0, 0)); return
+    if fr.width != 1068:                                 # full-size frames shown in the panel
+        fr = fr.resize((1068, round(fr.height * 1068 / fr.width)), Image.LANCZOS); y = (fr.height - 588) // 2; fr = fr.crop((0, y, 1068, y + 588))
+    p, d = I.frame(CY)
     bg = Image.new('RGBA', (PW, PH), (0, 0, 0, 0)); bg.paste(fr, (16, 16)); clipin(p, bg); d = ImageDraw.Draw(p)
     if cap: label(d, cap, r, 0.6)
     I.show(cv, p, cx, cy, t, T0)
