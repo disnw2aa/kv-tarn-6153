@@ -1,11 +1,11 @@
 ---
 name: "vishayam-long-form-videos"
-description: "Plan and render long-form Tamil explainer videos for his YouTube channels Vithai Enna and Vishayam Untold, or any channel name he types (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
+description: "Plan and render long-form Tamil explainer videos for his YouTube channels Profit Logic Tamil and Vishayam Untold, or any channel name he types (money-math, stories, place/history, how-it-works explainers): presenter rig (H1/M2/F1/M3), 2D kit, infographics, maps, first-2-minutes-then-the-rest workflow, upload pack. Separate from the Shorts/Reels skill."
 ---
 
-# Long-form video maker (Vithai Enna / Vishayam Untold)
+# Long-form video maker (Profit Logic Tamil / Vishayam Untold)
 
-Channels (Tamil, YouTube): விதை என்ன? | Vithai Enna, Vishayam Untold, or a name he types; asked for every video. Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
+Channels (Tamil, YouTube): Profit Logic Tamil, Vishayam Untold, or a name he types; asked for every video. Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
 
 Each rule is written once. This file is the flow and the main rules; read the detail file at the step that needs it:
 
@@ -38,7 +38,7 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `records/
 
 **B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
 1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
-2. **Which channel is this video for?** "விதை என்ன? | Vithai Enna" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
+2. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
 3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
 4. **Background music?** Yes / No. [default: yes]
 5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
@@ -77,7 +77,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 **No part cards**: the script has no spoken "பகுதி 1 / Part 1" lines and the video never shows PART or chapter title cards. A `CH` line is a normal scene with its own heading and visual; it only changes the background mood, and `PT` gives the YouTube chapter title (`plan.py info` prints the list). If an old script still says "பகுதி", put a normal scene on it. (`PART_CARDS=1` brings the old cards back, only if he asks.)
 
 ## CHANNEL NAME AND SUBSCRIBE CARD
-**The channel he picked (user rule 2026-12-24)**: on screen it is written `Vithai Enna`, `Vishayam Untold` or exactly the custom name. Once the script is there, compare its welcome line ("வணக்கம் மக்களே, இது ...": விதை என்ன = Vithai Enna, விஷயம் Untold = Vishayam Untold). If the voice says another channel, tell him in one line and ask what to do before making the video.
+**The channel he picked (user rule 2026-12-24)**: on screen it is written `Profit Logic Tamil`, `Vishayam Untold` or exactly the custom name. Once the script is there, compare its welcome line ("வணக்கம் மக்களே, இது ...": Profit Logic Tamil or ப்ராஃபிட் லாஜிக் தமிழ் = Profit Logic Tamil, விஷயம் Untold = Vishayam Untold). If the voice says another channel, tell him in one line and ask what to do before making the video.
 
 **One card for every channel (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
 - Render, always with the picked name: `CHANNEL="Name" python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Without a name the tool stops. English, Tamil and long two-line names fit by themselves. Look at a still of both.
