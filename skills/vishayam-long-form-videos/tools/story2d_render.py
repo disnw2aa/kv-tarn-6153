@@ -10,12 +10,16 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHROME = '/usr/bin/google-chrome'; FPS = 24; R = 44100
 
+def is_people(scene): return pathlib.Path(scene).read_text(encoding='utf-8').lstrip().startswith('// kit: people')
+
 def page_html(scene):
+    people = is_people(scene); cast = pathlib.Path(scene).resolve().parent / 'cast.js'       # cast.js = the people of this video, the same in every scene
+    kit = (ROOT/'kit2d'/('people.js' if people else 'story_kit.js')).read_text(encoding='utf-8') + ('\n' + cast.read_text(encoding='utf-8') if people and cast.exists() else '') + '\n'
     font = (ROOT/'kit2d/anton.ttf').as_uri()
     return (f'<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:An;src:url("{font}")}}body{{margin:0}}</style>'
-            '<canvas id="c" width="1920" height="1080"></canvas><script>\n' + (ROOT/'kit2d/story_kit.js').read_text(encoding='utf-8')
+            '<canvas id="c" width="1920" height="1080"></canvas><script>\n' + kit
             + pathlib.Path(scene).read_text(encoding='utf-8')
-            + "\nwindow.meta=()=>({dur:DUR,sfx:typeof SFX=='undefined'?[]:SFX});"
+            + "\nwindow.meta=()=>({line:typeof LINE=='undefined'?null:LINE,dur:DUR,sfx:typeof SFX=='undefined'?[]:SFX});"
               "window.frame=t=>{window.boxes=[];draw(t);return document.getElementById('c').toDataURL('image/jpeg',.92)};"
               "document.fonts.load('50px An').then(()=>window.ready=true);\n</script>")
 
@@ -28,6 +32,18 @@ def open_page(p, scene):
     try: pg.wait_for_function('window.ready', timeout=20000)
     except Error: raise SystemExit(f'scene did not load: {errs}')
     return b, pg
+
+def check_line(line, dur):
+    '''the scene must show the script line: who, does, object, feels, 3 ideas, and what happens at which spoken second'''
+    if not line: raise SystemExit("PROBLEM: a people scene needs const LINE={say:'the script line in English', who:'', does:'', object:'', feels:'', ideas:['','',''], beats:[[seconds,'what is seen'],...]}")
+    miss = [k for k in ('say', 'who', 'does', 'object', 'feels') if not str(line.get(k, '')).strip()]
+    if miss: raise SystemExit('PROBLEM: LINE is missing ' + ', '.join(miss))
+    if len({str(i).strip().lower() for i in line.get('ideas', []) if str(i).strip()}) < 3: raise SystemExit('PROBLEM: write 3 different ideas in LINE.ideas, the one used first')
+    beats = line.get('beats') or []
+    if len(beats) < 2 or any(not 0 <= b[0] < dur for b in beats): raise SystemExit(f'PROBLEM: LINE.beats needs 2 or more [second, what is seen] inside the {dur} s of the scene')
+    gaps = [b[0] - a[0] for a, b in zip([[0, '']] + beats, beats + [[dur, '']])]
+    if max(gaps) > 4: print(f'  CHECK: nothing new happens for {max(gaps):.1f} s: add a beat (every 1.5 to 3 s)')
+    print('line:', line['say'], '|', line['who'], '|', line['does'], '|', line['object'], '|', line['feels'])
 
 def check(pg, dur):
     """text cut at the screen edge or two texts on top of each other (fully shown text only)"""
@@ -60,11 +76,13 @@ def run(mode, scene):
     with sync_playwright() as p:
         b, pg = open_page(p, scene); meta = pg.evaluate('meta()'); dur = meta['dur']
         get = lambda t: base64.b64decode(pg.evaluate(f'frame({t})').split(',')[1])
-        check(pg, dur)
+        check(pg, dur); ts = [round(dur*(i+.6)/6, 2) for i in range(6)]
+        if is_people(scene):
+            check_line(meta['line'], dur); ts = [min(dur-.05, b[0]+d) for b in meta['line']['beats'] for d in (.12, .7)]      # stills right on the beats
         tmp = tempfile.mkdtemp()
         if mode == 'stills':
-            for i in range(6): open(f'{tmp}/{i}.jpg','wb').write(get(round(dur*(i+.6)/6, 2)))
-            subprocess.run(['ffmpeg','-y','-v','error','-i',f'{tmp}/%d.jpg','-vf','scale=640:-1,tile=2x3:padding=6','-frames:v','1',f'{stem}_stills.jpg'], check=True)
+            for i, t in enumerate(ts): open(f'{tmp}/{i}.jpg','wb').write(get(t))
+            subprocess.run(['ffmpeg','-y','-v','error','-i',f'{tmp}/%d.jpg','-vf',f'scale=640:-1,tile=2x{(len(ts)+1)//2}:padding=6','-frames:v','1',f'{stem}_stills.jpg'], check=True)
             print('->', f'{stem}_stills.jpg  (LOOK at it)')
         else:
             if mode == 'render':

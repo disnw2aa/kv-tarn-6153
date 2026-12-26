@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 2.7, 2026-12-26: story people scenes for High 2D: jointed people with feelings and actions (`kit2d/people.js`), script-match check in `tools/story2d_render.py`, examples in `samples/people_examples/`.
 - 2.6, 2026-12-26: 8 object infographics (bill, scale, note, pot, iceberg, towers, phone, snakes): `tools/object_info.py`, `kit2d/objects.js`, examples in `samples/objects/`.
 - 2.5, 2026-12-26: infographics without the presenter about 8% bigger; M3 wears 4 to 5 outfits, none more than about 30% of his time, change points chosen by `outfits.plan`.
 - 2.4, 2026-12-26: `rupee_math`: the total box keeps a gap to the bottom border.

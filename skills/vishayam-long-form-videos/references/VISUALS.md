@@ -112,6 +112,28 @@ For every 2D line write: sentence -> idea -> why this shows it. Think of 3 ideas
 
 **6. After the video** add genuinely new reusable pieces (a prop, an actor, an infographic painter) to `kit2d/` or `engine/`, not whole scenes. The bundled code is a starting point, not a limit.
 
+## STORY PEOPLE SCENES (kit2d/people.js, user rule 2026-12-26)
+Jointed people who walk, run, jump, ride, push, sit, give, wave, wipe sweat, sleep, cry, with feelings that change in the scene, in Tamil places. He approved this style ("new style"). For lines about what happens to a person.
+
+**From the line to the scene** (the tool refuses a scene without it):
+1. Split the line: WHO, DOES WHAT, with which OBJECT, FEELS what. All four must be seen on screen, understood with the sound off.
+2. Write 3 different ideas. Not the first obvious one (a man standing beside text), but one with an action, a turn and a small surprise that is still true to the line (the empty pocket, a moth, the daughter's coin). Never the same idea twice in a video, never an idea from the example files.
+3. Beats: what is seen at which spoken second (CTC time minus scene start). The main action lands on its spoken word; a new beat every 1.5 to 3 s; the feeling changes at least once.
+4. The place, props, camera, time of day and the other people are new in every scene. The main person stays the same through the video: put him in `cast.js` beside the scene files (`const HERO=make(MAN,{shirt:'#2f7fd1'});`), it is loaded by itself. Clothes of the others differ; never two people who look the same. Skin medium brown, decent clothes, no real person's face.
+
+**File** `name.js`: first line `// kit: people`, then
+`const LINE={say:'...',who:'...',does:'...',object:'...',feels:'...',ideas:['used one','...','...'],beats:[[.6,'...'],[2.4,'...']]};const DUR=9;const SFX=[[t,freq,len,gain,decay]];window.draw=t=>{...}`
+- **Order**: `sky(k,cam,t); layer(cam,.35,()=>far(k)); layer(cam,1,()=>{places; ground(k); people; props}); grade(k); example()`. `cam={x,y,z}` with `key(t,[[t,v],...])`: wide to show the place, close (z 1.5 to 2.2) on the key object or face, follow when he walks. `k`: 0 morning, .5 noon, 1 night. Indoors `room(k,{wall,floor,win})`.
+- **People**: MAN YOUTH OFFICE SHOPMAN OLD FARMER LADY GRANDMA GIRL BOY, changed with `make(BASE,{...})`. `person(WHO,x,y,scale,facing,{t,...})`, scale about 1.42, children 1.5, y = `GY+20..50`.
+- **Actions**: `const M=walk([[0,300],[2,900]])` then `person(HERO,M.x(t),...,{t,...M.gait(t)})` (feet never slide; children `walk(ks,1.5,46)`); `up`, `crouch` (crouch first, then jump, crouch on landing); `sit`, `seat`, `stool()`, `table()`; `...ride(t)` on `bike()`; `rot:-PI/2` lying; `hl`, `hr` hand targets from the chest, the 3rd number fades them in and out; `hold: notes / phone(colour) / bagHand()`; `pocket`, `lining`, `sweat`, `cry`. A missing action or prop is drawn in the scene file, and goes into the kit only when he says "update".
+- **Feelings**: `e:emo(t,[[0,'calm'],[2.4,'shock'],[3.6,'worry']])`: calm happy joy soft worry sad cry shock angry sleep. Use `tilt`, `lean`, `gy` (look up or down) with them.
+- **Movement**: anticipation before a big move, ease in and out, things react a moment later (hair `lag`, coins, dust), the hand reaches the object exactly (a hand in the air beside the thing it should hold is a bug), body weight when something heavy drops.
+- **Money**: `box(x,y,pop(t,a),'RENT','- '+rs(9000),'#ff6474')`, `note()`, `coin()`; from 1 lakh up `rsName`. `example()` only when the numbers are not from the script. No company or bank names, no logos.
+- **Text and heads**: keep the top 180 px free when the scene is full screen; nothing covers a face, a sign or a number.
+
+**Build**: `python tools/story2d_render.py stills x.js`, then `render x.js` (`HOSTTIME=new` in front for full screen); `video` and `mix` work too. The stills are taken right on the beats: LOOK at each: is the action of the line visible, hands on the object, feet on the ground, nobody covering the key thing, feeling readable? Redo a scene that is only a person standing beside text. Examples of the quality (never copy them): `samples/people_examples/`.
+**Limits**: no big crowds, fights, sports or detailed finger work; show those with an object or a metaphor.
+
 ## KIT2D PAGES (maps, diagrams, the subscribe card, older 2D pieces)
 Use `kit2d/kit2d.js` in a browser page (Canvas 2D, every frame a pure function of t), rendered to frames with `python tools/clip_render.py page.html scene SECONDS clips/scene` and shown in the panel by the engine painter `clip3d` (`INFO = {i: ('clip3d', 'L1', dict(name='scene'))}`, frames in `engine/clips/scene/0000.jpg...`, 24 fps, 1068x588). The page exposes `async setup(name)`, `draw(t)` returning a JPEG dataURL, and `window.ready = true`.
 - Look: flat vector explainer style, smooth motion with easing, 3 to 5 parallax layers (`stage().layer(depth, fn)`, camera `cam.x/y/zoom`), moods `MOOD.dawn/day/dusk/night/fog`, soft light rays, fog bands, vignette, ambient tint. Something moves every 1.5 to 3 s; slow camera pan or push on every shot.
