@@ -35,6 +35,26 @@ Rules: an infographic scene has no picture over it; text inside boxes wraps to a
 - **Extras**: morphing shapes (circle → bar → icon), particles flowing along arrows, a magnifier zooming into one part of a chart, radar/scan sweep for searches, a stopwatch for time pressure, a heat-map that warms up.
 Rules: one message per infographic, motion follows the voice beat, ease in and out (no linear moves), finish moving before the next line starts, keep text short and inside its box.
 
+## OBJECT INFOGRAPHICS
+Real things that show the money; understood in 2 seconds with the sound off. Pick by what the line says, never by turn:
+
+| type | the line is about | data |
+|---|---|---|
+| `bill` | where the money went, hidden charges in a bill | `title, items [[label, amount]] 2-6, stamp` |
+| `scale` | A or B, which one is heavier | `left / right {label, amount, icon: house, bag, coins, shop, bike, word}` |
+| `note` | who takes a part of one price | `value, parts` 2-5, must add up to the value |
+| `pot` | income leaks away | `in {label, amount}, leaks` 2-6 |
+| `iceberg` | the price seen and the hidden cost | `top {label, amount}, hidden` 2-6, `note` |
+| `towers` | growth over years, ranking of amounts | `items` 2-6 |
+| `phone` | salary day, EMI, daily spending | `time, messages [[label, +/- amount, time]]` 2-5, `opening, spent, side [label, value]` |
+| `snakes` | good and bad decisions, a business story (sparingly) | `ups, downs` 1-2 each |
+
+1. One JSON per scene, named after the content (`rent_leak.json`), in the project folder. `python tools/object_info.py types` prints an example of each.
+2. Real numbers from the script only. `"example": true` puts EXAMPLE NUMBERS on it. Totals, balances and the rest are calculated by the tool. Labels of 1 to 3 short English words, no company or bank names or logos, full numbers with Indian commas.
+3. `"at"`: the spoken second of every item minus the scene start; `"total_at"` for the total; `"dur"`: the scene length. The scene needs at least 1.2 s after the total. For `snakes` the order is ups, then downs.
+4. `python tools/object_info.py stills x.json`, LOOK at both columns (full screen and box), then `render x.json` and `INFO = {i: ('clip3d', 'L1', dict(name='obj_x'))}`. The heading comes from `HD`. The engine adds soft ticks and one hit.
+5. They count as infographics, not as 2D animation. Each type once per video; `plan.py info` warns. For a new line idea you may draw a new object in `kit2d/objects.js` (same rules), saved to the skill only when he says "update".
+
 ## WHITEBOARD INFOGRAPHICS
 **40 to 50% of the number infographics (by screen time) are hand-written boards.** The rest stay the usual animated infographics. Boards count as infographics, never as 2D animation.
 - Boards: white, green, black. Change board and text colours from scene to scene; never the same board twice in a row.

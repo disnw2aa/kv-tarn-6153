@@ -37,7 +37,7 @@ def choose(items, total):
             def score(i):
                 k = i['kind']; used = sum(d(j) for j in items if j['n'] in out and j['kind'] == k); goal = max(.1, SPLIT[k] * all_t[k])
                 near = sum(1 for j in items if j['n'] in out and abs(j['n'] - i['n']) == 1)
-                return ((goal - used) / goal - .22 * near, -i['n'])
+                return ((goal - used) / goal - .22 * near + (.6 if i.get('best_full') else 0), -i['n'])
             out.add(max(c, key=score)['n'])
     return out
 

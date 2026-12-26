@@ -1,0 +1,1 @@
+{"type": "scale", "left": {"label": "RENT / MONTH", "amount": 12000, "icon": "house"}, "right": {"label": "HOME LOAN EMI", "amount": 28000, "icon": "bag", "word": "EMI"}, "example": true}

@@ -1,0 +1,1 @@
+{"type": "iceberg", "top": {"label": "BIKE PRICE", "amount": 100000}, "hidden": [["PETROL", 60000], ["LOAN INTEREST", 18000], ["SERVICE", 15000], ["INSURANCE", 12000]], "note": "IN 3 YEARS", "example": true}

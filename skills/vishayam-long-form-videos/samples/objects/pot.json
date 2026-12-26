@@ -1,0 +1,1 @@
+{"type": "pot", "in": {"label": "SALARY", "amount": 30000}, "leaks": [["RENT", 9000], ["FOOD", 7000], ["EMI", 8000], ["SHOPPING", 4000]], "example": true}

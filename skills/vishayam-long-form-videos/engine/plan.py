@@ -292,8 +292,8 @@ def build():
     for g in items:
         li = g['lines'][0]; kind = INFO[li][0] if li in INFO else None; nm = str(INFO[li][2].get('name', '')) if kind == 'clip3d' else ''
         words = ' '.join(str(w) for w in HD.get(li, ('', ''))[:2]).upper(); last = g['t1'] > TOT - 12 and HT.SECTION != 'first'
-        k = None if g['card'] else ('info' if nm.startswith(('wb_', 'map_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
-        HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
+        k = None if g['card'] else ('info' if nm.startswith(('wb_', 'map_', 'obj_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
+        HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, best_full=nm.startswith('obj_'), force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
                           or (g['t0'] < 10 and HT.SECTION != 'rest') or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
     if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
     wear = _OF.plan(OUTFIT, [(c, LN[c]['t0']) for c in CH], [(h['t0'], h['t1']) for h in HOSTS if h['n'] not in SOLO], TOT)
@@ -450,6 +450,8 @@ def build():
             if lay == 'S2':
                 def full2d(cv, t, T0=t0, T1=t1, kw=kw): anim2d.clip3d(cv, t, T0, T1, 960, 540, **dict(kw, full=True)); full_band(cv)
                 sc['back'] = full2d
+            _m = anim2d.object_meta(sc['clip']) if sc['clip'] else None
+            if _m: SFX.extend([(t0 + a, 'tick') for a in _m['at'] if t0 + a < t1]); SFX.append((t0 + min(_m['end'], dur - .3), 'hit'))
             if kind == 'bigstat': SFX.append((t0 + 0.5, 'rise')); SFX.append((t0 + 2.9, 'hit'))
             elif kind in ('flow',): [SFX.append((t0 + 0.6 + k * (max(2.0, dur - 1.0)) / 3, 'tick')) for k in range(3)]
             elif kind == 'vs': SFX.append((t0 + 0.3, 'tick')); SFX.append((t0 + 0.75, 'tick')); SFX.append((t0 + 0.9, 'hit'))
@@ -458,7 +460,7 @@ def build():
                 SFX.extend([(t0 + 0.4 + k * 0.25, 'tick') for k in range(4)]); SFX.append((t0 + dur * INFO[g['lines'][0]][2].get('twist_at', 0.55), 'hit')); SFX.append((t0 + dur * INFO[g['lines'][0]][2].get('twist_at', 0.55) + 1.2, 'chime'))
             elif kind == 'cutoff_zones': SFX.extend([(t0 + 0.3, 'tick'), (t0 + 1.4, 'pop'), (t0 + 2.3, 'pop'), (t0 + 3.2, 'pop'), (t0 + 4.0, 'chime')])
             elif kind == 'rupee_math': SFX.extend([(t0 + 0.5 + k * 0.9, 'tick') for k in range(5)]); SFX.append((t0 + 5.2, 'hit'))
-            elif kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
+            elif kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_', 'obj_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
             elif kind == 'forest_density': SFX.extend([(t0 + 0.4, 'rise'), (t0 + 1.4, 'whoosh2'), (t0 + 2.4, 'hit'), (t0 + 3.4, 'tick')])
             elif kind == 'tn_zoom': SFX.extend([(t0 + 0.2, 'whoosh'), (t0 + 3.4, 'chime'), (t0 + 4.4, 'whoosh2'), (t0 + 7.8, 'pop'), (t0 + 10.0, 'chime')])
             elif kind in ('globe_land', 'usmap'): SFX.append((t0 + 0.2, 'whoosh')); SFX.append((t0 + 1.4, 'chime')); SFX.append((t0 + 1.9, 'pop'))
@@ -610,14 +612,14 @@ if __name__ == '__main__':
                     print('WARNING: line', _l, 'orders the viewer on screen:', _t, '- make it a question, a story or a result (BUY OR RENT?, ARVIND BOUGHT AN EV, WINNER: EV)')
         print('placement:', PLACEMENT)
         two = TWO_D
-        t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_'))))
+        t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_', 'obj_'))))
         need = 30 if os.environ.get('PROFILE') == 'money' else 35
         print('2D ANIMATION SHARE', round(t2 / TOT * 100, 1), '% (need', need, '%)', 'OK' if t2 / TOT * 100 >= need else 'TOO LOW')
         for _l in PL.variety_report(SC, HOOK_CLIP, new=PLACEMENT == 'new'): print(_l)
         if HT.MODE == 'new':
             for _l in HT.report(HOSTS, SOLO, TOT): print(_l)
             for s in SC:
-                if s['lay'] == 'S1' and s.get('kind') == 'clip3d' and not s['clip'].startswith(('wb_', 'map_')): print('note: line', s['lines'][0], s['clip'], 'has small frames, shown as a big panel; render it again with HOSTTIME=new for full screen')
+                if s['lay'] == 'S1' and s.get('kind') == 'clip3d' and not s['clip'].startswith(('wb_', 'map_', 'obj_')): print('note: line', s['lines'][0], s['clip'], 'has small frames, shown as a big panel; render it again with HOSTTIME=new for full screen')
         else: print('presenter time: old (in every scene)')
         if CHAR == 'M3':
             _w = [(s['t0'], s['wear']) for k, s in enumerate(SC) if k == 0 or s['wear'] != SC[k - 1]['wear']]
@@ -628,6 +630,13 @@ if __name__ == '__main__':
             print('share of his time: ' + ', '.join('%s %.0f%%' % (a, b / sum(_t.values()) * 100) for a, b in _t.items()))
             if HT.SECTION != 'first' and TOT > 240 and max(_t.values()) / sum(_t.values()) > .33: print('WARNING: one outfit takes more than about 30% of his time: add an OUTFIT entry where a new sub-topic starts')
             if len(_w) > 6 or any(b[0] - a[0] < 30 for a, b in zip(_w, _w[1:])): print('WARNING: clothes change too often (3 to 5 times in a full video, at topic changes)')
+        _ob = [(s['clip'], (anim2d.object_meta(s['clip']) or {}).get('type'), s) for s in SC if str(s.get('clip', '')).startswith('obj_')]
+        if _ob: print('object infographics:', ', '.join('%d:%02d %s' % (s['t0'] // 60, s['t0'] % 60, k) for _, k, s in _ob))
+        for k in {k for _, k, _ in _ob}:
+            if sum(1 for _, q, _ in _ob if q == k) > 1: print('WARNING: the', k, 'infographic is used more than once: each type only once per video')
+        for n_, k, s in _ob:
+            e = (anim2d.object_meta(n_) or {}).get('end', 0)
+            if e + 1.2 > s['t1'] - s['t0']: print('WARNING:', n_, 'shows its total at %.1f s but the scene is only %.1f s' % (e, s['t1'] - s['t0']))
         print('round frame: %.1f s = %.1f%% of picture time (max 5%%)' % (_rnd['used'], _rnd['used'] / max(.1, _rnd['total']) * 100))
         if not HOOK_CLIP:
             SFX.extend([(3.0, 'pop'), (6.0, 'hit')])

@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 2.6, 2026-12-26: 8 object infographics (bill, scale, note, pot, iceberg, towers, phone, snakes): `tools/object_info.py`, `kit2d/objects.js`, examples in `samples/objects/`.
 - 2.5, 2026-12-26: infographics without the presenter about 8% bigger; M3 wears 4 to 5 outfits, none more than about 30% of his time, change points chosen by `outfits.plan`.
 - 2.4, 2026-12-26: `rupee_math`: the total box keeps a gap to the bottom border.
 - 2.3, 2026-12-26: new question "Presenter on screen: old or new?" (`engine/hosttime.py`, new = about 45% with him, 55% full screen); M3 has 5 outfits and blinks (`engine/outfits.py`).

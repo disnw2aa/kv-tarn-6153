@@ -25,11 +25,17 @@ _CL = {}
 def clip_width(name):
     fd = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips', name, '0000.jpg')
     return Image.open(fd).width if os.path.exists(fd) else 0
+def object_meta(name):
+    '''type and times of an object infographic (tools/object_info.py)'''
+    import json
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips', name, 'meta.json')
+    return json.load(open(f)) if name.startswith('obj_') and os.path.exists(f) else None
 def clip3d(cv, t, T0, T1, cx, cy, name='dart', cap=None, off=0.0, warp=None, **kw):
     r = t - T0 + off
     if warp:
         import numpy as _np
         r = float(_np.interp(t - T0, [w[0] for w in warp], [w[1] for w in warp]))
+    if name.startswith('obj_') and not kw.get('full'): name += '_box'      # object infographics have their own frames for the box
     fd = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips', name)
     n = _CL.get(name)
     if n is None: n = _CL[name] = len([f for f in os.listdir(fd) if f.endswith('.jpg')])
