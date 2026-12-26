@@ -9,7 +9,7 @@ The presenter pictures are in `characters/` of the GitHub repo (see GITHUB in SK
 | F1 | female, ponytail, mint jacket | `f1/` |
 | M3 | male, glasses, curly hair, beard, brown-olive jacket (5 outfits, see below) | `m3/` |
 
-- `character_picker.png` is the picture shown to the user before he picks a presenter.
+- `character_picker.png` shows all characters; send it only when he asks which ones there are. M3 is the presenter of every video unless he names another one.
 - `characters/<CODE>/` holds what goes into the `engine/` folder. Do not rename or re-save the pictures.
 - The 40 small face pictures of F1 and M2 are joined in `faces_sheet.png` with their positions in `faces_sheet.json`; `get_characters.py` cuts them apart again, pixel for pixel. A new character's face pictures can be saved as they are.
 - The code that moves them (`host.py`, `host_m2.py`, `host_f.py`, `host_m3.py`) is in this skill's `engine/`. A new character brings its own rig file in its folder on GitHub.
@@ -37,7 +37,7 @@ The presenter pictures are in `characters/` of the GitHub repo (see GITHUB in SK
 5. Normalise every pose so the head is the same size, crop to the body, store RGBA plus the head affine (`fit.json`). Copy `host_m3.py` to `host_<code>.py` (lower case, for example `host_m4.py`) and change its picture folder. The engine loads it by itself with `CHAR=<CODE>`; nothing to register.
 6. Mouth set: sheets made with the 2026-12-18 prompt 1 are mouth set v2 (no wide or teeth cells; cells 5, 7, 9, 12, 13, 15, 16 are extra natural in-between shapes). Write `v2` into `<char>/mouthset.txt` so the rig uses the finer steps (ah 14-2-3-5-4, ee 14-2-9-10, oh 14-8-6-7, s = 12). M3 is mouth set v1.
 7. Make a 20 to 30 s test with the user's voice, check a frame-by-frame mouth strip and close-ups of every pose, then ask the user to approve before adding it.
-8. Save: put `<code>/` and `host_<code>.py` into `characters/<CODE>/`, add it to `character_picker.png`, then `python tools/github_repo.py save "add character <CODE>"` (files made in a chat are lost otherwise). The table above and the presenter question in SKILL.md also need the new character: that is a skill update, see `references/UPDATING.md`.
+8. Save: put `<code>/` and `host_<code>.py` into `characters/<CODE>/`, add it to `character_picker.png`, then `python tools/github_repo.py save "add character <CODE>"` (files made in a chat are lost otherwise). The table above and point A of FIRST REPLY in SKILL.md also need the new character: that is a skill update, see `references/UPDATING.md`.
 
 ## Presenter faces (lesson learned)
 Small eye/mouth patches or Poisson cloning on a pose gave blurry seams. What works: swap the whole head with the matching mouth/eye frame from the same registered face set, aligned to the pose with ECC, feathered at the neck (`samples/head_swap.py`). Poses with bad head alignment get remapped to clean ones.

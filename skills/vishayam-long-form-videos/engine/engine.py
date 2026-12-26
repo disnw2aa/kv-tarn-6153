@@ -3,7 +3,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from host import prep, compose
-CHAR = os.environ.get('CHAR', 'H1')      # H1, M2, F1, M3, or a newer character that ships its own host_<name>.py (characters/ in the GitHub repo)
+CHAR = os.environ.get('CHAR', 'M3')      # M3 is the standard presenter; H1, M2, F1, M3, or a newer character that ships its own host_<name>.py (characters/ in the GitHub repo)
 HSC = 1.0
 _rig = None
 if CHAR == 'F1':

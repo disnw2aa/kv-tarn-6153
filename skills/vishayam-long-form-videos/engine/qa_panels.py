@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 # ---- environment stubs so the painters import without sprites/audio ----
+os.environ['CHAR'] = 'H1'        # the stub below stands for the presenter
 _h = types.ModuleType('host'); _h.prep = lambda *a, **k: ({}, {}, {}); _h.compose = lambda *a, **k: None
 sys.modules.setdefault('host', _h)
 AUD_DIR = '/home/claude/work/engine'

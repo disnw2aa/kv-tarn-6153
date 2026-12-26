@@ -34,23 +34,22 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `records/
 - The repo is public: upload only characters, music and skill files, never his voice, scripts, unpublished videos, reference photos of real people, keys or personal details.
 
 ## FIRST REPLY (every new video, before any other work)
-**A. Show the characters.** Send the picture whose path `python tools/get_characters.py --picker` prints (render it in chat). If the download fails, follow GITHUB, and go on to B.
+**A. The presenter is always M3 (user rule 2026-12-26).** Never ask which character and do not show the character picture. Another one (H1, M2, F1 or a new one) only when he says so himself, and only for that video; the next video is M3 again. If he asks which characters there are, send the picture whose path `python tools/get_characters.py --picker` prints.
 
-**B. Ask these 6 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
-1. **Presenter**: H1 (glasses, red sweater) / M2 (olive jacket) / F1 (girl) / M3 (glasses, curly hair). Helper line: "For a new character, type: new". [default: the last one used]
-2. **Presenter on screen: old or new?** "Old: he is in the scenes as before" / "New: about 45% with him, 55% full screen without him". [default: old]
-3. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
-4. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
-5. **Background music?** Yes / No. [default: yes]
-6. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
+**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
+1. **Presenter on screen: old or new?** "Old: he is in the scenes as before" / "New: about 45% with him, 55% full screen without him". [default: old]
+2. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
+3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
+4. **Background music?** Yes / No. [default: yes]
+5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
 
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
 What the answers mean:
-- **Presenter** -> `CHAR=H1|M2|F1|M3`. "New" -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
+- **Presenter** (not asked) -> `CHAR=M3`, or the one he named. A new character -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
 - **Presenter on screen** -> `HOSTTIME=old|new`, see PRESENTER TIME.
 - **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. Each answer holds for the whole video.
-- **Never asked**: sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
+- **Never asked**: the character (see A), sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
 ## THE JOB, STEP BY STEP
 **Setup once per container**: `bash tools/setup_all.sh`. Work in a project folder: copy `engine/` into it, run `python tools/get_characters.py <project>/engine`, then `python engine/setup.py` (it links the folders by itself) and copy `full.wav` into the engine folder. After ANY change to `engine/*.py` run `cd engine && python qa_panels.py ../samples/qa_smoke_plan.py` (must say 0 problems). Number formatting and text fitting live in `engine/fmt.py`; painters never format numbers themselves.
@@ -112,7 +111,7 @@ A guide: shift it to fit the script (numbers -> charts, places -> maps, story ->
 - Money-math: a live ₹ number, subtraction, scoreboard or cutoff graphic at least every 15 to 20 s.
 - **Money story order** (Pocket-Trap, Business P&L, Salary blueprint, Brand decode; his own blueprint wins if he pastes one): hook with the big ₹ number → Scoreboard 1 (`scoreboard`) → Twist 1, the hidden cost (`rupee_math`, a shake, a push-in) → Scoreboard 2 (same rows re-ranked, ▲▼ badges) → 3-zone cutoff (`cutoff_zones`: MONEY TRAP / CAREFUL / WINNER with the amount big, or LOSS / BREAK-EVEN / PROFIT) → lesson picture → one comment question → subscribe. Over 8 minutes: a second twist near the middle and a 2D scene at the mid-video dip.
 
-## PRESENTER TIME (question 2, user rule 2026-12-26)
+## PRESENTER TIME (question 1, user rule 2026-12-26)
 **Old** (`HOSTTIME=old`): nothing changes, he is in the scenes as before. **New** (`HOSTTIME=new`): over the full video he is on screen about 45% of the time and 55% is full screen without him; the voice goes on. Put `HOSTTIME` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, and in new also `SECTION=first` (first 2 minutes), `rest` (section 2) or `full` (made in one go), so that only the real first and last minute count as such.
 - With him: first minute 70%, middle 40%, last minute 70%. The first 2 minutes alone therefore show him about 55%.
 - With him / without him, in % of the video. Story: pictures 25 / 15, 2D 5 / 30, infographics and maps 15 / 10. Money: pictures 18 / 12, 2D 5 / 25, infographics and maps 22 / 18. The kinds move a little with the script; the 45 / 55 total and the first / middle / last minute matter more.
@@ -152,7 +151,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 5. Confirm: every picture used, music within its limits, the time estimate given.
 
 ## RENDER AND TIME REPORT
-- **Always `tools/safe_render.py`, in the background** (a shell call dies at 300 s). Inside the engine folder: `CHAR=M2 PLACEMENT=old HOSTTIME=old setsid nohup python ../tools/safe_render.py --audio final_audio.wav --out ../final.mp4 > ../render.log 2>&1 &` (use the music mix as `--audio` when there is one), then wait for `final.mp4.done` or `final.mp4.failed`.
+- **Always `tools/safe_render.py`, in the background** (a shell call dies at 300 s). Inside the engine folder: `CHAR=M3 PLACEMENT=old HOSTTIME=old setsid nohup python ../tools/safe_render.py --audio final_audio.wav --out ../final.mp4 > ../render.log 2>&1 &` (use the music mix as `--audio` when there is one), then wait for `final.mp4.done` or `final.mp4.failed`.
 - It splits into chunks, checks each, retries once and joins only when all are good. On a failure read `seg/cNN.log`, fix, run the same command again: good chunks are reused if nothing changed. `--fresh` renders all again. Use another `--work` folder for section 2. Never join chunks by hand unchecked. For a small late fix use the overlay method in EDITING.md.
 - **One time estimate**: `python ../tools/safe_render.py --estimate SECONDS` gives the render minutes. Before anything is measured it uses 1.5 min per video minute; section 1 measures the real speed and the estimate for the rest uses that. Add your own time for setup, pictures, 2D scenes and checks (about 10 to 20 min). Say the estimate at the start and the real minutes at the end.
 
