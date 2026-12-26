@@ -301,21 +301,21 @@ def cutoff_zones(cv, t, T0, T1, cx, cy, zones=(('MONEY TRAP', 'BELOW 20 KM', RD)
 def rupee_math(cv, t, T0, T1, cx, cy, lines=(), title='THE REAL MATH', total_label='LEFT IN HAND', at=None, tot_at=None, **kw):
     """lines = [(label, amount)] with + or - amounts; each line slides in on the beat, a running total ticks after it; the final total counts in red or green."""
     r = t - T0; p, d = I.frame(CY); I.ctext(d, (PW // 2, 52), title, 42, YL)
-    run = 0; rh = min(118, (PH - 260) // max(len(lines), 1)); fs = int(rh * 0.36); fa = int(rh * 0.42)
+    run = 0; rh = min(118, (PH - 266) // max(len(lines), 1)); fs = int(rh * 0.36); fa = int(rh * 0.42)
     for i, (lab, amt) in enumerate(lines):
         k = I.eout_back(I.cl((r - (at[i] if at else 0.5 + i * 0.9)) / 0.4))
         if k < 0.04: continue
-        run += amt; y = 105 + i * rh; col = GR if amt >= 0 else RD
+        run += amt; y = 100 + i * rh; col = GR if amt >= 0 else RD
         d.rounded_rectangle((90, y, PW - 90, y + rh - 12), 16, fill=(18, 22, 60, 240), outline=col + (255,), width=3)
         I.ctext(d, (120, y + (rh - 12) / 2), lab, max(8, int(fs * min(1, k))), WH, anchor='lm')
         I.ctext(d, (PW - 120, y + (rh - 12) / 2), ('+' if amt >= 0 else '') + _rs(amt), max(8, int(fa * min(1, k))), col, anchor='rm')
     done = r > 0.5 + len(lines) * 0.9 + 0.2
-    yt = 105 + len(lines) * rh + 24
+    yt = 100 + len(lines) * rh + 18     # the total box ends 40 px above the panel border
     tk = I.eout_back(I.cl((r - (tot_at if tot_at is not None else 0.7 + len(lines) * 0.9)) / 0.5))
     if tk > 0.05:
         col = GR if run >= 0 else RD
-        hb = 120 * min(1, tk); d.rounded_rectangle((90, yt, PW - 90, yt + hb), 24, fill=col + (255,), outline=WH + (255,), width=4)
-        if tk > 0.6: I.ctext(d, (120, yt + 60), total_label, 44, WH, anchor='lm'); I.ctext(d, (PW - 120, yt + 60), '= ' + _rs(run), int(62 * min(1, tk)), WH, anchor='rm')
+        hb = 108 * min(1, tk); d.rounded_rectangle((90, yt, PW - 90, yt + hb), 24, fill=col + (255,), outline=WH + (255,), width=4)
+        if tk > 0.6: I.ctext(d, (120, yt + 54), total_label, 44, WH, anchor='lm'); I.ctext(d, (PW - 120, yt + 54), '= ' + _rs(run), int(62 * min(1, tk)), WH, anchor='rm')
     I.show(cv, p, cx, cy, t, T0)
 
 for _n in ('scoreboard', 'cutoff_zones', 'rupee_math', 'clip3d', 'noshot', 'bushrun', 'fog', 'quiet', 'forward', 'bars', 'checklist', 'vs2', 'dartbar', 'scorecard'):
