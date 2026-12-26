@@ -47,7 +47,7 @@ WID = {2: 'failx', 4: 'bonus', 16: 'costdown', 19: 'stat30'}
 PARTNER = {2: 'b03', 19: 'b02'}
 ROUND = set()   # normal pictures whose main subject sits near the centre, checked by eye, e.g. {'a07'}. Only these may appear in a round frame, see round_ok()
 CALL = {}
-OUTFIT = {}   # M3's clothes, {first line of a scene: 'navy'|'check'|'teal'|'black'|'olive'}, worn until the next entry; empty = a new one at topic changes (CH)
+OUTFIT = {}   # M3's clothes, {first line of a scene: 'navy'|'check'|'teal'|'black'|'olive'}, worn until the next entry; empty, or only an entry for line 0 = the engine changes them at topic changes (CH) and shares his time evenly
 HOST_ON, HOST_OFF = set(), set()   # HOSTTIME=new: first lines of scenes where the presenter must stay / must go (the rest is chosen by hosttime.py)
 SRC = {}   # small source text on a scene, only where the voice names the source: {first line of the scene: 'EB RATE CARD'}
 TM = {0: ['a01', 'a02'], 1: ['a03'], 2: ['a04'], 3: ['a07'], 4: ['a10'], 7: ['a06'], 12: ['b04'], 16: ['b05'], 17: ['a09'], 19: ['b01']}
@@ -296,11 +296,7 @@ def build():
         HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
                           or (g['t0'] < 10 and HT.SECTION != 'rest') or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
     if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
-    wear = dict(OUTFIT)
-    if not wear:
-        n = 0; at = 0.0; wear[0] = _OF.ORDER[0]
-        for c in CH:
-            if LN[c]['t0'] - at >= 60 and n < 4: n += 1; at = LN[c]['t0']; wear[c] = _OF.ORDER[n]
+    wear = _OF.plan(OUTFIT, [(c, LN[c]['t0']) for c in CH], [(h['t0'], h['t1']) for h in HOSTS if h['n'] not in SOLO], TOT)
     # 4. build scene specs
     lay_prev = None; pose_prev = None; ci = 0; zc = 0; sc_i = 0; pic_hist = []; PIC_T = [0.0, 0.0]; PIC_K = {}
     for g in items:
@@ -399,10 +395,10 @@ def build():
         # texts
         sub_t = t0 + (1.3 if dur > 3.4 else 0.9)
         if lay in ('S1', 'S2'):   # full screen without the presenter: small heading at the top, everything else for the content
-            sc['texts'].append(lambda cv, t, m=main, c=col, st=ms, T0=t0: tx(cv, m, fit(m, 84, 1500), c, 960, 66, t, T0 + 0.3, st))
+            sc['texts'].append(lambda cv, t, m=main, c=col, st=ms, T0=t0, q=(84, 66) if lay == 'S2' else (76, 52): tx(cv, m, fit(m, q[0], 1500), c, 960, q[1], t, T0 + 0.3, st))
             SFX.append((t0 + 0.3, 'pop'))
             if sub:
-                sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL): tx(cv, s, fit(s, 50, 1400), cc, 960, 140, t, ST, 'wipe', box=False))
+                sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL), q=(50, 140) if lay == 'S2' else (44, 114): tx(cv, s, fit(s, q[0], 1400), cc, 960, q[1], t, ST, 'wipe', box=False))
                 SFX.append((sub_t, 'pop'))
         elif lay == 'N1':   # news bar: heading + sub heading inside the dark lower-third bar, left side
             size = fit(main, 100, 1180)
@@ -450,7 +446,7 @@ def build():
             kind = INFO[g['lines'][0]][0]; icx = 960 if solo else 1290 if lay == 'L1' else 640
             sc['kind'] = kind; sc['clip'] = str(INFO[g['lines'][0]][2].get('name', '')) if kind == 'clip3d' else ''
             fn = getattr(I, kind); kw = INFO[g['lines'][0]][2] if len(INFO[g['lines'][0]]) > 2 else {}
-            sc['back'] = big_back(lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw), icx, *((1.36, 616) if solo else ()))
+            sc['back'] = big_back(lambda cv, t, fn=fn, T0=t0, T1=t1, x=icx, kw=kw: fn(cv, t, T0, T1, x, 660, **kw), icx, *((1.47, 592) if solo else ()))
             if lay == 'S2':
                 def full2d(cv, t, T0=t0, T1=t1, kw=kw): anim2d.clip3d(cv, t, T0, T1, 960, 540, **dict(kw, full=True)); full_band(cv)
                 sc['back'] = full2d
@@ -626,6 +622,11 @@ if __name__ == '__main__':
         if CHAR == 'M3':
             _w = [(s['t0'], s['wear']) for k, s in enumerate(SC) if k == 0 or s['wear'] != SC[k - 1]['wear']]
             print('clothes:', ', '.join('%d:%02d %s' % (a // 60, a % 60, b) for a, b in _w))
+            _t = {}
+            for s in SC:
+                if s['n'] not in SOLO: _t[s['wear']] = _t.get(s['wear'], 0) + s['t1'] - s['t0']
+            print('share of his time: ' + ', '.join('%s %.0f%%' % (a, b / sum(_t.values()) * 100) for a, b in _t.items()))
+            if HT.SECTION != 'first' and TOT > 240 and max(_t.values()) / sum(_t.values()) > .33: print('WARNING: one outfit takes more than about 30% of his time: add an OUTFIT entry where a new sub-topic starts')
             if len(_w) > 6 or any(b[0] - a[0] < 30 for a, b in zip(_w, _w[1:])): print('WARNING: clothes change too often (3 to 5 times in a full video, at topic changes)')
         print('round frame: %.1f s = %.1f%% of picture time (max 5%%)' % (_rnd['used'], _rnd['used'] / max(.1, _rnd['total']) * 100))
         if not HOOK_CLIP:

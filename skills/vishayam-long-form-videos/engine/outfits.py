@@ -15,6 +15,23 @@ LOOKS = {
 ORDER = ['navy', 'check', 'teal', 'black', 'olive']
 
 
+
+def plan(given, topics, shown, total):
+    """which outfit from which line on. given = OUTFIT of the plan: with entries after line 0 it is used as it is. Otherwise up to 4 changes, only at topic
+    changes [(line, start)], 60 s or more apart, chosen so that the longest-worn outfit takes the smallest share of his time `shown` [(t0, t1)] (goal: 30% or less)."""
+    from itertools import combinations
+    if any(k > 0 for k in given): return {0: ORDER[0], **given}
+    first = given.get(0, ORDER[0]); order = [first] + [o for o in ORDER if o != first]
+    on = lambda a, b: sum(max(0, min(b, y) - max(a, x)) for x, y in shown); best = None
+    for n in range(0, min(4, len(topics)) + 1):
+        for c in combinations(topics, n):
+            cut = [0.0] + [t for _, t in c] + [total]
+            if any(b - a < 60 for a, b in zip(cut, cut[1:])) and n: continue
+            worst = max(on(a, b) for a, b in zip(cut, cut[1:]))
+            if best is None or worst < best[0] - .02 * total: best = (worst, c)
+    return {0: first, **{l: order[i + 1] for i, (l, _) in enumerate(best[1])}}
+
+
 def _masks(rgb):
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV_FULL).astype(int); h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1], hsv[..., 2]
     r, g = rgb[..., 0].astype(int), rgb[..., 1].astype(int)
