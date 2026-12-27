@@ -145,8 +145,21 @@
    "outro": 33.9623
   }
  ],
- "videos": [],
- "used": {},
+ "videos": [
+  "dairy"
+ ],
+ "used": {
+  "dairy": [
+   "money_playful_coins_on_the_table.mp3",
+   "epic_inspiring_we_rise.mp3",
+   "tense_danger_something_is_wrong.mp3",
+   "curious_mystery_the_hidden_door.mp3",
+   "sad_emotional_empty_chair.mp3",
+   "big_reveal_the_truth.mp3",
+   "calm_explain_morning_in_the_village.mp3",
+   "calm_explain_now_it_makes_sense.mp3"
+  ]
+ },
  "retired": [
   "01_opening_punchy.mp3",
   "02_tense_danger.mp3",
