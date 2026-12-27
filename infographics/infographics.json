@@ -10,7 +10,13 @@
    "label": "IN ONE LOAN",
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "vault",
+   "value": 2500000,
+   "label": "ஒரே LOAN-ல",
+   "example": true
+  }
  },
  "road": {
   "use": "a story year by year",
@@ -43,7 +49,33 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "road",
+   "items": [
+    [
+     "2010",
+     "டீக்கடை"
+    ],
+    [
+     "2013",
+     "கடை"
+    ],
+    [
+     "2017",
+     "5 கடை"
+    ],
+    [
+     "2020",
+     "மூடிட்டாங்க"
+    ],
+    [
+     "2025",
+     "50 கடை"
+    ]
+   ],
+   "example": true
+  }
  },
  "race": {
   "use": "who wins, with a twist that changes the order",
@@ -75,7 +107,32 @@
    "twist": "PETROL PRICE JUMPS",
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "race",
+   "rows": [
+    [
+     "PETROL BIKE",
+     310000,
+     180000,
+     "bike"
+    ],
+    [
+     "ELECTRIC AUTO",
+     240000,
+     360000,
+     "auto"
+    ],
+    [
+     "TOWN BUS",
+     280000,
+     290000,
+     "bus"
+    ]
+   ],
+   "twist": "PETROL விலை ஏறுது",
+   "example": true
+  }
  },
  "dosa": {
   "use": "shares of one amount, where the money goes",
@@ -109,7 +166,34 @@
    "focus": 4,
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "dosa",
+   "parts": [
+    [
+     "சாப்பாடு",
+     9000
+    ],
+    [
+     "வாடகை",
+     10000
+    ],
+    [
+     "EMI",
+     6000
+    ],
+    [
+     "பயணம்",
+     3000
+    ],
+    [
+     "சேமிப்பு",
+     2000
+    ]
+   ],
+   "focus": 4,
+   "example": true
+  }
  },
  "speedo": {
   "use": "safe, careful or trap: 3 zones and a result",
@@ -139,7 +223,30 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "speedo",
+   "zones": [
+    [
+     "ஆபத்து",
+     "50% மேல"
+    ],
+    [
+     "கவனம்",
+     "30 - 50%"
+    ],
+    [
+     "SAFE",
+     "30% கீழ"
+    ]
+   ],
+   "value": 0.2,
+   "verdict": [
+    "EMI 60%",
+    "ரொம்ப அதிகம்!"
+   ],
+   "example": true
+  }
  },
  "coaster": {
   "use": "a price or value going up and down over years",
@@ -176,7 +283,37 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "coaster",
+   "points": [
+    [
+     "2005",
+     7000
+    ],
+    [
+     "2010",
+     18500
+    ],
+    [
+     "2013",
+     29600
+    ],
+    [
+     "2015",
+     26300
+    ],
+    [
+     "2020",
+     48600
+    ],
+    [
+     "2024",
+     77900
+    ]
+   ],
+   "example": true
+  }
  },
  "machine": {
   "use": "how a price builds up step by step, a process",
@@ -206,7 +343,30 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "machine",
+   "item": "மீன்",
+   "steps": [
+    [
+     "விவசாயி",
+     200
+    ],
+    [
+     "வியாபாரி",
+     320
+    ],
+    [
+     "LORRY",
+     410
+    ],
+    [
+     "கடை",
+     600
+    ]
+   ],
+   "example": true
+  }
  },
  "domino": {
   "use": "one mistake that causes the next",
@@ -223,7 +383,17 @@
     "NO SLEEP"
    ]
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "domino",
+   "items": [
+    "வேலை போச்சு",
+    "EMI நிக்குது",
+    "CARD LOAN",
+    "கடன் ஏறுது",
+    "தூக்கம் இல்ல"
+   ]
+  }
  },
  "tree": {
   "use": "savings or money growing slowly, then fast",
@@ -252,7 +422,29 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "tree",
+   "items": [
+    [
+     "1 வருஷம்",
+     60000
+    ],
+    [
+     "5 வருஷம்",
+     410000
+    ],
+    [
+     "10 வருஷம்",
+     1160000
+    ],
+    [
+     "20 வருஷம்",
+     4990000
+    ]
+   ],
+   "example": true
+  }
  },
  "bus": {
   "use": "X out of N people",
@@ -267,7 +459,15 @@
    "route": "SALARY TOWN",
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "bus",
+   "total": 10,
+   "count": 7,
+   "label": "சேமிப்பே இல்ல",
+   "route": "சம்பள ஊர்",
+   "example": true
+  }
  },
  "hook": {
   "use": "an offer that hides costs, a trap",
@@ -300,7 +500,33 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "hook",
+   "bait": {
+    "label": "PHONE",
+    "amount": "0% EMI"
+   },
+   "hidden": [
+    [
+     "PROCESSING FEE",
+     1499
+    ],
+    [
+     "INSURANCE",
+     2999
+    ],
+    [
+     "தாமத FEE",
+     1200
+    ],
+    [
+     "தள்ளுபடி இல்ல",
+     4000
+    ]
+   ],
+   "example": true
+  }
  },
  "jenga": {
   "use": "risk: safety taken away piece by piece",
@@ -317,7 +543,17 @@
    ],
    "end": "ONE SHOCK IS ENOUGH"
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "jenga",
+   "items": [
+    "INSURANCE",
+    "சேமிப்பு",
+    "குறைஞ்ச EMI",
+    "2வது வருமானம்"
+   ],
+   "end": "ஒரு அடி போதும்"
+  }
  },
  "hourglass": {
   "use": "what a loan costs over the years",
@@ -337,7 +573,20 @@
    "years": 20,
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "hourglass",
+   "from": {
+    "label": "வாங்குனது",
+    "amount": 2500000
+   },
+   "to": {
+    "label": "கட்டுனது",
+    "amount": 5207000
+   },
+   "years": 20,
+   "example": true
+  }
  },
  "gates": {
   "use": "ready or not: conditions to pass",
@@ -366,7 +615,29 @@
    ],
    "end": "WAIT, NOT NOW"
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "gates",
+   "items": [
+    [
+     "சேமிப்பு",
+     true
+    ],
+    [
+     "INSURANCE",
+     true
+    ],
+    [
+     "EMI கம்மி",
+     true
+    ],
+    [
+     "JOB",
+     false
+    ]
+   ],
+   "end": "கொஞ்சம் பொறுங்க"
+  }
  },
  "juice": {
   "use": "one income minus many expenses, what is left",
@@ -399,7 +670,33 @@
    ],
    "example": true
   },
-  "added": "2026-12-27"
+  "added": "2026-12-27",
+  "tamil": {
+   "type": "juice",
+   "in": {
+    "label": "சம்பளம்",
+    "amount": 30000
+   },
+   "crush": [
+    [
+     "வாடகை",
+     9000
+    ],
+    [
+     "EMI",
+     8000
+    ],
+    [
+     "சாப்பாடு",
+     7000
+    ],
+    [
+     "PETROL",
+     3500
+    ]
+   ],
+   "example": true
+  }
  },
  "bill": {
   "use": "where the money went, hidden charges in a bill",
@@ -434,7 +731,35 @@
    "stamp": "ALL GONE!",
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "bill",
+   "title": "மாச BILL",
+   "items": [
+    [
+     "வீட்டு வாடகை",
+     8000
+    ],
+    [
+     "மளிகை",
+     5000
+    ],
+    [
+     "BIKE EMI",
+     4500
+    ],
+    [
+     "PETROL",
+     2000
+    ],
+    [
+     "MOBILE + NET",
+     500
+    ]
+   ],
+   "stamp": "எல்லாம் காலி!",
+   "example": true
+  }
  },
  "scale": {
   "use": "A or B, which one is heavier",
@@ -456,7 +781,22 @@
    },
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "scale",
+   "left": {
+    "label": "வாடகை / மாசம்",
+    "amount": 12000,
+    "icon": "house"
+   },
+   "right": {
+    "label": "HOME LOAN EMI",
+    "amount": 28000,
+    "icon": "bag",
+    "word": "EMI"
+   },
+   "example": true
+  }
  },
  "note": {
   "use": "who takes a part of one price",
@@ -486,7 +826,30 @@
    ],
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "note",
+   "value": 500,
+   "parts": [
+    [
+     "சாப்பாடு",
+     180
+    ],
+    [
+     "வாடகை + ஆள்",
+     140
+    ],
+    [
+     "APP FEE",
+     110
+    ],
+    [
+     "கடை லாபம்",
+     70
+    ]
+   ],
+   "example": true
+  }
  },
  "pot": {
   "use": "income leaks away",
@@ -519,7 +882,33 @@
    ],
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "pot",
+   "in": {
+    "label": "சம்பளம்",
+    "amount": 30000
+   },
+   "leaks": [
+    [
+     "வாடகை",
+     9000
+    ],
+    [
+     "சாப்பாடு",
+     7000
+    ],
+    [
+     "EMI",
+     8000
+    ],
+    [
+     "SHOPPING",
+     4000
+    ]
+   ],
+   "example": true
+  }
  },
  "iceberg": {
   "use": "the price you see and the hidden cost",
@@ -553,7 +942,34 @@
    "note": "IN 3 YEARS",
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "iceberg",
+   "top": {
+    "label": "BIKE விலை",
+    "amount": 100000
+   },
+   "hidden": [
+    [
+     "PETROL",
+     60000
+    ],
+    [
+     "LOAN வட்டி",
+     18000
+    ],
+    [
+     "SERVICE",
+     15000
+    ],
+    [
+     "INSURANCE",
+     12000
+    ]
+   ],
+   "note": "3 வருஷத்துல",
+   "example": true
+  }
  },
  "towers": {
   "use": "growth over years, ranking of amounts",
@@ -586,7 +1002,33 @@
    ],
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "towers",
+   "items": [
+    [
+     "1 வருஷம்",
+     24000
+    ],
+    [
+     "2 வருஷம்",
+     48000
+    ],
+    [
+     "3 வருஷம்",
+     72000
+    ],
+    [
+     "4 வருஷம்",
+     96000
+    ],
+    [
+     "5 வருஷம்",
+     120000
+    ]
+   ],
+   "example": true
+  }
  },
  "phone": {
   "use": "salary day, EMI, daily spending",
@@ -625,7 +1067,39 @@
    ],
    "example": true
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "phone",
+   "time": "6:45 PM",
+   "messages": [
+    [
+     "சம்பளம்",
+     30000,
+     "10:00 AM"
+    ],
+    [
+     "வாடகை",
+     -9000,
+     "10:20 AM"
+    ],
+    [
+     "BIKE LOAN EMI",
+     -8000,
+     "11:00 AM"
+    ],
+    [
+     "சாப்பாடு",
+     -450,
+     "1:30 PM"
+    ]
+   ],
+   "spent": "செலவு",
+   "side": [
+    "மிச்ச நாள்",
+    "29"
+   ],
+   "example": true
+  }
  },
  "snakes": {
   "use": "good and bad decisions, a business story (sparingly)",
@@ -643,6 +1117,17 @@
     "IMPULSE BUYING"
    ]
   },
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "tamil": {
+   "type": "snakes",
+   "ups": [
+    "சேமிப்பு",
+    "புது வேலை"
+   ],
+   "downs": [
+    "CARD கடன்",
+    "வீண் செலவு"
+   ]
+  }
  }
 }
