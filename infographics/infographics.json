@@ -1,0 +1,648 @@
+{
+ "vault": {
+  "use": "one very big number",
+  "data": "value, label",
+  "heading": "HOW MUCH IS IT?",
+  "sub": "ONE HOUSE LOAN",
+  "example": {
+   "type": "vault",
+   "value": 2500000,
+   "label": "IN ONE LOAN",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "road": {
+  "use": "a story year by year",
+  "data": "items [[year, word]] 3-6",
+  "heading": "HOW IT STARTED",
+  "sub": "5 STOPS OF A SHOP",
+  "example": {
+   "type": "road",
+   "items": [
+    [
+     "2010",
+     "TEA STALL"
+    ],
+    [
+     "2013",
+     "SMALL SHOP"
+    ],
+    [
+     "2017",
+     "5 SHOPS"
+    ],
+    [
+     "2020",
+     "CLOSED"
+    ],
+    [
+     "2025",
+     "50 SHOPS"
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "race": {
+  "use": "who wins, with a twist that changes the order",
+  "data": "rows [[label, before, after, bike/auto/bus/car]] 2-4, twist; at = [twist second, result second]",
+  "heading": "WHICH SAVES MORE?",
+  "sub": "5 YEAR RACE",
+  "example": {
+   "type": "race",
+   "rows": [
+    [
+     "PETROL BIKE",
+     310000,
+     180000,
+     "bike"
+    ],
+    [
+     "ELECTRIC AUTO",
+     240000,
+     360000,
+     "auto"
+    ],
+    [
+     "TOWN BUS",
+     280000,
+     290000,
+     "bus"
+    ]
+   ],
+   "twist": "PETROL PRICE JUMPS",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "dosa": {
+  "use": "shares of one amount, where the money goes",
+  "data": "parts [[label, amount]] 2-6, focus (number of the key slice, from 0)",
+  "heading": "WHERE YOUR MONEY GOES",
+  "sub": "ONE SALARY, 5 SLICES",
+  "example": {
+   "type": "dosa",
+   "parts": [
+    [
+     "FOOD",
+     9000
+    ],
+    [
+     "RENT",
+     10000
+    ],
+    [
+     "EMI",
+     6000
+    ],
+    [
+     "TRAVEL",
+     3000
+    ],
+    [
+     "SAVING",
+     2000
+    ]
+   ],
+   "focus": 4,
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "speedo": {
+  "use": "safe, careful or trap: 3 zones and a result",
+  "data": "zones 3 x [name, range], value 0-1 (needle, left to right), verdict [line, big line or amount]",
+  "heading": "SAFE OR DANGER?",
+  "sub": "EMI SPEED CHECK",
+  "example": {
+   "type": "speedo",
+   "zones": [
+    [
+     "TRAP",
+     "ABOVE 50%"
+    ],
+    [
+     "CAREFUL",
+     "30 TO 50%"
+    ],
+    [
+     "SAFE",
+     "BELOW 30%"
+    ]
+   ],
+   "value": 0.2,
+   "verdict": [
+    "EMI IS 60%",
+    "TOO FAST!"
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "coaster": {
+  "use": "a price or value going up and down over years",
+  "data": "points [[year, amount]] 4-7, unit",
+  "heading": "GOLD PRICE RIDE",
+  "sub": "10 GRAMS",
+  "example": {
+   "type": "coaster",
+   "points": [
+    [
+     "2005",
+     7000
+    ],
+    [
+     "2010",
+     18500
+    ],
+    [
+     "2013",
+     29600
+    ],
+    [
+     "2015",
+     26300
+    ],
+    [
+     "2020",
+     48600
+    ],
+    [
+     "2024",
+     77900
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "machine": {
+  "use": "how a price builds up step by step, a process",
+  "data": "item, steps [[who, value after this step]] 3-4",
+  "heading": "HOW THE PRICE GROWS",
+  "sub": "1 BOX OF TOMATO",
+  "example": {
+   "type": "machine",
+   "item": "TOMATO",
+   "steps": [
+    [
+     "FARMER",
+     200
+    ],
+    [
+     "TRADER",
+     320
+    ],
+    [
+     "TRUCK",
+     410
+    ],
+    [
+     "SHOP",
+     600
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "domino": {
+  "use": "one mistake that causes the next",
+  "data": "items 3-6 words, end",
+  "heading": "ONE MISTAKE",
+  "sub": "THEN EVERYTHING FALLS",
+  "example": {
+   "type": "domino",
+   "items": [
+    "LOST JOB",
+    "MISSED EMI",
+    "CARD LOAN",
+    "MORE DEBT",
+    "NO SLEEP"
+   ]
+  },
+  "added": "2026-12-27"
+ },
+ "tree": {
+  "use": "savings or money growing slowly, then fast",
+  "data": "items [[year, amount]] 2-5",
+  "heading": "PLANT IT EARLY",
+  "sub": "MONEY GROWS SLOWLY, THEN FAST",
+  "example": {
+   "type": "tree",
+   "items": [
+    [
+     "YEAR 1",
+     60000
+    ],
+    [
+     "YEAR 5",
+     410000
+    ],
+    [
+     "YEAR 10",
+     1160000
+    ],
+    [
+     "YEAR 20",
+     4990000
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "bus": {
+  "use": "X out of N people",
+  "data": "total (12 at most), count, label, route",
+  "heading": "LOOK AROUND YOU",
+  "sub": "IN EVERY BUS",
+  "example": {
+   "type": "bus",
+   "total": 10,
+   "count": 7,
+   "label": "HAVE NO SAVINGS",
+   "route": "SALARY TOWN",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "hook": {
+  "use": "an offer that hides costs, a trap",
+  "data": "bait {label, amount}, hidden [[label, amount]] 2-4",
+  "heading": "THE FREE OFFER",
+  "sub": "WHO IS THE FISH?",
+  "example": {
+   "type": "hook",
+   "bait": {
+    "label": "PHONE AT",
+    "amount": "0% EMI"
+   },
+   "hidden": [
+    [
+     "PROCESSING FEE",
+     1499
+    ],
+    [
+     "COVER + CARE",
+     2999
+    ],
+    [
+     "LATE FEE",
+     1200
+    ],
+    [
+     "NO DISCOUNT",
+     4000
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "jenga": {
+  "use": "risk: safety taken away piece by piece",
+  "data": "items 3-5 words, end",
+  "heading": "YOUR SAFETY TOWER",
+  "sub": "PULL ONE BLOCK AT A TIME",
+  "example": {
+   "type": "jenga",
+   "items": [
+    "INSURANCE",
+    "SAVINGS",
+    "LOW EMI",
+    "2ND INCOME"
+   ],
+   "end": "ONE SHOCK IS ENOUGH"
+  },
+  "added": "2026-12-27"
+ },
+ "hourglass": {
+  "use": "what a loan costs over the years",
+  "data": "from {label, amount}, to {label, amount}, years; at = [first, last second]",
+  "heading": "TIME IS EXPENSIVE",
+  "sub": "20 YEAR LOAN",
+  "example": {
+   "type": "hourglass",
+   "from": {
+    "label": "YOU BORROW",
+    "amount": 2500000
+   },
+   "to": {
+    "label": "YOU PAY BACK",
+    "amount": 5207000
+   },
+   "years": 20,
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "gates": {
+  "use": "ready or not: conditions to pass",
+  "data": "items [[label, true/false]] 3-5, end",
+  "heading": "READY TO BUY?",
+  "sub": "4 GATES TO PASS",
+  "example": {
+   "type": "gates",
+   "items": [
+    [
+     "SAVINGS",
+     true
+    ],
+    [
+     "INSURANCE",
+     true
+    ],
+    [
+     "LOW EMI",
+     true
+    ],
+    [
+     "STEADY JOB",
+     false
+    ]
+   ],
+   "end": "WAIT, NOT NOW"
+  },
+  "added": "2026-12-27"
+ },
+ "juice": {
+  "use": "one income minus many expenses, what is left",
+  "data": "in {label, amount}, crush [[label, amount]] 2-5, left, name",
+  "heading": "THE SALARY CRUSHER",
+  "sub": "WHAT IS LEFT IN THE GLASS",
+  "example": {
+   "type": "juice",
+   "in": {
+    "label": "SALARY",
+    "amount": 30000
+   },
+   "crush": [
+    [
+     "RENT",
+     9000
+    ],
+    [
+     "EMI",
+     8000
+    ],
+    [
+     "FOOD",
+     7000
+    ],
+    [
+     "PETROL",
+     3500
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "bill": {
+  "use": "where the money went, hidden charges in a bill",
+  "data": "title, items [[label, amount]] 2-6, stamp",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "bill",
+   "title": "MONTHLY BILL",
+   "items": [
+    [
+     "HOUSE RENT",
+     8000
+    ],
+    [
+     "GROCERY",
+     5000
+    ],
+    [
+     "BIKE EMI",
+     4500
+    ],
+    [
+     "PETROL",
+     2000
+    ],
+    [
+     "MOBILE + NET",
+     500
+    ]
+   ],
+   "stamp": "ALL GONE!",
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "scale": {
+  "use": "A or B, which one is heavier",
+  "data": "left / right {label, amount, icon: house, bag, coins, shop, bike, word}",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "scale",
+   "left": {
+    "label": "RENT / MONTH",
+    "amount": 12000,
+    "icon": "house"
+   },
+   "right": {
+    "label": "HOME LOAN EMI",
+    "amount": 28000,
+    "icon": "bag",
+    "word": "EMI"
+   },
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "note": {
+  "use": "who takes a part of one price",
+  "data": "value, parts [[label, amount]] 2-5, must add up to the value",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "note",
+   "value": 500,
+   "parts": [
+    [
+     "FOOD COST",
+     180
+    ],
+    [
+     "RENT + STAFF",
+     140
+    ],
+    [
+     "APP FEE",
+     110
+    ],
+    [
+     "SHOP PROFIT",
+     70
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "pot": {
+  "use": "income leaks away",
+  "data": "in {label, amount}, leaks 2-6",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "pot",
+   "in": {
+    "label": "SALARY",
+    "amount": 30000
+   },
+   "leaks": [
+    [
+     "RENT",
+     9000
+    ],
+    [
+     "FOOD",
+     7000
+    ],
+    [
+     "EMI",
+     8000
+    ],
+    [
+     "SHOPPING",
+     4000
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "iceberg": {
+  "use": "the price you see and the hidden cost",
+  "data": "top {label, amount}, hidden 2-6, note",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "iceberg",
+   "top": {
+    "label": "BIKE PRICE",
+    "amount": 100000
+   },
+   "hidden": [
+    [
+     "PETROL",
+     60000
+    ],
+    [
+     "LOAN INTEREST",
+     18000
+    ],
+    [
+     "SERVICE",
+     15000
+    ],
+    [
+     "INSURANCE",
+     12000
+    ]
+   ],
+   "note": "IN 3 YEARS",
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "towers": {
+  "use": "growth over years, ranking of amounts",
+  "data": "items 2-6",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "towers",
+   "items": [
+    [
+     "YEAR 1",
+     24000
+    ],
+    [
+     "YEAR 2",
+     48000
+    ],
+    [
+     "YEAR 3",
+     72000
+    ],
+    [
+     "YEAR 4",
+     96000
+    ],
+    [
+     "YEAR 5",
+     120000
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "phone": {
+  "use": "salary day, EMI, daily spending",
+  "data": "time, messages [[label, +/- amount, time]] 2-5, opening, spent, side [label, value]",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "phone",
+   "time": "6:45 PM",
+   "messages": [
+    [
+     "SALARY CREDITED",
+     30000,
+     "10:00 AM"
+    ],
+    [
+     "RENT PAID",
+     -9000,
+     "10:20 AM"
+    ],
+    [
+     "BIKE LOAN EMI",
+     -8000,
+     "11:00 AM"
+    ],
+    [
+     "FOOD ORDER",
+     -450,
+     "1:30 PM"
+    ]
+   ],
+   "spent": "SPENT TODAY",
+   "side": [
+    "DAYS LEFT",
+    "29"
+   ],
+   "example": true
+  },
+  "added": "2026-12-26"
+ },
+ "snakes": {
+  "use": "good and bad decisions, a business story (sparingly)",
+  "data": "ups, downs, 1-2 each; order of at: ups, then downs",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "snakes",
+   "ups": [
+    "SAVE FIRST",
+    "EXTRA INCOME"
+   ],
+   "downs": [
+    "CARD DEBT",
+    "IMPULSE BUYING"
+   ]
+  },
+  "added": "2026-12-26"
+ }
+}

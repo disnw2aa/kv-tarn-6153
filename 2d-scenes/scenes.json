@@ -1,0 +1,20 @@
+{
+ "empty_shop": {
+  "use": "a new shop where no customer comes all day",
+  "seconds": 10.0,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "loan_night": {
+  "use": "one loan takes away the sleep, EMI message at night",
+  "seconds": 10.0,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "petrol_push": {
+  "use": "petrol price goes up again and again, he pushes his bike",
+  "seconds": 9.5,
+  "kit": "people",
+  "added": "2026-12-27"
+ }
+}

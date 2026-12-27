@@ -8,9 +8,10 @@
   - `tracks/*.mp3` - 16 tracks, 2 for each of 8 moods
   - `tracks/library.json` - mood, speed, tune and use record of each track
   - `studio/` - the tunes as code and how to compose a new one
-- `infographics/` - all creative infographics in one place
-  - `infographics.js` - every design in ONE file (8 object designs + 15 new worlds of 27-12-2026)
-  - `specs.json` - an example (heading, sub heading, data) of each new design
+- `infographics/` - the collection of advanced infographics (`LIST.md` says what each one is for)
+  - `infographics.js` - every design in ONE file; `infographics.json` - use, data and example of each
+- `2d-scenes/` - the collection of 2D animation scenes, one file each (`LIST.md`, `scenes.json`)
+  - every fresh infographic and 2D scene made for a video is added to these two by itself, with sample words and numbers only
 - `records/` - `video-list.csv` (old videos and how they did, filled only on request) and `mistakes.csv` (points to check before a new video) and `content-ideas.csv` (long-video ideas: Done / Not done yet) and `script-timing.csv` (predicted and real voice length of each script)
 - `skills/vishayam-long-form-videos/` - the newest version of the long-form skill (number in `VERSION`)
 - `skills/vishayam-script-writer/` - the script skill (number at the top of each file). Every update goes into both files; the files are sent to the user only when he asks
