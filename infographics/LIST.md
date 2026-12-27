@@ -1,4 +1,4 @@
-# Infographic designs (23)
+# Infographic designs (32)
 All in one file: `infographics.js`. Data and an example of each: `infographics.json`.
 
 | Design | Use it for | Added |
@@ -26,3 +26,12 @@ All in one file: `infographics.js`. Data and an example of each: `infographics.j
 | towers | growth over years, ranking of amounts | 2026-12-26 |
 | phone | salary day, EMI, daily spending | 2026-12-26 |
 | snakes | good and bad decisions, a business story (sparingly) | 2026-12-26 |
+| berths | how many passengers pay for one cost | 2026-12-27 |
+| emi_day | a monthly EMI shared over the days of the month | 2026-12-27 |
+| diesel | fuel cost of one trip at the pump | 2026-12-27 |
+| climb | a rating or a trust that climbs and brings more customers | 2026-12-27 |
+| twin | two things that are filled to the same level | 2026-12-27 |
+| tank | break-even: customers fill the cost, the next one is the first profit | 2026-12-27 |
+| bay | what is hidden under the passengers, many items light up | 2026-12-27 |
+| tear | one ticket price torn piece by piece to everyone who takes a share | 2026-12-27 |
+| levels | same business at three levels: loss under water, small profit, big profit | 2026-12-27 |

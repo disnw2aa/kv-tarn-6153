@@ -16,5 +16,173 @@
   "seconds": 9.5,
   "kit": "people",
   "added": "2026-12-27"
+ },
+ "balloon_shrinks": {
+  "use": "a big total is small when divided",
+  "seconds": 6.34,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "bus_happy_night": {
+  "use": "he is so happy about the monthly amount that he cannot sleep",
+  "seconds": 3.98,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "chain_breaks": {
+  "use": "the loan is over but the machine is old now",
+  "seconds": 10.06,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "diesel_cobra": {
+  "use": "the fuel price rises like a snake",
+  "seconds": 12.3,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "easy_money": {
+  "use": "months of hard work against quick easy money",
+  "seconds": 7.6,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "emi_runs": {
+  "use": "the business stops but the EMI keeps running",
+  "seconds": 7.72,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "falling_steps": {
+  "use": "everything built up step by step breaks down",
+  "seconds": 10.62,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "four_wait": {
+  "use": "the money left has to feed four who wait in a line",
+  "seconds": 6.66,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "giant_minus": {
+  "use": "the calculator shows a loss",
+  "seconds": 9.16,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "late_and_smell": {
+  "use": "late start and bad smell, why people are unhappy",
+  "seconds": 4.4,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "memory_lamps": {
+  "use": "lamps in memory of people, quiet and respectful",
+  "seconds": 4.54,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "money_dream": {
+  "use": "the good monthly amount looks like a dream",
+  "seconds": 7.25,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "money_leak": {
+  "use": "almost full and still losing money",
+  "seconds": 5.26,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "new_rule_wall": {
+  "use": "a new rule closes the cheap way",
+  "seconds": 8.0,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "no_rating": {
+  "use": "a new name without ratings, people scroll past",
+  "seconds": 8.6,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "on_time_flag": {
+  "use": "a start exactly on time",
+  "seconds": 5.16,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "one_minute_check": {
+  "use": "look for the exit and the hammer before you sleep",
+  "seconds": 10.66,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "one_ticket": {
+  "use": "from all people to one single ticket",
+  "seconds": 9.46,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "one_word_pillar": {
+  "use": "the whole calculation stands on one word",
+  "seconds": 5.46,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "price_jump": {
+  "use": "the customer jumps to the cheaper one next to it",
+  "seconds": 5.04,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "price_steps": {
+  "use": "he goes down from the costly one to the one he can pay for",
+  "seconds": 7.5,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "safety_video": {
+  "use": "he films the safety things and sends it to every phone",
+  "seconds": 7.76,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "shore_ahead": {
+  "use": "after a long fight the target comes in sight",
+  "seconds": 6.96,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "sleep_or_awake": {
+  "use": "question to the viewer: customer or owner",
+  "seconds": 6.28,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "stop_and_fine": {
+  "use": "officers let the right ones pass and fine the others",
+  "seconds": 11.96,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "strange_box": {
+  "use": "a stranger brings a box that could be dangerous",
+  "seconds": 6.56,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "tax_stickers": {
+  "use": "a tax on every seat, full or empty",
+  "seconds": 7.2,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "ticket_magnet": {
+  "use": "people pay more for the better choice",
+  "seconds": 7.76,
+  "kit": "people",
+  "added": "2026-12-27"
  }
 }

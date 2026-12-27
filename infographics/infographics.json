@@ -1129,5 +1129,258 @@
     "வீண் செலவு"
    ]
   }
+ },
+ "berths": {
+  "use": "how many passengers pay for one cost",
+  "data": "total seats, items [[NAME, how many, icon]], left word",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "berths",
+   "total": 36,
+   "unit": "PEOPLE",
+   "items": [
+    [
+     "FUEL",
+     10,
+     "fuel"
+    ]
+   ],
+   "to": [
+    3.3
+   ],
+   "step": 0.09,
+   "left": "LEFT",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "emi_day": {
+  "use": "a monthly EMI shared over the days of the month",
+  "data": "trips, items [[monthly],[per day],[tickets]]",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "emi_day",
+   "trips": 30,
+   "items": [
+    [
+     "MONTHLY EMI",
+     90000
+    ],
+    [
+     "PER DAY",
+     3000
+    ],
+    [
+     "3 TICKETS",
+     3
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "diesel": {
+  "use": "fuel cost of one trip at the pump",
+  "data": "items [[LITRE, n],[COST, amount]], foot",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "diesel",
+   "items": [
+    [
+     "LITRE",
+     100
+    ],
+    [
+     "ONE TRIP",
+     10000
+    ]
+   ],
+   "foot": "400 KM",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "climb": {
+  "use": "a rating or a trust that climbs and brings more customers",
+  "data": "3 items [[label, people]], star true/false, cnt times, end line",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "climb",
+   "items": [
+    [
+     "3",
+     10
+    ],
+    [
+     "4",
+     20
+    ],
+    [
+     "4.5",
+     30
+    ]
+   ],
+   "star": true,
+   "cnt": [
+    4.9,
+    6,
+    7.4
+   ],
+   "unit": "PEOPLE",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "twin": {
+  "use": "two things that are filled to the same level",
+  "data": "pct, 2 items [[name, value]], sub lines",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "twin",
+   "pct": 70,
+   "items": [
+    [
+     "OUR BUS",
+     70
+    ],
+    [
+     "AVERAGE",
+     70
+    ]
+   ],
+   "sub": [
+    "28 OF 40",
+    "ALL BUSES"
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "tank": {
+  "use": "break-even: customers fill the cost, the next one is the first profit",
+  "data": "cost, each, 4 items, the count is worked out by itself",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "tank",
+   "cost": 21000,
+   "each": 900,
+   "items": [
+    [
+     "COST",
+     21000
+    ],
+    [
+     "ONE TICKET",
+     900
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "B",
+     1
+    ]
+   ],
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "bay": {
+  "use": "what is hidden under the passengers, many items light up",
+  "data": "items [[NAME, count],[NAME, count]], end stamp",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "bay",
+   "items": [
+    [
+     "PHONE",
+     200
+    ],
+    [
+     "BATTERY",
+     200
+    ]
+   ],
+   "end": "REPORT",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "tear": {
+  "use": "one ticket price torn piece by piece to everyone who takes a share",
+  "data": "value, 7 items [[NAME, amount]], left = last owner",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "tear",
+   "value": 800,
+   "items": [
+    [
+     "DIESEL",
+     300
+    ],
+    [
+     "BANK EMI",
+     120
+    ],
+    [
+     "APP",
+     100
+    ],
+    [
+     "STAFF",
+     80
+    ],
+    [
+     "SERVICE",
+     60
+    ],
+    [
+     "TOLL",
+     60
+    ],
+    [
+     "TAX",
+     40
+    ]
+   ],
+   "left": "OWNER",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "levels": {
+  "use": "same business at three levels: loss under water, small profit, big profit",
+  "data": "3 items [[label, amount]], end line",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "levels",
+   "items": [
+    [
+     "20 PEOPLE",
+     -20000
+    ],
+    [
+     "25 PEOPLE",
+     10000
+    ],
+    [
+     "40 PEOPLE",
+     100000
+    ]
+   ],
+   "end": "SAME BUS",
+   "example": true
+  },
+  "added": "2026-12-27"
  }
 }
