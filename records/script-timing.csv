@@ -1,1 +1,2 @@
 date,script,voice,syllables,predicted,real,real_speed,mistake,fix_next_time
+2026-12-27,Dairy farm 10 cows (Vishayam Untold),Puck,4648,14:05,12:50,6.03,Voice spoke 9% faster than the 5.5 estimate,Use 6.0 syllables per second for Puck
