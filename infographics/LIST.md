@@ -1,4 +1,4 @@
-# Infographic designs (32)
+# Infographic designs (40)
 All in one file: `infographics.js`. Data and an example of each: `infographics.json`.
 
 | Design | Use it for | Added |
@@ -35,3 +35,11 @@ All in one file: `infographics.js`. Data and an example of each: `infographics.j
 | bay | what is hidden under the passengers, many items light up | 2026-12-27 |
 | tear | one ticket price torn piece by piece to everyone who takes a share | 2026-12-27 |
 | levels | same business at three levels: loss under water, small profit, big profit | 2026-12-27 |
+| litre | cost of one unit against its selling price, profit or loss per litre | 2026-12-27 |
+| milkstairs | an amount that goes down step by step and nobody sees it | 2026-12-27 |
+| bigcan | a quantity that falls, and the income with it | 2026-12-27 |
+| cowgrid | X out of about 100 have a hidden problem | 2026-12-27 |
+| fiveplus | not all at once: first a half, the other half six months later | 2026-12-27 |
+| yearwheel | things that happen in one month are spread over the year | 2026-12-27 |
+| grassfield | how much land is needed for a number of cows | 2026-12-27 |
+| tworupee | a price where almost everything is cost and two rupees are left | 2026-12-27 |

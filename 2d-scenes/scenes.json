@@ -184,5 +184,287 @@
   "seconds": 7.76,
   "kit": "people",
   "added": "2026-12-27"
+ },
+ "cup_eats_money": {
+  "use": "an empty steel cup eats the money",
+  "seconds": 5.89,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "strict_machine": {
+  "use": "the milk machine lowers the price for watery milk without looking at any face",
+  "seconds": 4.85,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "milk_to_money": {
+  "use": "in his mind the milk turns into money, more than five thousand a day",
+  "seconds": 9.35,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "cow_sunday": {
+  "use": "she says cows have no Sunday leave",
+  "seconds": 4.53,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "loan_ball": {
+  "use": "seven lakh loan, five years, an EMI chain every month",
+  "seconds": 7.05,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "flower_price": {
+  "use": "an old cow behind flowers, half the price is for the flowers",
+  "seconds": 4.75,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "smile_mask": {
+  "use": "his line is true, but a problem hides in it for eight months",
+  "seconds": 5.93,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "bonus_book": {
+  "use": "many people close the story after the first good month",
+  "seconds": 7.87,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "farm_face": {
+  "use": "the cost of one litre is the hero: up and the farm cries, down and it smiles",
+  "seconds": 7.29,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "cow_not_tap": {
+  "use": "a cow is not a tap, milk peaks for the first months only",
+  "seconds": 7.85,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "cow_ribbons": {
+  "use": "good news, the cows are pregnant one after another",
+  "seconds": 5.79,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "moon_rest": {
+  "use": "not a disease: two months of full rest before the calf comes",
+  "seconds": 6.79,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "leave_letters": {
+  "use": "ten cows bought on one day ask for leave on one day",
+  "seconds": 9.49,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "costs_no_leave": {
+  "use": "the costs did not take leave with the cows",
+  "seconds": 7.61,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "small_umbrella": {
+  "use": "a five rupee price rise is a small umbrella over four idle cows",
+  "seconds": 10.33,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "gang_walk": {
+  "use": "problems come with their friends, and summer is the first",
+  "seconds": 5.41,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "germ_thief": {
+  "use": "a faceless thief comes in, no lock broken, no dog barking",
+  "seconds": 5.43,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "bad_milk": {
+  "use": "threads float in the milk, the udder is swollen: mastitis, and this is only half",
+  "seconds": 10.23,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "doctor_bill": {
+  "use": "doctor and medicine took eight thousand, the next ten days hurt more",
+  "seconds": 6.87,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "sunday_lost": {
+  "use": "now he understands the Sunday she spoke about",
+  "seconds": 4.69,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "sell_post": {
+  "use": "one night he types an ad to sell the cows",
+  "seconds": 4.11,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "elder_asks": {
+  "use": "the elder reads the ad and asks: did you read the whole bank book?",
+  "seconds": 8.23,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "same_page_key": {
+  "use": "the same page that told the big cost also had the way to save it",
+  "seconds": 5.19,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "cup_relay": {
+  "use": "cups run empty, but not all on one day",
+  "seconds": 4.37,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "swap_cows": {
+  "use": "two resting cows go, two cows that just had a calf come",
+  "seconds": 8.11,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "two_doors": {
+  "use": "all milk to the society needs no registration, one litre sold directly needs it",
+  "seconds": 10.29,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "stamp_paper": {
+  "use": "it was put in writing again in March, and she got that paper first",
+  "seconds": 6.99,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "clean_hands": {
+  "use": "wash and wipe the udder with a clean cloth before and after milking",
+  "seconds": 5.65,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "stand_and_eat": {
+  "use": "give some grass after milking so the cow does not lie down at once",
+  "seconds": 4.25,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "tiny_door": {
+  "use": "while the cow stands the small opening closes, germs cannot enter: a free lock",
+  "seconds": 8.51,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "flat_road": {
+  "use": "ten litres a cow, eighty litres a day: no peak and no pit",
+  "seconds": 6.59,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "photo_or_film": {
+  "use": "the first month is one photo, this is the film of twelve months",
+  "seconds": 8.05,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "two_hands": {
+  "use": "the worker and the bank both hold the bag",
+  "seconds": 5.27,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "guest_stays": {
+  "use": "the money that came as a guest now stays at home",
+  "seconds": 4.71,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "piggy_cow": {
+  "use": "put aside eight thousand every month for a new cow after six years",
+  "seconds": 6.67,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "dung_cart": {
+  "use": "the dung money only pays the small medicine bills",
+  "seconds": 4.33,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "no_land": {
+  "use": "for a house without land for grass the same sum turns upside down",
+  "seconds": 7.37,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "cow_eats_notes": {
+  "use": "grass at four rupees a kilo costs 17,500 more, the profit is gone and 3,200 comes from the pocket",
+  "seconds": 8.19,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "two_litre_man": {
+  "use": "two litres seen on the buying day are a worker's monthly pay",
+  "seconds": 4.89,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "phone_farm": {
+  "use": "a farm run from the phone as side income",
+  "seconds": 6.43,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "price_gap": {
+  "use": "between 78 and 44 not everything is profit",
+  "seconds": 5.79,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "rain_queue": {
+  "use": "the cow and the family stand through rain and sun",
+  "seconds": 5.63,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "tea_drop": {
+  "use": "from the milk in one tea he does not even get loose change",
+  "seconds": 3.21,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "draft_phone": {
+  "use": "the ad is still a draft, she did not let him delete it",
+  "seconds": 6.47,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "full_pot_trick": {
+  "use": "seeing only one milking can hide milk that was saved up",
+  "seconds": 3.93,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "write_the_date": {
+  "use": "write down the calving date and you know when the empty cup comes",
+  "seconds": 9.43,
+  "kit": "people",
+  "added": "2026-12-27"
+ },
+ "job_or_farm": {
+  "use": "salary or a farm: which one would you take",
+  "seconds": 6.79,
+  "kit": "people",
+  "added": "2026-12-27"
  }
 }

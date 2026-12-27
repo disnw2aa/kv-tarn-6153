@@ -1382,5 +1382,120 @@
    "example": true
   },
   "added": "2026-12-27"
+ },
+ "litre": {
+  "use": "cost of one unit against its selling price, profit or loss per litre",
+  "data": "cost, price, from (optional old cost); at = [cost, price], total_at",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "litre",
+   "cost": 30,
+   "price": 50,
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "milkstairs": {
+  "use": "an amount that goes down step by step and nobody sees it",
+  "data": "4 items [[word, number]], end",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "milkstairs",
+   "items": [
+    [
+     "20",
+     20
+    ],
+    [
+     "18",
+     18
+    ],
+    [
+     "16",
+     16
+    ],
+    [
+     "14",
+     14
+    ]
+   ],
+   "end": "NOBODY SAW IT",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "bigcan": {
+  "use": "a quantity that falls, and the income with it",
+  "data": "a, b litres, m1, m2 income",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "bigcan",
+   "a": 100,
+   "b": 60,
+   "m1": 150000,
+   "m2": 90000,
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "cowgrid": {
+  "use": "X out of about 100 have a hidden problem",
+  "data": "all, hit",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "cowgrid",
+   "all": 104,
+   "hit": 40,
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "fiveplus": {
+  "use": "not all at once: first a half, the other half six months later",
+  "data": "no data",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "fiveplus",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "yearwheel": {
+  "use": "things that happen in one month are spread over the year",
+  "data": "no data",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "yearwheel",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "grassfield": {
+  "use": "how much land is needed for a number of cows",
+  "data": "no data",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "grassfield",
+   "example": true
+  },
+  "added": "2026-12-27"
+ },
+ "tworupee": {
+  "use": "a price where almost everything is cost and two rupees are left",
+  "data": "no data",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "tworupee",
+   "example": true
+  },
+  "added": "2026-12-27"
  }
 }

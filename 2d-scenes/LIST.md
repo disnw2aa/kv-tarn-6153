@@ -1,4 +1,4 @@
-# 2D scenes (31)
+# 2D scenes (78)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -34,3 +34,50 @@ One file per scene.
 | strange_box | a stranger brings a box that could be dangerous | 6.56 | 2026-12-27 |
 | tax_stickers | a tax on every seat, full or empty | 7.2 | 2026-12-27 |
 | ticket_magnet | people pay more for the better choice | 7.76 | 2026-12-27 |
+| cup_eats_money | an empty steel cup eats the money | 5.89 | 2026-12-27 |
+| strict_machine | the milk machine lowers the price for watery milk without looking at any face | 4.85 | 2026-12-27 |
+| milk_to_money | in his mind the milk turns into money, more than five thousand a day | 9.35 | 2026-12-27 |
+| cow_sunday | she says cows have no Sunday leave | 4.53 | 2026-12-27 |
+| loan_ball | seven lakh loan, five years, an EMI chain every month | 7.05 | 2026-12-27 |
+| flower_price | an old cow behind flowers, half the price is for the flowers | 4.75 | 2026-12-27 |
+| smile_mask | his line is true, but a problem hides in it for eight months | 5.93 | 2026-12-27 |
+| bonus_book | many people close the story after the first good month | 7.87 | 2026-12-27 |
+| farm_face | the cost of one litre is the hero: up and the farm cries, down and it smiles | 7.29 | 2026-12-27 |
+| cow_not_tap | a cow is not a tap, milk peaks for the first months only | 7.85 | 2026-12-27 |
+| cow_ribbons | good news, the cows are pregnant one after another | 5.79 | 2026-12-27 |
+| moon_rest | not a disease: two months of full rest before the calf comes | 6.79 | 2026-12-27 |
+| leave_letters | ten cows bought on one day ask for leave on one day | 9.49 | 2026-12-27 |
+| costs_no_leave | the costs did not take leave with the cows | 7.61 | 2026-12-27 |
+| small_umbrella | a five rupee price rise is a small umbrella over four idle cows | 10.33 | 2026-12-27 |
+| gang_walk | problems come with their friends, and summer is the first | 5.41 | 2026-12-27 |
+| germ_thief | a faceless thief comes in, no lock broken, no dog barking | 5.43 | 2026-12-27 |
+| bad_milk | threads float in the milk, the udder is swollen: mastitis, and this is only half | 10.23 | 2026-12-27 |
+| doctor_bill | doctor and medicine took eight thousand, the next ten days hurt more | 6.87 | 2026-12-27 |
+| sunday_lost | now he understands the Sunday she spoke about | 4.69 | 2026-12-27 |
+| sell_post | one night he types an ad to sell the cows | 4.11 | 2026-12-27 |
+| elder_asks | the elder reads the ad and asks: did you read the whole bank book? | 8.23 | 2026-12-27 |
+| same_page_key | the same page that told the big cost also had the way to save it | 5.19 | 2026-12-27 |
+| cup_relay | cups run empty, but not all on one day | 4.37 | 2026-12-27 |
+| swap_cows | two resting cows go, two cows that just had a calf come | 8.11 | 2026-12-27 |
+| two_doors | all milk to the society needs no registration, one litre sold directly needs it | 10.29 | 2026-12-27 |
+| stamp_paper | it was put in writing again in March, and she got that paper first | 6.99 | 2026-12-27 |
+| clean_hands | wash and wipe the udder with a clean cloth before and after milking | 5.65 | 2026-12-27 |
+| stand_and_eat | give some grass after milking so the cow does not lie down at once | 4.25 | 2026-12-27 |
+| tiny_door | while the cow stands the small opening closes, germs cannot enter: a free lock | 8.51 | 2026-12-27 |
+| flat_road | ten litres a cow, eighty litres a day: no peak and no pit | 6.59 | 2026-12-27 |
+| photo_or_film | the first month is one photo, this is the film of twelve months | 8.05 | 2026-12-27 |
+| two_hands | the worker and the bank both hold the bag | 5.27 | 2026-12-27 |
+| guest_stays | the money that came as a guest now stays at home | 4.71 | 2026-12-27 |
+| piggy_cow | put aside eight thousand every month for a new cow after six years | 6.67 | 2026-12-27 |
+| dung_cart | the dung money only pays the small medicine bills | 4.33 | 2026-12-27 |
+| no_land | for a house without land for grass the same sum turns upside down | 7.37 | 2026-12-27 |
+| cow_eats_notes | grass at four rupees a kilo costs 17,500 more, the profit is gone and 3,200 comes from the pocket | 8.19 | 2026-12-27 |
+| two_litre_man | two litres seen on the buying day are a worker's monthly pay | 4.89 | 2026-12-27 |
+| phone_farm | a farm run from the phone as side income | 6.43 | 2026-12-27 |
+| price_gap | between 78 and 44 not everything is profit | 5.79 | 2026-12-27 |
+| rain_queue | the cow and the family stand through rain and sun | 5.63 | 2026-12-27 |
+| tea_drop | from the milk in one tea he does not even get loose change | 3.21 | 2026-12-27 |
+| draft_phone | the ad is still a draft, she did not let him delete it | 6.47 | 2026-12-27 |
+| full_pot_trick | seeing only one milking can hide milk that was saved up | 3.93 | 2026-12-27 |
+| write_the_date | write down the calving date and you know when the empty cup comes | 9.43 | 2026-12-27 |
+| job_or_farm | salary or a farm: which one would you take | 6.79 | 2026-12-27 |
