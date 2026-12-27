@@ -171,7 +171,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 
 ## MUSIC (only if he said yes)
 - **Only at key moments, at most 30% of the video, less is fine (user rule 2026-12-23)**: a big reveal, a twist, an emotional moment, the payoff. None under normal explanation, heavy calculations or serious stretches. If no moment needs it, use none.
-- None in the first 10 seconds. Each block 15 to about 30 s, with clear gaps. Level 20% of the voice. The mood follows the line.
+- None in the first 10 seconds. Each block 15 to about 30 s, with clear gaps. Level 14% of the voice (user rule 2026-12-27). The mood follows the line.
 - **A track is used in at most 2 videos, then a new one is composed (user rule 2026-12-24)**; never twice in one video, nor in two videos in a row. The tool counts it; look at `python tools/music.py list` while planning, so a new track is ready before the sound step.
 - There are 8 moods. Before rendering show him the music plan: start, end, mood, the lines it sits under, total %. Moods, commands and new tracks: `references/MUSIC.md`.
 - The tracks are on GitHub (see GITHUB). If they cannot be downloaded, say so in one line and ask: try again, or continue without music? Run `python tools/music.py save` before delivering each section with music.

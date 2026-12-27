@@ -8,7 +8,7 @@
 
 plan.json = [[start_sec, end_sec, "mood"], ...]  (optional 4th item = pace: "slow", "medium" or "fast")
 Rules enforced: nothing before 10 s, each block at least 15 s, total at most 30% of the video (only at key moments),
-music level 20% of the voice (RMS). The 15 s ending is separate (tools/finish.py).
+music level 14% of the voice (RMS). The 15 s ending is separate (tools/finish.py).
 Moods (8): opening_punchy tense_danger curious_mystery calm_explain money_playful sad_emotional big_reveal epic_inspiring
 (the older 16 names still work and are read as the nearest of these)
 NO REPEATS (user rules): a track is used in at most 2 videos, then a new one is composed; never twice in one video, and tracks of the previous video are skipped.
@@ -22,7 +22,7 @@ import sys, os, json, subprocess, tempfile, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
-LEVEL, MIN_LEN, MAX_SHARE, NO_MUSIC_BEFORE, MAX_USES = 0.20, 15.0, 0.30, 10.0, 2
+LEVEL, MIN_LEN, MAX_SHARE, NO_MUSIC_BEFORE, MAX_USES = 0.14, 15.0, 0.30, 10.0, 2
 
 
 MOODS = {   # the 8 moods and the older names that mean the same
@@ -220,7 +220,7 @@ def mix(plan_file, voice_file, out_file, video):
     # only after the mix worked: remember what this video used
     lib['videos'] = others + [video]; lib['used'][video] = files
     save_library(lib)
-    print(f'music {used:.0f} s of {total:.0f} s = {used / total * 100:.0f}% (max {MAX_SHARE * 100:.0f}%), level 20% of voice')
+    print(f'music {used:.0f} s of {total:.0f} s = {used / total * 100:.0f}% (max {MAX_SHARE * 100:.0f}%), level {LEVEL * 100:.0f}% of voice')
     print(f'Record saved in {work}. Before delivering: music.py save')
 
 
