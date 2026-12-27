@@ -1,11 +1,11 @@
 ---
 name: vishayam-script-writer
-description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels Vithai Enna and Vishayam Untold, or any channel name he types (asked first for every script; paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, human psychology retention engineering, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and dynamic YouTuber-grade TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
+description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels Profit Logic Tamil and Vishayam Untold, or any channel name he types (asked first for every script; paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, a story engine instead of a lesson (big question, twists, few questions, numbers as story, full answer), human psychology retention engineering, politics told as a fair investigation, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and natural, human TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
 ---
 
 # Vishayam Script Writer
 
-**File version: 3.0 (24-12-2026), the main file: length by syllable count.** The word count file `vishayam_script_writer_skill_word_count.md` stands next to it on GitHub with its own WC numbers; neither one replaces the other. **Every update goes into both files, each in its own length way (user rule 2026-12-24).** When the user asks for the script MD file, send this one; send the word count file only when he asks for it. The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 3.1 (27-12-2026), the main file: length by syllable count.** The word count file `vishayam_script_writer_skill_word_count.md` stands next to it on GitHub with its own WC numbers; neither one replaces the other. **Every update goes into both files, each in its own length way (user rule 2026-12-24).** When the user asks for the script MD file, send this one; send the word count file only when he asks for it. The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -15,7 +15,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 * **Update only after the user says "update"**; before that, show the plan. Then, with push access to the repo: (1) copy the current file to `old-versions/script-writer/script-writer-<old number>.md` and never overwrite or delete a backup, (2) save the new file in `skills/vishayam-script-writer/`, (3) add one row to `old-versions/script-writer/script-records.csv` from a real line-by-line comparison, (4) tell him the new number; send the file only when he asks for it (user rule 2026-12-24). If GitHub cannot be reached, send the file and say plainly that it is not saved there yet.
 
-**Rules for ALL 6 modes, no exception:** B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
+**Rules for ALL 6 modes, no exception:** B2c story engine, B2d political topics, B1b original angle, B4 no spoken part labels, B11a clear answer but never advice, B11b "our view", B11c spoken sources, B11d safety and boredom check.
 
 Goal: an 11-15 minute script that viewers watch to the end. It sounds like a smart, friendly, knowledgeable person talking in everyday Tamil, and it is accurate, up to date, and balanced. The first output is only the script for TTS voice generation; the title, description and thumbnail prompt come after it, only on a "yes" (Section E). Picture prompts for the scenes and the finished thumbnail image are made by the `vishayam-long-form-videos` skill.
 
@@ -27,7 +27,7 @@ Language: everything outside the script is in English. The script is spoken Tami
 
 > **Which channel is this video for?**
 >
-> 1. **விதை என்ன? | Vithai Enna**
+> 1. **Profit Logic Tamil**
 >
 > 2. **Vishayam Untold**
 >
@@ -37,7 +37,7 @@ Custom without a name: ask only for the name. The answer holds for the whole vid
 
 | Channel | Welcome line in the script | Name in title, description, thumbnail |
 |---|---|---|
-| Vithai Enna | "வணக்கம் மக்களே, இது விதை என்ன" | விதை என்ன? / Vithai Enna |
+| Profit Logic Tamil | "வணக்கம் மக்களே, இது Profit Logic Tamil" | Profit Logic Tamil |
 | Vishayam Untold | "வணக்கம் மக்களே, இது விஷயம் Untold" | Vishayam Untold |
 | Custom | "வணக்கம் மக்களே, இது <name>" | the name as he typed it |
 
@@ -65,7 +65,7 @@ After the channel is known: if the user already gave a topic, auto-detect whethe
 
 First, briefly explain the **Old Way**:
 
-* **What it is & used for:** A disciplined, single-narrative 4-part explainer built around one continuous human story, delivering the core answer by ~25% of the video and using one everyday Tamil analogy per section.
+* **What it is & used for:** A disciplined, single-narrative 4-part explainer built around one continuous human story, with small answers from ~25% on, the biggest twist in the middle and the full answer at about 80% (B2c).
 
 * **Best for:** Explaining how a system/policy works, "What If" scenarios, current affairs deep dives, and clear educational topics where viewers need step-by-step clarity without overwhelming numbers.
 
@@ -175,7 +175,7 @@ When the user sends a YouTube video link to recreate and improve, apply this **R
 
    * Before delivering, compare our script with the transcript line by line and rewrite every line that is close to one of theirs. The same flow is fine.
 
-4. **Merge Into Our Channel Format (Never Full Copy-Paste):** Wrap the upgraded story inside our fixed structure—`0:00–0:25` hook (2 teased points, 2 clear picture ideas in the first 10s), `0:25–1:30` story start with the first useful point by 0:45, `~1:30` welcome + short subscribe ask *(with the 3-line disclaimer immediately before welcome only if political)*, `Puck` TTS speaking style, English loanwords in English letters, one number per line for whiteboards, fresh character names/relatable Tamil everyday examples, and the end-only comment poll + like/subscribe/share CTA.
+4. **Merge Into Our Channel Format (Never Full Copy-Paste):** Wrap the upgraded story inside our fixed structure—`0:00–0:25` hook (2 teased points, 2 clear picture ideas in the first 10s), `0:25–1:30` story start with the first useful point by 0:45, `~1:30` welcome + short subscribe ask *(with the 3-line disclaimer immediately before welcome only if political)*, `Puck` TTS speaking style, English loanwords in English letters, one hero number per part (B2c), fresh character names/relatable Tamil everyday examples, and the end-only comment poll + like/subscribe/share CTA.
 
 5. **Proceed Directly to Section B:** Deliver the upgraded script following the streamlined Section C output (name the 3 new things in one line; only include a "What We Kept / Cut / Fixed" summary if the user asks).
 
@@ -291,9 +291,9 @@ Look at what the top 3-5 Tamil and English videos or articles on the topic alrea
 
 3. **Fix all errors, outdated figures, and rounding mismatches directly inside the final script**, then check sentence length, TTS cleanliness, and word count one more time.
 
-4. **Check the flow:** no spoken part labels ("பகுதி 1", "Part 2") anywhere, every section change has a bridge line (B4), and no bridge type or takeaway wording repeats back to back.
+4. **Check the flow:** no spoken part labels ("பகுதி 1", "Part 2") anywhere, every section change has a bridge line (B4), no bridge type repeats back to back, and the B2c chain passes the swap test.
 
-5. **Run the safety and boredom check in B11d** and rewrite every line that fails.
+5. **Run the safety and boredom check in B11d, with its code**, and rewrite every line that fails. After any rewrite check the numbers again.
 
 6. Only send the **fully corrected final script** (never leave unfixed notes expecting the user to edit manually).
 
@@ -339,9 +339,75 @@ The list is `records/script-timing.csv` in the GitHub repo (columns: date, scrip
 
 * If this voice is outside 11-15 minutes, also show which lines to cut, or where to add useful content, so he can fix this script now if he wants. Never fix the length by speeding up or slowing down the voice.
 
+### B2c. THE STORY ENGINE (user rule 2026-12-27, the most important section; for all 6 modes)
+
+**The video never feels like a school lesson (point A, point B, point C, point D). The viewer follows a story and learns everything on the way, gets the full answer, and is never bored, irritated or left with the feeling "this was useless".** Where another section is stricter about structure or examples, this section wins; facts, safety and length rules always stay. For a remake (A3) the winning flow of the original stays the base, and this section is used inside it.
+
+**Before writing, fill this card for yourself:**
+
+1. **Fact list:** everything that must be told (from B1). Nothing on it may be lost because of the story.
+2. **Viewer's needs:** the 5 to 8 things an ordinary viewer wants to know about this topic: how much, who gains, who pays, why, what about a case like mine, what to check. The script answers every one plainly.
+3. **The big question** of the whole video (B1b), answered fully at about 80%.
+4. **What carries the story**, whichever fits the topic best: a **person** who wants something and meets trouble (labelled as an example, B7b) / a **mystery** (money, a thing or a name disappears and we follow the trail) / a **challenge** (does the claim survive the test?) / a **fight** between two sides. No natural person in the topic: use the mystery, challenge or fight, never a forced character.
+5. **The chain:** put the facts in an order where each one **causes** the next or **breaks** the last: "... ஆனா ...", "... அதனால ...". **Swap test:** if two parts could change places and nothing is lost, it is a list; build the chain again.
+
+**The shape (about 13 minutes; times move with the story):**
+
+| Time | What happens |
+|---|---|
+| 0:00-0:25 | The most shocking true moment, why it matters to the viewer, the big question opens |
+| 0:25-1:30 | The story starts, first useful point by 0:45; around 1:30 the welcome |
+| to about 4:00 | What everybody believes, then the first crack in it. A first small answer by about 25% |
+| to about 6:00 | Trouble grows; each problem gets its small answer right away |
+| about 6:00-7:30 | **The biggest twist, in the middle**, where people get tired |
+| to about 10:15 | The hidden side: who gains, who pays, the real money |
+| about 10:15-11:45 | **The big answer**: 3 to 5 plain lines with the numbers, then the cases where it is different |
+| the end | The first scene closes, a useful bonus, the one comment question, the moral, like / share / subscribe |
+
+**How every line works:**
+
+* **Want first, fact second.** Make the viewer want it, then give it at once (within about 20 seconds). Only the big question stays open longer, and the small answers keep coming on the way.
+* **Show it, don't explain it.** A fact arrives as something that happens: somebody opens a bill, a drawer is empty, an officer says one sentence.
+* **Change the way of telling every 60 to 90 seconds:** scene, mystery, a short spoken exchange of 2 to 3 lines, live money, twist, a light smile. A new surprise about every 45 to 60 seconds, each one true and from the fact list.
+* **2 or 3 lines people would repeat to a friend**, short and true ("வாங்குனது ஒரு வீடு. காசு கட்டுனது ரெண்டு வீட்டுக்கு.").
+* **No lecture lines:** no counting ("முதலாவது", "இரண்டாவது", "அடுத்த point"), no definitions, no "இப்போ நாம பார்க்கலாம்", no summary after each part.
+
+**Few questions (user rule 2026-12-27).** At most **6 in the whole video**, the ones the script answers itself and the comment question included; never 2 in a row, at least 1 minute between them. The only real question to the audience is the comment question at the end. Make people curious with **statements**: not "பேர எடுத்தது யாரு?" but "அந்த பேர எடுத்தது officer இல்ல. Computer-உம் இல்ல."
+
+**Numbers and calculations:**
+
+* Say what people **believe**, then break it with the real number. Do not ask them to guess.
+* **One hero number per part.** The voice says the start, what changes it, and the result. Long working steps are not read out; if they matter, they go into the SCREEN NUMBERS block (Section C).
+* A number **does** something: money goes up, falls, leaks, gets eaten. Then make it real: "ரெண்டு வீடு", "மூணு மாச salary", per day, per tea.
+* Never more than 2 calculations together, then the story moves (B7e). Every sum is still exact (B1a).
+
+**The viewer leaves satisfied:**
+
+* Every promise of the hook and title is answered, clearly and with numbers. No "அது ஆளுக்கு ஆள் மாறும்" without saying for whom it is what.
+* **Worth-it test for every minute:** a new fact, a turn or a feeling. If the minute can go and nothing is missed, cut it.
+* **Everything is said once.** The same fact, sum, joke or meaning in other words is a repeat. Only the hero number of the big answer may come back once at the end.
+* **Irritating lines are never used:** "கடைசி வரைக்கும் பாருங்க", "skip பண்ணாதீங்க", "shock ஆயிடுவீங்க", "wait பண்ணுங்க", telling again and again that something big is coming, fake suspense, scolding the viewer, telling him he was wrong or foolish, over-praise, the same opening word line after line.
+* **Too few facts for 12 minutes?** Research more. Still thin: write it shorter (not under 11 minutes) and say so. Never fill it up.
+
+**The difference** (example numbers; never copy these lines):
+
+* Lecture: "Petrol bunk ஓனருக்கு மாசம் ஒன்பது லட்சம் commission வருது. முதல் செலவு staff salary, ஒன்றரை லட்சம். ரெண்டாவது செலவு evaporation loss, எண்பதாயிரம்."
+* Story: "உதாரணத்துக்கு Senthil-ன்னு வச்சுக்குவோம். ராத்திரி பதினொரு மணி, கல்லாவ எண்ணுறாரு. ஒன்பது லட்சம். அந்த சிரிப்பு அஞ்சு நிமிஷம் கூட நிக்கல. வாசல்ல ஒன்பது பேர் salary-க்கு நிக்கிறாங்க. ஒன்றரை லட்சம் போச்சு. அடுத்து வர்ற திருடனுக்கு முகமே இல்ல. கதவு பூட்டி இருக்கு, CCTV ஓடுது. ஆனாலும் மாசம் எழுநூத்தி ஐம்பது litre petrol காணோம். எடுத்தது காத்து. Petrol ஆவியா பறந்து போயிடுது."
+
+### B2d. Political and government topics (user rule 2026-12-27)
+
+The same story engine, told like an **investigation**, fair to everyone:
+
+* **Start with an ordinary person's life** (a ration queue, a bus ticket, a school fee), labelled as an example, never with a party, a law, a section number or a date. "உதாரணத்துக்கு Lakshmi அக்கா-ன்னு வச்சுக்குவோம். ரெண்டு மணி நேரம் வரிசையில நின்னாங்க. Counter-ல ஒரே பதில்: உங்க பேர் list-ல இல்ல."
+* **Follow the trail:** what changed in daily life → who decided it and why → what it costs and who pays → who gains → what is hardly talked about → what it means for this person now. A law or rule is told by what it does to somebody, then named once.
+* **Both sides get their strongest point**, in similar time and equally respectful words, so it feels like a real contest and stays fair. Critics' claims are named as claims.
+* **Proof comes as a reveal:** an old speech, a government order, a budget number, always VERIFIED, with who and when. Never an invented quote, motive or secret deal; no proof means it is not said.
+* The big answer here is **what really happened and what it means in rupees or daily life**, never who is good or bad or whom to vote for. The comment question is about the issue, never about a party.
+* The 3-line disclaimer, B11 and B11a stay as they are.
+
 ### B3. Beat sheet (Route by Mode)
 
-The beats and sections are a **hidden writing structure**. Never speak their names or numbers: the viewer hears one continuous story.
+**First B2c, then this.** The beat sheet says which content belongs in the video; the order, the twists and the telling come from the story card of B2c. The beats and sections are a **hidden writing structure**. Never speak their names or numbers: the viewer hears one continuous story.
 
 #### Path 1: Old Way Beat Sheet (Classic Single-Arc)
 
@@ -350,21 +416,21 @@ The beats and sections are a **hidden writing structure**. Never speak their nam
 | **0:00 to 0:25** | Hook only (~50–55 words): tease only the 2 strongest points. Zero greeting or subscribe ask (see B3a) |
 | **0:25 to 1:30** | Start the story; give the first useful point by 0:45 (~40–45 words), then keep the story moving |
 | **Around 1:30** | *(If political: 3-line Political Video Disclaimer immediately before the welcome line — see B11)* Welcome with the **WELCOME LINE of the chosen channel** (Section 0) and one short subscribe ask, then continue the story |
-| ~15% | The starting point: the old belief or the situation, with a number, and the first crack. By the end of this beat (about 25% in) give the simple core answer in 1-2 lines, then go deeper |
-| ~15% | Section 1, with a small human story (**clearly labeled as an example/hypothetical unless it is a sourced, true story**) |
-| ~15% | Section 2: turning point or conflict |
-| ~15% | Section 3: how it really works (steps, process, system) |
-| ~13% | Section 4: deeper layer, raise the stakes |
-| ~12% | Result: before vs after, with numbers |
-| last ~9% (about 60-70 s) | Light ending: 3-line recap OR a short scorecard (not both), the real bonus, the **single comment question**, the moral, and one tight **like, subscribe, and share if useful** ask (**NO next video tease**) |
+| ~15% | The starting point: the old belief or the situation, with a number, and the first crack. By the end of this beat (about 25% in) give a first small answer in 1-2 lines; the big question stays open |
+| ~15% | The trouble grows: the first problem hits the person, mystery or challenge of B2c (**clearly labeled as an example/hypothetical unless it is a sourced, true story**) |
+| ~15% | **The biggest twist**, in the middle of the video |
+| ~15% | How it really works, found out step by step because of the twist, never listed |
+| ~13% | The hidden side: who gains, who pays, higher stakes |
+| ~12% | **The big answer** with numbers: before vs after, and the cases where it is different |
+| last ~9% (about 60-70 s) | Light ending: the first scene closes (no recap that repeats the video), the real bonus, the **single comment question**, the moral, and one tight **like, subscribe, and share if useful** ask (**NO next video tease**) |
 
 #### Path 2: New Viral Way Beat Sheets (Pick the Matching Engine)
 
-Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Useful Point (by 0:45, ~40–45 words)**, **Welcome + Short Subscribe Ask (around 1:30)** *(+ if political, 3-line Political Video Disclaimer immediately before the welcome line — see B11)*, **Early Core Thesis by ~25%**, and **Light Ending (~9%, 60-70 s, NO next video tease)**, and shape the middle (~85%) using the chosen engine:
+Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Useful Point (by 0:45, ~40–45 words)**, **Welcome + Short Subscribe Ask (around 1:30)** *(+ if political, 3-line Political Video Disclaimer immediately before the welcome line — see B11)*, **First Small Answer by ~25%, Biggest Twist in the Middle, Big Answer at ~80% (B2c)**, and **Light Ending (~9%, 60-70 s, NO next video tease)**, and shape the middle (~85%) using the chosen engine:
 
 * **Engine 1 (Pocket-Trap Simulation):**
 
-  * *Beat 1 (~15%):* Day-1 brochure/showroom promise + introduce 2-3 relatable Tamil characters (*e.g., explicitly say "உதாரணத்துக்கு Priya, Arvind, Vignesh-ன்னு வச்சுக்குவோம்" / "for example, imagine Priya"*) with exact usage numbers + core thesis by ~25%.
+  * *Beat 1 (~15%):* Day-1 brochure/showroom promise + introduce 2-3 relatable Tamil characters (*e.g., explicitly say "உதாரணத்துக்கு Priya, Arvind, Vignesh-ன்னு வச்சுக்குவோம்" / "for example, imagine Priya"*) with exact usage numbers + a first small answer by ~25%.
 
   * *Beat 2 (~15%):* Round 1 — Day-1 & basic running ₹ calculation + **Scoreboard 1** (apparent winner leads).
 
@@ -376,19 +442,19 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 
 * **Engine 2 (Business X-Ray P&L / "Follow the Money"):**
 
-  * *Beat 1 (~15%):* Massive visible revenue/crowd illusion vs. actual net profit reality + itemized Setup Capex or per-unit breakdown + core reality by ~25%.
+  * *Beat 1 (~15%):* Massive visible revenue/crowd illusion vs. actual net profit reality + itemized Setup Capex or per-unit breakdown + a first small answer by ~25%.
 
   * *Beat 2 (~15%):* Behind-the-scenes daily grind (or distributor/tax cuts) + unit-level sourcing secret (raw vs. ready-made cost).
 
   * *Beat 3 (~15%):* Gross Revenue math or pricing psychology tricks (realistic peak vs. dull days).
 
-  * *Beat 4 (~15%):* Line-by-line Expense Deduction (subtract live after every cost: *"கழிச்சா மிச்சம் ₹..."*), including rent, staff salaries, parking income, and wastage.
+  * *Beat 4 (~15%):* The money disappears cost by cost (rent, staff salaries, wastage, parking income), each cost as something that happens to the owner, the biggest one last; what is left is said after the big cuts, not after every line.
 
-  * *Beat 5 (~12%):* Cash vs. Bank Loan EMI reality / City vs. Town-Village Capex, appreciating land asset, & 5-year payback math + 3-5 things that the shops which do make profit do differently.
+  * *Beat 5 (~12%):* Cash vs. Bank Loan EMI reality / City vs. Town-Village Capex, appreciating land asset, & 5-year payback math + what the shops that do make profit do differently, shown in one of them.
 
 * **Engine 3 (Hidden Brand / Icon Decode):**
 
-  * *Beat 1 (~15%):* Childhood/everyday nostalgia hook + surprising reveal (same owner / why it vanished / how it survived) + core secret by ~25%.
+  * *Beat 1 (~15%):* Childhood/everyday nostalgia hook + surprising reveal (same owner / why it vanished / how it survived) + the first half of the secret by ~25%.
 
   * *Beat 2 (~15%):* Founding struggle & origin story + one *"Did you know?"* product/engineering trivia fact.
 
@@ -396,15 +462,15 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 
   * *Beat 4 (~15%):* Local Tamil shop simulation (*clearly framed as an example, e.g., "உதாரணத்துக்கு Murugan Anna-வோட கடை-ன்னு வச்சுக்குவோம்"*) proving how the strategy works in real life.
 
-  * *Beat 5 (~12%):* Rise vs. Fall numbers + 3 practical lessons this story shows for any work/business.
+  * *Beat 5 (~12%):* Rise vs. Fall numbers + what this story shows for any work or business, in one strong line.
 
 * **Engine 4 (Salary & Habit Blueprint):** tell it through one example person from start to end (*"உதாரணத்துக்கு Arvind-ன்னு வச்சுக்குவோம், salary இருபத்தி ஐயாயிரம்"*). The viewer learns the full method by watching what the person did and what it gave in rupees. Never order the viewer to do it, and never name a fund, share, app or scheme to put money in.
 
-  * *Beat 1 (~15%):* Painful 20th-of-the-month bank balance reality + why most people fail (2 psychology traps; a percentage only with a VERIFIED source) + core mindset shift by ~25%.
+  * *Beat 1 (~15%):* Painful 20th-of-the-month bank balance reality + why most people fail (2 psychology traps; a percentage only with a VERIFIED source) + a first small answer by ~25%.
 
-  * *Beat 2 (~15%):* Named Rules 1 & 2 with live ₹25,000–₹30,000 Indian salary math.
+  * *Beat 2 (~15%):* The person tries the first 2 named habits and we see what each one changes, with live ₹25,000–₹30,000 Indian salary math.
 
-  * *Beat 3 (~15%):* Named Rules 3 & 4 tackling everyday Tamil temptations (UPI frictionless spending, online sales, No-Cost EMI).
+  * *Beat 3 (~15%):* The next 2 named habits appear because something goes wrong: everyday Tamil temptations (UPI frictionless spending, online sales, No-Cost EMI).
 
   * *Beat 4 (~15%):* The Fatal Mistake (the one trap that resets progress back to zero).
 
@@ -439,8 +505,8 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 * **Single Best Hook Only:** Put the single strongest hook directly inside the script. **Do NOT output extra/alternate hook options** after the script.
 
 ### B4. Bridge lines (NO spoken part labels)
-Never say "பகுதி 1", "பகுதி 2", "Part 1" or a section title in the voice-over. It sounds like a lesson and gives viewers a point to leave. Open each new section with one natural **bridge line** that closes the last point and opens the next question. Rotate the types and never use the same type twice in a row:
-- **Doubt:** "சரி, bill குறையுது. அப்போ ஏன் எல்லாரும் இத பண்ணல?"
+Never say "பகுதி 1", "பகுதி 2", "Part 1" or a section title in the voice-over. It sounds like a lesson and gives viewers a point to leave. Open each new section with one natural **bridge line** that closes the last point and pulls into the next one. Mostly a statement, because questions are few (B2c). Rotate the types and never use the same type twice in a row:
+- **Doubt:** "Bill குறையுது, உண்மை தான். ஆனா பக்கத்து வீட்டுக்காரர் இத போட்டுட்டு கழட்டிட்டாரு."
 - **Problem:** "இதுவரைக்கும் கணக்கு super. ஆனா ஒரு செலவ நாம இன்னும் சேர்க்கவே இல்ல."
 - **Story moment:** "Priya சந்தோஷமா இருந்தாங்க. மூணாவது மாசம் bill வந்துச்சு."
 - **Contrast:** "Showroom-ல சொன்னது ஒண்ணு. வீட்டுல நடந்தது வேற."
@@ -449,7 +515,7 @@ These are examples of the style. Write fresh lines that fit each video; do not c
 
 ### B5. Strict CTA Placement & NO Next-Video Tease
 
-* **NO audience questions or comment prompts during the main video.** Do not interrupt the story to ask viewers to comment or answer in the middle of the script. Only self-answered curiosity transitions are allowed mid-video.
+* **NO audience questions or comment prompts during the main video.** Do not interrupt the story to ask viewers to comment or answer in the middle of the script. Self-answered questions count too: at most 6 questions in the whole video (B2c); make people curious with statements.
 
 * Ask for a comment or the viewer's opinion **ONLY ONCE** in the entire video, at the **very END** (in the light ending, before the moral).
 
@@ -467,7 +533,7 @@ Near the end, give one clear moral in 1-2 simple sentences that comes from the f
 
 ### B7. Retention
 
-* A fresh small hook about every 45 seconds. Rotate: surprising number, short story, contrast, reveal, self-answered curiosity line.
+* A fresh small hook about every 45 seconds. Rotate: surprising number, short story, contrast, reveal, a statement that opens a doubt.
 
 * Keep 2-3 open loops ("ஆனா இதுல ஒரு பெரிய சிக்கல் இருக்கு…") and pay all of them.
 
@@ -475,7 +541,7 @@ Near the end, give one clear moral in 1-2 simple sentences that comes from the f
 
 * Add a strong fact or story in the middle (around Sections 2-3) and near the result.
 
-* Lists have 3 items, never more than 4 (5 max if core tips/mistakes).
+* No spoken lists of points. If several things of one kind must be told, each one happens in the story; 3 items at most in one breath.
 
 * Do not repeat catchphrases or paragraph openers. The word twist appears at most 2 times.
 
@@ -485,13 +551,13 @@ Near the end, give one clear moral in 1-2 simple sentences that comes from the f
 
 ### B7a. Clarity (easy to understand)
 
-* Answer early: the simple core answer comes by about 25% of the video; the rest adds layers, reasons and proof. Never hold the main answer only for the end.
+* Small answers all the way, the first by about 25%, so nobody feels held back; the big answer comes complete at about 80% (B2c), said plainly, with numbers, and with the cases where it is different.
 
-* One everyday Tamil example per section for the hard idea (bus stop, tea shop, ration queue, cricket over, EMI, phone battery).
+* An everyday Tamil example only where an idea is hard, not one per section (bus stop, tea shop, ration queue, cricket over, EMI, phone battery).
 
 * Make big numbers feel real: compare them to something people know (per family, per day, how many metro lines, how many football grounds).
 
-* End a difficult section with a one-line takeaway, worded differently each time ("அப்போ simple-ஆ சொன்னா…" at most once in the script).
+* No takeaway line after each section. One short plain line only after a really hard idea, at most 2 in the whole video ("அப்போ simple-ஆ சொன்னா…" at most once).
 
 * Plain test: if a 12-year-old can't repeat a line back, rewrite it.
 
@@ -499,9 +565,9 @@ Near the end, give one clear moral in 1-2 simple sentences that comes from the f
 
 * **Honest Character & Story Rule:** Never present a made-up character or fictional scenario as a real true story. **Unless it is a verified, sourced true story, always frame it clearly as a hypothetical example** (e.g., *"உதாரணத்துக்கு Priya-ன்னு வச்சுக்குவோம்..."* / *"for example, imagine Priya..."*). Carry that one example/character set through the video.
 
-* Voice the viewer's hidden doubt and answer it immediately ("நீங்க இப்போ யோசிக்கலாம், அப்போ ஏன்…? காரணம் என்னன்னா…"). *(Never ask them to comment here.)*
+* Voice the viewer's hidden doubt as a statement and answer it at once ("இந்த இடத்துல எல்லாருக்கும் ஒரு சந்தேகம் வரும். Subsidy இருக்கேன்னு."). At most 2 times, in different words.
 
-* One "why it matters to you" line in each section, in fresh words each time.
+* "Why it matters to you" is felt from the story (their bill, their salary, their family); say it openly at most 2 times in the video.
 
 * Emotion path: curiosity, surprise, tension, relief and answer. Place each one on purpose.
 
@@ -521,7 +587,7 @@ Design every script around proven human psychology triggers so viewers stay hook
 
 3. **Curiosity Gap & Pattern Interrupts:** Break predictability every ~40–45 seconds with a sharp contrast, a myth-vs-fact flip, a sudden 3–4 word punchy line, or a surprising number jump.
 
-4. **Identity Mirroring:** Articulate the exact inner doubt or habit of a typical Tamil viewer (*"நீங்க இப்போ யோசிக்கலாம்..."*) so the script feels like a sharp 1-on-1 conversation, not a lecture.
+4. **Identity Mirroring:** Articulate the exact inner doubt or habit of a typical Tamil viewer (as a short statement, at most 2 times) so the script feels like a sharp 1-on-1 conversation, not a lecture.
 
 5. **Dopamine Pacing (Tension → Relief → Reward):** Never stay flat in one emotion. Cycle build-up → mini-answer → practical reward in every section so viewers keep getting small hits of clarity for staying.
 
@@ -541,7 +607,7 @@ Apply these **only** when the topic fits: corporate/billionaire case studies, hi
 
 1. **Never more than 2 calculations back to back.** After every 2 calculations or scoreboards, put one short breather of 2-4 lines: what happened to the example person, a real-life moment, or a light line. The breather moves the story forward; it is not filler.
 
-2. **Finish the person's story.** The example person comes back in every section and their story closes near the end with a clear result (*"கடைசில Priya என்ன பண்ணாங்க தெரியுமா?"*): did they win or lose, and how many rupees. If the hook used them, the ending answers the hook.
+2. **Finish the person's story.** The example person comes back in every section and their story closes near the end with a clear result (*"கடைசில Priya அந்த paper-அ கிழிச்சு போட்டாங்க."*): did they win or lose, and how many rupees. If the hook used them, the ending answers the hook.
 
 3. **2-3 light smiles in the whole script.** Small daily-life humour that comes from the topic (the look on the face when the bill arrives, the relative who gives free advice). Never forced, never one after another, never in a sad or serious moment, and never about a person's body, caste, religion, gender, disability or poverty. If a joke does not fit, leave it out.
 
@@ -553,7 +619,7 @@ Most lines carry something that can be shown: a number, a place, an action, a st
 
 * Most lines should have something to draw: a person or thing, an action and a place. Example: "Ravi petrol bunk ல ஐநூறு ரூபாய்க்கு petrol போடுறாரு", not "செலவு ரொம்ப அதிகமாகுது".
 
-* In calculations, use one number per line, so it can be written on a whiteboard step by step.
+* In calculations, one number per line and only the numbers that matter (B2c, hero number). Say them as something that happens (money leaks, a pile falls, a race turns), so the video can show it as an advanced infographic and not as a table.
 
 * The first 10 seconds must have two clear picture ideas, because the video shows two pictures at once.
 
@@ -562,6 +628,10 @@ Most lines carry something that can be shown: a number, a place, an action, a st
 * Keep the lines natural to speak. Do not force a person or place into a line where it does not fit.
 
 ### B9. Spoken language (Tamil + Simple English in English Letters)
+
+* **Respect, always வாங்க / போங்க (user rule 2026-12-27):** the viewer is நீங்க with respectful verbs (பாருங்க, சொல்லுங்க, நினைச்சுக்கோங்க), never நீ, டா, டி or வா / போ. Grown-up people in the story get respect too: "Senthil எண்ணுறாரு", "Lakshmi அக்கா சொன்னாங்க", never "எண்ணுறான்". Respectful but still friendly and everyday, not stiff.
+
+* **Written for the mouth:** read every line aloud in your head; if a real person would not say it like that to a friend, rewrite it. Mix short and longer sentences. No dramatic words (பயங்கரமான, அதிர்ச்சியூட்டும், நம்பவே முடியாத) where the fact is strong by itself.
 
 * Spoken forms: ஆனா, அப்புறம், இல்ல, இருக்கு, பண்ணுனாங்க, சொன்னாங்க. No bookish Tamil.
 
@@ -630,9 +700,44 @@ Rewrite every line where the answer is yes:
 3. Does it blame a named company or person without a VERIFIED source, or use words like scam or fraud about them?
 4. Is it boring, a lecture, a repeat, or a dodge without an answer?
 5. Could the same line sit in any other video on this topic?
+6. Is it a lesson line, a repeat in other words, a filler, an irritating line or a question too many (B2c)?
+
 Then confirm: one clear answer with numbers, "our view" there and safe, 2-3 sources spoken, the original angle paid off.
 
-## B12. Voice Selection (`Puck` Default + `M3` Default Presenter) & Dynamic YouTuber TTS Style Prompt
+**Then run this check with code** (script in `script.txt`, one sentence per line). Fix every FIX; read every LOOK in the script and rewrite it if it bores or irritates. Run it again after every edit:
+
+```python
+import re, difflib
+L = [l.strip() for l in open('script.txt', encoding='utf-8') if l.strip()]
+W = [len(l.split()) for l in L]; at = [sum(W[:i]) for i in range(len(L))]; total = sum(W); minute = total / 13
+q = [i for i, l in enumerate(L) if '?' in l]; n = sum(l.count('?') for l in L)
+print('questions:', n, 'FIX: at most 6' if n > 6 else 'OK')
+for a, b in zip(q, q[1:]):
+    if at[b] - at[a] < minute * .9: print('FIX: questions too close, lines', a + 1, 'and', b + 1, '|', L[a], '|', L[b])
+for i, l in enumerate(L):
+    if l.count('?') > 1: print('FIX: 2 questions in line', i + 1, l)
+    if re.search(r'முதலாவது|இரண்டாவது|மூன்றாவது|நான்காவது|அடுத்த point|பார்க்கலாம்|பாக்கலாம்|பார்க்கப்போற|பாக்கப்போற|பகுதி|என்றால் என்ன', l): print('LOOK lecture line', i + 1, l)
+    if re.search(r'கடைசி வரை|skip பண்ணா|shock ஆய|shock ஆகி|wait பண்ணுங்க|miss பண்ணா', l, re.I): print('FIX irritating line', i + 1, l)
+    if len(l.split()) > 25: print('FIX too long, line', i + 1)
+    for j in range(i):
+        if min(W[i], W[j]) > 3 and difflib.SequenceMatcher(None, l, L[j]).ratio() > .66: print('LOOK repeat, lines', j + 1, 'and', i + 1, '|', L[j], '|', l)
+num, run = re.compile(r'\d|லட்ச|கோடி|ஆயிர|ாயிர|நூறு|நூத்தி|percent'), 0
+for i, l in enumerate(L + ['']):
+    if num.search(l): run += 1
+    else:
+        if run > 4: print('LOOK', run, 'number lines in a row, lines', i - run + 1, 'to', i)
+        run = 0
+first = [l.split()[0] for l in L]
+for w in sorted(set(first)):
+    if first.count(w) > max(5, len(L) * .06): print('LOOK', first.count(w), 'lines start with', w)
+words = ' '.join(L).split(); g = [' '.join(words[i:i + 3]) for i in range(len(words) - 2)]
+for s in sorted(set(g)):
+    if g.count(s) > 3: print('LOOK phrase', g.count(s), 'times:', s)
+```
+
+**Last, read it once as a tired viewer at night** and mark every place where you would swipe away, feel taught, feel the same thing was said before, or ask "so what?". Rewrite those places. Then tick the fact list and the viewer's needs of B2c: every one is in the script.
+
+## B12. Voice Selection (`Puck` Default + `M3` Default Presenter) & Natural TTS Style Prompt
 
 After finalizing and auditing the script, output:
 
@@ -644,19 +749,13 @@ After finalizing and auditing the script, output:
 
 4. **Male vs. Female Verdict:** Explicitly state **whether Male is best or Female is best** for this specific video and why.
 
-5. **Dynamic YouTuber-Grade Final Voice Style Prompt** inside a standalone **copy-text code block**, **custom-tailored to this script's exact topic and emotional arc**. It must explicitly instruct the TTS on:
+5. **Final Voice Style Prompt** inside a standalone **copy-text code block** (user rule 2026-12-27: natural like a real human and a very good speaker, never over-acted, never robotic). Too many acting orders make the voice overdo it, so keep it plain and short, about 90 to 130 words, built from:
 
-   * **Natural spoken-Tamil YouTuber accent** (warm, conversational, authentic Tamil Nadu/Chennai cadence—never robotic newsreader Tamil)
+   * **The base, always in it:** *"Speak natural everyday Tamil like a real person who tells a true story to a friend and is a very good speaker. Calm, confident, warm and respectful. Lively normal speed, not slow, not rushed. The voice moves up and down only as much as in a real talk. No acting, no shouting, no dramatic whisper, no fake laugh, no radio, news reader, teacher or advertisement tone. Not flat and not robotic either: every sentence sounds as if it was thought of just now. Short natural pauses. Say English words the way Tamil people say them."*
 
-   * **Speaking flow & rhythm** (varied tempo: punchy and crisp in the 0:00–0:10 hook, engaging and rhythmic in the math/storytelling, grounded but not slow in the moral)
+   * **Then 3 or 4 places of THIS script** by their first words, each with one small change (the hook a little sharper, the twist with a little more energy, a short pause before the big number, the ending warm). Never more, never strong emotions such as crying, angry or super excited.
 
-   * **Real YouTuber speed (always include, adapted to the script):** *"Speak like a popular Tamil YouTuber talking to a friend: lively normal speed, not slow, not rushed. Go a little faster in the hook, in exciting parts, in lists and when the tension builds. Come back to normal speed for explanations. Only the one biggest reveal line may be slightly slower. Never drag, never sound sleepy, never read like a news reader or a teacher. Pauses are short."*
-
-   * **Tempo map:** name the 4-6 places of THIS script where the speed changes, by their first words (for example: hook fast and sharp; the calculation steady and clear; the twist faster with rising energy; a short pause right before the big number; ending warm at normal speed).
-
-   * **Strategic pauses & breathing** (short micro-pauses, under half a second, right before big numbers, reveals, and short punchy lines)
-
-   * **Energy shifts & vocal modulation** (curiosity → tension/surprise → clarity/relief → warm closing energy)
+   * No list of feelings, no "energetic, exciting, engaging, lovable" words.
 
 Reference Roster (pick 3 Male & 3 Female matching the script's age 20–30 vibe; verify availability if the user specifies a newer TTS model version):
 
@@ -694,11 +793,11 @@ Deliver **ONLY** these 4 items first so the response stays clean and ready for T
 
    * **Male vs. Female Verdict** (explicitly say which is best and why).
 
-2. **Final Dynamic YouTuber TTS Style Prompt** in its own clean **copy-text code block** (ready to paste into Google AI Studio, tailored with flow, rhythm, pauses, energy shifts, and natural Tamil YouTuber accent).
+2. **Final TTS Style Prompt** (B12, point 5: natural, plain, not over-acted) in its own clean **copy-text code block**, ready to paste into Google AI Studio.
 
 3. **Final Verified Voice-Over Script** in its own clean **copy-text code block ONLY** (**NO downloadable `.txt` file**), with word count, exact syllable count and predicted time from the code in B2a. **Single best hook only — NO extra/alternate hook options.**
 
-4. **Short check box (max 8 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), and the **source list for the description** in its own copy block, one name + link per line, only sources really used.
+4. **Short check box (max 8 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), and the **source list for the description** in its own copy block, one name + link per line, only sources really used. **Only if the voice leaves out working steps of a calculation:** a small copy block **SCREEN NUMBERS** (spoken line -> the steps to show), which he gives to the video skill together with the script.
 
 *After delivering these 4 items, ask the question of Section E:* **"Do you need the title, description and thumbnail prompt too? yes / no"** *Then one short line:* *"You can also ask for the **beat sheet**, **fact-check table**, or (for remakes) the **What We Kept / Cut / Fixed** summary. Next step: generate the voice in AI Studio, then give the script and the audio to **`vishayam-long-form-videos`**."* — **Only generate those extras if the user explicitly asks.**
 
@@ -797,9 +896,17 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **Political Video Disclaimer added immediately before the welcome line, after the story start** (3 exact Tamil lines) if the topic is political; **Company Safety respected** (facts with proof only, never call a named company `"scam"` or `"cheating"`).
 
-* **Voice style prompt sounds like a real YouTuber (B12):** lively normal speed, faster where needed, no slow or sleepy part, with the tempo map of this script.
+* **Voice style prompt (B12):** natural like a real human and a good speaker, plain, about 90 to 130 words, 3 or 4 small changes, nothing over-acted or robotic.
 
 * Opening calibrated for **`Puck` TTS at natural speed (~2.2 words/sec)** without speeding up the voice.
+
+* **Story engine (B2c):** card filled; the chain passes the swap test; biggest twist in the middle; big answer complete at about 80%; every fact of the list and every need of the viewer is in; no lecture line, no repeat, no filler, no irritating line; the check code of B11d shows no FIX.
+
+* **At most 6 questions in the whole video**, never close together, only one real one to the audience.
+
+* **Politics (B2d):** starts with a person, told as an investigation, both sides with their strongest point, only VERIFIED proof, no side taken.
+
+* **Respect:** வாங்க / போங்க to the viewer and to grown-up people in the story.
 
 * **Human Psychology (B7c) applied:** open loops, loss aversion, pattern interrupts every ~40–45 s, identity mirroring, and tension → relief → reward pacing.
 
@@ -807,15 +914,15 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **Investigative & Case-Study Upgrades (B7d, content-based):** applied escalating stakes (*Why → Backlash → Money → Hidden Power → Big Future*), 1-line perspective flips on big twists, and stacked dated proofs where the topic fits.
 
-* **Lines that are easy to show (B8):** most lines have a person or thing, an action, and a place; calculations use one number per line for step-by-step whiteboard writing; the first 10 seconds have two clear picture ideas; made-up people are introduced as examples; lines stay natural to speak without forcing a person or place where it does not fit.
+* **Lines that are easy to show (B8):** most lines have a person or thing, an action, and a place; calculations use one number per line and only the numbers that matter; the first 10 seconds have two clear picture ideas; made-up people are introduced as examples; lines stay natural to speak without forcing a person or place where it does not fit.
 
-* Core answer by about 25%; each section has an everyday example and a why-it-matters line; difficult ones a one-line takeaway, in fresh words each time.
+* First small answer by about 25%, small answers all the way; examples only where an idea is hard; no takeaway after each section.
 
 * One main story/example set carried through; one myth vs fact; viewer doubt answered; useful bonus.
 
 * **NO audience questions or comment asks mid-video.** Exactly one comment question/poll at the very end (binary/tribal choice or numbered poll in New Viral Way).
 
-* Light ending: recap or scorecard (not both), bonus, single comment question, moral, and one tight **like, subscribe, and share if useful** ask (**NO next-video tease**).
+* Light ending: the first scene closes, bonus, single comment question, moral, and one tight **like, subscribe, and share if useful** ask (**NO next-video tease**).
 
 * **Syllables counted with code (B2a):** about 4,000–4,600 at natural speed, hook about 140 by 0:25, welcome at about 1:30; predicted time reported; **timing list read first and its last fixes followed (B2b)**.
 
@@ -845,4 +952,4 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **Title, description, thumbnail prompt (Section E):** sent only after "yes" or when asked; titles counted with code (95 at most); **no chapters or times in the description**; 2 thumbnail prompts with different layouts, people and reactions taken from this script, one real number and one hidden "₹?", nothing the script does not answer.
 
-* **Streamlined Output (Section C):** Delivered **ONLY** (1) Voice & Presenter Recommendation (`Puck` + **`M3`** default + 3 Male / 3 Female alternatives + verdict), (2) Dynamic YouTuber TTS Style Prompt, (3) Final Verified Script in **copy-text format ONLY (no downloadable `.txt` file)**, and (4) the short check box ("our view", original angle, source list). Then the one yes / no question of Section E. Extras (beat sheet, fact-check table, remake summary) held back until requested. Paired video skill referenced as **`vishayam-long-form-videos`**.
+* **Streamlined Output (Section C):** Delivered **ONLY** (1) Voice & Presenter Recommendation (`Puck` + **`M3`** default + 3 Male / 3 Female alternatives + verdict), (2) Natural TTS Style Prompt, (3) Final Verified Script in **copy-text format ONLY (no downloadable `.txt` file)**, and (4) the short check box ("our view", original angle, source list). Then the one yes / no question of Section E. Extras (beat sheet, fact-check table, remake summary) held back until requested. Paired video skill referenced as **`vishayam-long-form-videos`**.
