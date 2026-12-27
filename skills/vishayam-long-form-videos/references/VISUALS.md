@@ -52,7 +52,7 @@ Read before writing the scene plan. The shares per scene type are in SKILL.md (S
 
 **Build**
 1. One JSON per scene, named after the content (`rent_leak.json`), in the project folder. `python tools/infographic.py example hourglass` prints a model.
-2. Real numbers from the script only, never invented. `"example": true` puts EXAMPLE NUMBERS on it, an estimate is labelled ESTIMATE. Totals, balances and the rest are calculated by the tool. Labels of 1 to 3 short English words, no company or bank names or logos.
+2. Real numbers from the script only, never invented. `"example": true` puts EXAMPLE NUMBERS on it, an estimate is labelled ESTIMATE. Totals, balances and the rest are calculated by the tool. Labels of 1 to 3 short words (English, or the Tamil mix with `TEXT=mix`), no company or bank names or logos.
 3. `"at"`: the spoken second of every item minus the scene start; `"total_at"` for the total; `"dur"`: the scene length. The scene needs at least 1.2 s after the total (`jenga` and `race` 2 s). Read the data column for designs with their own order of `at`.
 4. A fresh design: `<spec>.js` beside the JSON: `Object.assign(S,{wallet:{cam:[x,y,w,h],beat:[1,.8],draw(t){...}}});`, its data in `D`, `cam` = the part shown in the box, `beat` = first item and step when there is no `at`. Use the helpers at the top of `infographics.js` (`T` text that fits, `RR`, `poly`, `coin`, `tag`, `roll`, `burst`, `glow`, `vig`, `key`, `IO`, `B`; `SET.shop / hall / desk / kitchen / city / bus / floor` are finished places to stand in front of, but a new place fits a new design better) and read one or two designs there first. Keep the top 180 px free for the heading.
 5. `python tools/infographic.py stills x.json`, LOOK at both columns (full screen and box), then `render x.json` and `INFO = {i: ('clip3d', 'L1', dict(name='obj_x'))}`. The heading comes from `HD`. The engine adds soft ticks and one hit.
@@ -61,7 +61,7 @@ Read before writing the scene plan. The shares per scene type are in SKILL.md (S
 
 ## COLLECTIONS ON GITHUB (user rule 2026-12-27, always without asking)
 Every fresh infographic and every fresh 2D scene of a video is saved, so the next videos can choose from more. Do it before delivering each section (`add_repo` with access `push` first):
-- `python tools/collection.py info x.json "what it is for" "its data"` and `python tools/collection.py 2d scene.js "what the line is about"`. Give them a COPY with sample words and example numbers. The tool shows the words inside; read them, then run it again with `--ok`.
+- `python tools/collection.py info x.json "what it is for" "its data"` and `python tools/collection.py 2d scene.js "what the line is about"`. Give them a COPY with English sample words and example numbers, also when the video used the Tamil mix (the tool refuses Tamil). The tool shows the words inside; read them, then run it again with `--ok`.
 - `python tools/collection.py save "what is new"`. Say it is saved only when it prints "uploaded to GitHub".
 - The repo is public: never a line of his script, his voice, a real person's or company's name, or the real numbers of an unpublished video.
 - `infographics/infographics.js` holds all designs in one file, `2d-scenes/` one file per scene; `LIST.md` in each says what every one is for. A saved one is never overwritten; an improved version gets a new name.
@@ -71,7 +71,7 @@ Every fresh infographic and every fresh 2D scene of a video is saved, so the nex
 - Boards: white, green, black. Change board and text colours from scene to scene; never the same board twice in a row.
 - Numbers, words and small drawings write themselves (marker tip only, **no hand**). Each number starts on the spoken word (`at` = CTC time minus scene start).
 - Add drawings that match the line: stall, teaglass, milkcan, cup, cylinder, house, moneybag, coins. For other things add a new shape in `icon()`.
-- Full numbers with Indian commas, English text, text size 80 or more, nothing overlapping (the tool stops with an error). Put `"note":"EXAMPLE NUMBERS"` only when the numbers are not from the script.
+- Full numbers with Indian commas, short words in the chosen way (English or Tamil mix), text size 80 or more (100 with the Tamil mix, so at most 4 or 5 rows), nothing overlapping (the tool stops with an error). Put `"note":"EXAMPLE NUMBERS"` only when the numbers are not from the script.
 - Sound is soft and different per board (kalimba, marimba, vibraphone).
 1. Write one JSON per board (model: `samples/whiteboard_example.json`), name it `wb_...`.
 2. `python tools/whiteboard.py render board.json ...` then in `plan.py`: `INFO = {i: ('clip3d', 'L1', dict(name='wb_costs'))}`.
@@ -88,7 +88,7 @@ Animated diagrams count toward the infographics + diagrams + maps group and are 
 - **Cause → effect / tree**: one cause splits into effects, branches draw on one by one.
 - **Compare diagram**: two sides with matching rows (VS), ticks and crosses pop in.
 - **Map diagram**: map with zones, arrows of movement and labels (see MAPS).
-Rules: one idea per diagram, max 5 labels on screen, labels in short English, each element appears on the spoken beat, keep it moving (draw-on lines, glowing active part, slow camera push), arrows only where they mean something.
+Rules: one idea per diagram, max 5 labels on screen, short labels in the chosen way (English or Tamil mix), each element appears on the spoken beat, keep it moving (draw-on lines, glowing active part, slow camera push), arrows only where they mean something.
 
 ## 2D SCENES (one standard for every new 2D scene)
 For **Basic 2D** see 2D TYPE in SKILL.md: it replaces the depth rules here. Maps and the subscribe card keep their own code.

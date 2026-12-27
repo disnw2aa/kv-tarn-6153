@@ -3,6 +3,7 @@ Each painter: fn(cv, t, T0, T1, cx, cy)  -> draws a panel (1100x620) centred at 
 import math, random, os
 from PIL import Image, ImageDraw, ImageFilter
 from engine import *   # noqa
+from engine import _runs
 
 PW, PH = 1100, 620
 CARD = (14, 18, 48, 225)
@@ -30,7 +31,14 @@ def show(cv, p, cx, cy, t, T0, delay=0.15, out_t=None):
 
 
 _FIT = None
+WORDS = {'DAYS LEFT': 'நாள் இருக்கு', 'HALF': 'பாதி', 'LET GO': 'போச்சு', 'AT THE END': 'கடைசில', 'WHO NOTICED?': 'யார் பாத்தா?', 'CASH': 'பணம்', 'UNBREAKABLE': 'உடையாது', 'COST': 'செலவு',
+         'FAILED': 'தோல்வி', 'LAST MONEY LEFT': 'கடைசி பணம்'}      # fixed words of the small widgets, only with TEXT=mix
 def ctext(d, xy, txt, size, col=WH, anchor='mm'):
+    if MIX: txt = WORDS.get(txt, txt)
+    if has_ta(txt) and anchor == 'mm':
+        sz = int(max(size, 40 if _FIT else 0) * 0.95)
+        while _FIT and sz > 18 and sum(f_.getlength(t_) for t_, f_ in _runs(txt, sz)) > _FIT: sz -= 1
+        draw_mid(d, xy, txt, sz, col + (255,)); return
     if _FIT and anchor == 'mm':
         words = txt.split(' '); sz = size
         for _ in range(30):

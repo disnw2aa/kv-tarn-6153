@@ -21,13 +21,32 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1920, 1080, 24
 COL = dict(black=(28,30,38), blue=(20,80,200), red=(214,40,45), green=(16,140,70), chalk=(240,240,232),
            yellow=(255,224,90), pink=(255,150,170), cyan=(110,225,255), lime=(140,255,150))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import mixtext as MT
 BOARD = dict(white=((244,246,244),4,(170,176,186)), green=((34,84,62),10,(140,96,52)), black=((20,24,34),7,(70,78,100)))
 DARK_INK, LIGHT_INK = {'black','blue','red','green'}, {'chalk','yellow','pink','cyan','lime'}
 
 def font(c, s):
     return ImageFont.truetype(f"{ROOT}/assets/fonts/kalam-{'latin-ext' if c == '₹' else 'latin'}-700-normal.woff", s)
 
+def runs(text):
+    out = []
+    for c in text:
+        ta = bool(MT.TAMIL.match(c)) or (c == ' ' and bool(out) and out[-1][1])
+        if out and out[-1][1] == ta: out[-1][0] += c
+        else: out.append([c, ta])
+    return out
+
 def textlayer(text, size, col):
+    if MT.TAMIL.search(text):                                  # Tamil handwriting font for the Tamil part, Kalam for the rest
+        hand = ImageFont.truetype(f'{ROOT}/engine/tamil-hand.ttf', int(size * .98)); st = max(1, int(size * .028)); R = runs(text)
+        wd = int(sum(hand.getlength(t) if ta else sum(font(c, size).getlength(c) for c in t) for t, ta in R)) + 40
+        g = Image.new('RGBA', (wd, int(size * 1.75))); d = ImageDraw.Draw(g); x = 20
+        for t, ta in R:
+            if ta: d.text((x, size * 1.1), t, font=hand, fill=col + (255,), anchor='ls', stroke_width=st, stroke_fill=col + (255,)); x += hand.getlength(t)
+            else:
+                for c in t: d.text((x, size * 1.1), c, font=font(c, size), fill=col + (255,), anchor='ls'); x += font(c, size).getlength(c)
+        return g
     wd = int(sum(font(c, size).getlength(c) for c in text)) + 40
     g = Image.new('RGBA', (wd, int(size * 1.6))); d = ImageDraw.Draw(g); x = 20
     for c in text:
@@ -84,7 +103,8 @@ def build(spec):
             raise SystemExit(f"{spec['name']}: colour '{c}' cannot be read on a {spec['board']} board")
         col = COL[c]; at, dur, t = it['at'], it['dur'], it['type']
         if t == 'text':
-            if it['size'] < 80: raise SystemExit(f"{spec['name']}: text '{it['text']}' is smaller than 80")
+            low = 100 if MT.MIX else 80                            # the Tamil mix needs bigger letters on a phone
+            if it['size'] < low: raise SystemExit(f"{spec['name']}: text '{it['text']}' is smaller than {low}")
             g = textlayer(it['text'], it['size'], col); b = g.getbbox()
             out.append(('text', at, dur, (g, it['x'], it['y']), col, (it['x']+b[0], it['y']+b[1], it['x']+b[2], it['y']+b[3]), it))
             continue
@@ -134,11 +154,12 @@ def pen(im, x, y, col):
     d.line((x+40,y-48,x+105,y-123), fill=col, width=36)
 
 def render(path):
-    spec = json.load(open(path, encoding='utf-8')); items = build(spec); check(spec, items)
+    spec = json.load(open(path, encoding='utf-8')); MT.check(json.dumps(spec, ensure_ascii=False), path); items = build(spec); check(spec, items)
     out = f"{ROOT}/engine/clips/{spec['name']}"; os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         if f.endswith('.jpg'): os.remove(f'{out}/{f}')
-    bg = background(spec['board'])
+    MT.mark(out); bg = background(spec['board'])
+    if MT.MIX and spec.get('note') == 'EXAMPLE NUMBERS': spec['note'] = 'உதாரண கணக்கு'
     for f in range(int(spec['seconds']*FPS)):
         t = f / FPS; im = bg.copy(); d = ImageDraw.Draw(im); tip = None
         for k, at, dur, data, col, bb, it in items:
@@ -154,7 +175,8 @@ def render(path):
                 if p < 1: tip = (*pts[n-1], col)
         if tip: pen(im, *tip)
         if spec.get('note'):
-            d.text((W-70, H-60), spec['note'], font=font('A', 34), fill=(130,136,150), anchor='rs')
+            if MT.TAMIL.search(spec['note']): g = textlayer(spec['note'], 36, (130,136,150)); im.paste(g, (W-60-g.width, H-104), g)
+            else: d.text((W-70, H-60), spec['note'], font=font('A', 34), fill=(130,136,150), anchor='rs')
         im.resize((1068,588), Image.LANCZOS).save(f'{out}/{f:04d}.jpg', quality=93)
     print(spec['name'], 'ok ->', out)
 

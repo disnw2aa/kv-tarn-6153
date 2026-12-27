@@ -1,8 +1,8 @@
 # Visual check (read before every render)
 
 ## TEXT READABILITY (always follow)
-- **The user dislikes**: Tamil in on-screen text, text overlapping inside boxes, tiny or low text, whitish or blurry headings, headings off by a sentence, content too low on screen, text cut off inside boxes, subtitles, blurry or patched faces, repeated whoosh sounds, heavy effects on every scene.
-- **All on-screen text is English** (voice-over is Tamil). Do not mix Tamil into headings or callouts unless the user asks; `engine.py` can still draw Tamil (Noto Sans Tamil run-based rendering) if ever requested.
+- **The user dislikes**: text overlapping inside boxes, tiny or low text, whitish or blurry headings, headings off by a sentence, content too low on screen, text cut off inside boxes, subtitles, blurry or patched faces, repeated whoosh sounds, heavy effects on every scene.
+- **Words on screen: what he chose at the start** (WORDS ON SCREEN in SKILL.md). Old = all English, no Tamil anywhere. New = Tamil + English mix. Never both ways in one video.
 - **Nothing overlaps inside a box.** Big numbers sit fully inside their ring or card (auto-shrink to fit); labels and captions sit below the ring/number, never on top of a ring, border or another text.
 - **Normal readable size, not too low.** Panel text at least about 44 px at 1920x1080 (labels 50 to 56, captions 46), headings big; keep captions at least 80 px above the panel bottom edge. Never let text sit tiny or crowd the bottom.
 - **Headings are crisp, not whitish or blurry.** Heading text is a solid colour (yellow, cyan, pink or white) with a dark outline and only a light glow (`text_img` in `engine.py`); the old white-filled heavy glow looked washed out and is removed. Re-check headings on bright glow backgrounds.

@@ -206,7 +206,9 @@ export function heat(c, x, y, r, a = .6) { c.save(); c.globalCompositeOperation 
 export function soundWaves(c, x, y, t, col = [255, 80, 100], n = 3, max = 160, dir = 0, spread = .9) { for (let i = 0; i < n; i++) { const r = ((t * 120 + i * max / n) % max) + 10; c.strokeStyle = rgb(col, 1 - r / max); c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, dir - spread, dir + spread); c.stroke(); } }
 
 // ---------------------------------------------------------------- motion graphics (panel coords)
-export const UI = { font: '"Arial Black", Arial, sans-serif', bg: 'rgba(14,20,56,.92)', cy: [54, 214, 255], yl: [255, 216, 74], mg: [255, 70, 160], gr: [70, 230, 150], rd: [255, 80, 100], wh: [255, 255, 255] };
+// Tamil letters on maps and diagrams (only used when a page writes Tamil; pages that write none look as before)
+try { const f = new FontFace('Ta', `url(${new URL('../engine/tamil.ttf', import.meta.url)})`, { unicodeRange: 'U+0B80-0BFF' }); document.fonts.add(await f.load()); } catch (e) { }
+export const UI = { font: 'Ta, "Arial Black", Arial, sans-serif', bg: 'rgba(14,20,56,.92)', cy: [54, 214, 255], yl: [255, 216, 74], mg: [255, 70, 160], gr: [70, 230, 150], rd: [255, 80, 100], wh: [255, 255, 255] };
 export function text(c, s, x, y, size, col = UI.wh, k = 1, align = 'center', glow = 0) { if (k <= 0) return; c.save(); c.globalAlpha = cl(k); c.translate(x, y); c.scale(lerp(.6, 1, E.back(cl(k))), lerp(.6, 1, E.back(cl(k)))); c.font = `900 ${size}px ${UI.font}`; c.textAlign = align; c.textBaseline = 'middle'; if (glow) { c.shadowColor = rgb(col); c.shadowBlur = glow; } c.fillStyle = rgb(col); c.fillText(s, 0, 0); c.restore(); }
 export function card(c, x, y, w, h, col = UI.cy, k = 1, r = 22) { if (k <= 0) return; c.save(); c.globalAlpha = cl(k * 1.5); c.translate(x + w / 2, y + h / 2); const sc = E.back(cl(k)); c.scale(sc, sc); c.fillStyle = UI.bg; c.strokeStyle = rgb(col); c.lineWidth = 4; c.shadowColor = rgb(col, .6); c.shadowBlur = 18; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, r); c.fill(); c.shadowBlur = 0; c.stroke(); c.restore(); }
 // barChart({x,y,w,h, items:[[label,value,col?]], max, t, t0, unit, title, horizontal})

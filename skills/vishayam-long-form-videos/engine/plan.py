@@ -233,7 +233,7 @@ def draw_bg2(t, th, sc=None):
 
 # ---------------------------------------------------------------- scene plan
 def fit(txt, size, maxw, lo=56):
-    while size > lo and fnt(size).getlength(txt) > maxw: size -= 4
+    while size > lo and E.twidth(txt, size) > maxw: size -= 4
     return size
 
 SC = []; SFX = []
@@ -400,7 +400,7 @@ def build():
             sc['texts'].append(lambda cv, t, m=main, c=col, st=ms, T0=t0, q=(84, 66) if lay == 'S2' else (76, 52): tx(cv, m, fit(m, q[0], 1500), c, 960, q[1], t, T0 + 0.3, st))
             SFX.append((t0 + 0.3, 'pop'))
             if sub:
-                sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL), q=(50, 140) if lay == 'S2' else (44, 114): tx(cv, s, fit(s, q[0], 1400), cc, 960, q[1], t, ST, 'wipe', box=False))
+                sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL), q=((60, 146) if lay == 'S2' else (56, 122)) if E.MIX else (50, 140) if lay == 'S2' else (44, 114): tx(cv, s, fit(s, q[0], 1400), cc, 960, q[1], t, ST, 'wipe', box=False))
                 SFX.append((sub_t, 'pop'))
         elif lay == 'N1':   # news bar: heading + sub heading inside the dark lower-third bar, left side
             size = fit(main, 100, 1180)
@@ -418,12 +418,12 @@ def build():
                 if lay == 'L3':
                     sc['texts'].append(lambda cv, t, s=sub, ST=sub_t: sticker(cv, s, fit(s, 56, 520, 36), MG, WH, 330, 600, t, ST, -4))
                 else:
-                    sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL): tx(cv, s, fit(s, 70, 1400), cc, 960, 266, t, ST, 'wipe', box=True))
+                    sc['texts'].append(lambda cv, t, s=sub, ST=sub_t, cc=(CY if col != CY else YL): tx(cv, s, fit(s, 70, 1400), cc, 960, 278 if E.MIX else 266, t, ST, 'wipe', box=True))
                 SFX.append((sub_t, 'pop'))
         else:
             tcx = 620 if lay in ('L4', 'F2') else 1300
             mw = 960
-            if fnt(110).getlength(main) > mw and ' ' in main:
+            if E.twidth(main, 110) > mw and ' ' in main:
                 w = main.split(' '); best = min(range(1, len(w)), key=lambda k: abs(len(' '.join(w[:k])) - len(' '.join(w[k:]))))
                 lines = [' '.join(w[:best]), ' '.join(w[best:])]
             else: lines = [main]
@@ -524,9 +524,9 @@ BO = [s['t0'] for s in SC]
 
 def source_tag(cv, txt, sc, k):
     """small 'Source: ...' label on the content side, above the bottom margin"""
-    f = fnt(28); txt = 'Source: ' + txt; w = f.getlength(txt); x = (sc.get('host') or {}).get('x', 0); cx = 960 if not sc.get('host') else 1290 if x < 800 else 640 if x > 1100 else 1480
+    f = fnt(28); txt = ('ஆதாரம்: ' if E.MIX else 'Source: ') + txt; w = E.twidth(txt, 28); x = (sc.get('host') or {}).get('x', 0); cx = 960 if not sc.get('host') else 1290 if x < 800 else 640 if x > 1100 else 1480
     im = Image.new('RGBA', (int(w) + 40, 36), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, im.width - 1, 35), 11, fill=(8, 10, 28, 215)); d.text((im.width / 2, 18), txt, font=f, fill=(225, 230, 245, 255), anchor='mm')
+    d.rounded_rectangle((0, 0, im.width - 1, 35), 11, fill=(8, 10, 28, 215)); E.draw_mid(d, (im.width / 2, 17), txt, 25, (225, 230, 245, 255)) if E.has_ta(txt) else d.text((im.width / 2, 18), txt, font=f, fill=(225, 230, 245, 255), anchor='mm')
     if k < 1: im.putalpha(im.getchannel('A').point(lambda a: int(a * k)))
     cv.alpha_composite(im, (int(cx - im.width / 2), H - 38 - 36))
 
@@ -604,6 +604,23 @@ if __name__ == '__main__':
                 _u = _t.upper().strip()
                 if (re.match(r"(?:DON'T |ALWAYS |JUST )?(?:BUY|SELL|INVEST|SKIP|PICK|CHOOSE)\b", _u) and not re.search(r"\?| OR | VS ", _u)) or re.search(r"\bMUST BUY\b|\bBEST CHOICE\b|\bYOU SHOULD\b", _u):
                     print('WARNING: line', _l, 'orders the viewer on screen:', _t, '- make it a question, a story or a result (BUY OR RENT?, ARVIND BOUGHT AN EV, WINNER: EV)')
+                if re.search('(வாங்குங்க|வாங்கிடுங்க|வித்துடுங்க|முதலீடு பண்ணுங்க|போட்டு வைங்க)(?!.*\\?)', _t): print('WARNING: line', _l, 'orders the viewer on screen:', _t)
+        _w = [w for _l in HD for _t in HD[_l][:2] if _t for w in re.findall(r'[^\W\d_]+(?:[\u0b80-\u0bff]+)?', _t) if len(w) > 1]
+        _ta = sum(1 for w in _w if E.has_ta(w)) / max(1, len(_w)) * 100
+        print('on-screen words:', 'Tamil + English mix, headings %.0f%% Tamil (aim about 75%%)' % _ta if E.MIX else 'English')
+        if E.MIX and not 60 <= _ta <= 92: print('WARNING: the headings are', 'too much English: only words everybody says in English stay English' if _ta < 60 else 'almost only Tamil: words like EMI, LOAN, PETROL stay in English letters')
+        if E.MIX:
+            for _l in HD:
+                if HD[_l][0] and fit(HD[_l][0], 120, 1500) < 88: print('WARNING: line', _l, 'heading is too long and gets small, use fewer words:', HD[_l][0])
+                if HD[_l][1] and fit(HD[_l][1], 62, 1300) < 54: print('WARNING: line', _l, 'sub heading is too long and gets small:', HD[_l][1])
+        if not E.MIX and _ta > 0: print('WARNING: Tamil words in the headings but TEXT=english: put TEXT=mix in front if he chose the mix')
+        for _l in HD:
+            for _t in HD[_l][:2]:
+                _m = re.search('லோன்|பெட்ரோல்|பேங்க்|சேலரி|ப்ராஃபிட்|டேக்ஸ்|இஎம்ஐ|பட்ஜெட்', _t or '')
+                if _m: print('WARNING: line', _l, 'has an English word in Tamil letters:', _m[0])
+        for s in SC:
+            _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips', str(s.get('clip') or '-'), 'text.txt')
+            if os.path.exists(_f) and open(_f).read().strip() != E.TEXT: print('WARNING:', s['clip'], 'was rendered with TEXT=' + open(_f).read().strip() + ', this video is TEXT=' + E.TEXT + ': render it again')
         print('placement:', PLACEMENT)
         two = TWO_D
         t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_', 'obj_'))))

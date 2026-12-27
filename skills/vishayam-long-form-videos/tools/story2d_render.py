@@ -8,20 +8,22 @@
 import sys, os, base64, json, re, subprocess, tempfile, pathlib, wave
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import mixtext as MT
 CHROME = '/usr/bin/google-chrome'; FPS = 24; R = 44100
 
 def is_people(scene): return pathlib.Path(scene).read_text(encoding='utf-8').lstrip().startswith('// kit: people')
 
 def page_html(scene):
-    people = is_people(scene); cast = pathlib.Path(scene).resolve().parent / 'cast.js'       # cast.js = the people of this video, the same in every scene
+    MT.check(re.sub(r"(?s)const LINE=\{.*?\]\]\};?", '', pathlib.Path(scene).read_text(encoding='utf-8')), str(scene)); people = is_people(scene); cast = pathlib.Path(scene).resolve().parent / 'cast.js'       # cast.js = the people of this video, the same in every scene
     kit = (ROOT/'kit2d'/('people.js' if people else 'story_kit.js')).read_text(encoding='utf-8') + ('\n' + cast.read_text(encoding='utf-8') if people and cast.exists() else '') + '\n'
     font = (ROOT/'kit2d/anton.ttf').as_uri()
-    return (f'<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:An;src:url("{font}")}}body{{margin:0}}</style>'
-            '<canvas id="c" width="1920" height="1080"></canvas><script>\n' + kit
+    return (f'<!doctype html><meta charset="utf-8"><style>@font-face{{font-family:An;src:url("{font}")}}{MT.css()}body{{margin:0}}</style>'
+            '<canvas id="c" width="1920" height="1080"></canvas><script>\n' + MT.js() + kit
             + pathlib.Path(scene).read_text(encoding='utf-8')
             + "\nwindow.meta=()=>({line:typeof LINE=='undefined'?null:LINE,dur:DUR,sfx:typeof SFX=='undefined'?[]:SFX});"
               "window.frame=t=>{window.boxes=[];draw(t);return document.getElementById('c').toDataURL('image/jpeg',.92)};"
-              "document.fonts.load('50px An').then(()=>window.ready=true);\n</script>")
+              + MT.ready() + ".then(()=>window.ready=true);\n</script>")
 
 def open_page(p, scene):
     from playwright.sync_api import Error
@@ -60,6 +62,9 @@ def check(pg, dur):
                 if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1: bad.setdefault(f'overlap: {s} / {s2}', t)
         last = now
     for m, t in bad.items(): print(f'  CHECK t={t}: {m}')
+    small = pg.evaluate('window.mixProblems?mixProblems():[]')                 # TEXT=mix: words too small or too low for a phone
+    for m in small: print('  CHECK:', m)
+    bad.update({m: 0 for m in small})
     print('text check:', f'{len(bad)} problem(s)' if bad else 'ok')
 
 def wav_from(events, dur, out):
@@ -86,7 +91,7 @@ def run(mode, scene):
             print('->', f'{stem}_stills.jpg  (LOOK at it)')
         else:
             if mode == 'render':
-                out = ROOT/f'engine/clips/k2_{stem}'; out.mkdir(parents=True, exist_ok=True)
+                out = ROOT/f'engine/clips/k2_{stem}'; out.mkdir(parents=True, exist_ok=True); MT.mark(out)
                 for f in out.glob('*.jpg'): f.unlink()
                 sink = ([] if os.environ.get('HOSTTIME') == 'new' else ['-vf','scale=1068:601,crop=1068:588']) + ['-q:v','3','-start_number','0',str(out/'%04d.jpg')]
             else:

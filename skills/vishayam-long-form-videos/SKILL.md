@@ -5,7 +5,7 @@ description: "Plan and render long-form Tamil explainer videos for his YouTube c
 
 # Long-form video maker (Profit Logic Tamil / Vishayam Untold)
 
-Channels (Tamil, YouTube): Profit Logic Tamil, Vishayam Untold, or a name he types; asked for every video. Voice is Tamil, on-screen text is English. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
+Channels (Tamil, YouTube): Profit Logic Tamil, Vishayam Untold, or a name he types; asked for every video. Voice is Tamil; on-screen text is a Tamil + English mix or all English, he chooses at the start. Output: 1920x1080, 24 fps mp4 with voice and light sound effects. The user wants finished files, few questions, short replies.
 
 Each rule is written once. This file is the flow and the main rules; read the detail file at the step that needs it:
 
@@ -36,19 +36,20 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `infograp
 ## FIRST REPLY (every new video, before any other work)
 **A. The presenter is always M3 (user rule 2026-12-26).** Never ask which character and do not show the character picture. Another one (H1, M2, F1 or a new one) only when he says so himself, and only for that video; the next video is M3 again. If he asks which characters there are, send the picture whose path `python tools/get_characters.py --picker` prints.
 
-**B. Ask these 5 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
+**B. Ask these 6 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
 1. **Presenter on screen: old or new?** "Old: he is in the scenes as before" / "New: about 45% with him, 55% full screen without him". [default: old]
 2. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
 3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
 4. **Background music?** Yes / No. [default: yes]
 5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
+6. **Words on screen?** "New: Tamil + English mix" / "Old: all English". [default: old]
 
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
 What the answers mean:
 - **Presenter** (not asked) -> `CHAR=M3`, or the one he named. A new character -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
 - **Presenter on screen** -> `HOSTTIME=old|new`, see PRESENTER TIME.
-- **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. Each answer holds for the whole video.
+- **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. **Words on screen** -> `TEXT=mix|english`, see WORDS ON SCREEN. Each answer holds for the whole video.
 - **Never asked**: the character (see A), sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
 ## THE JOB, STEP BY STEP
@@ -112,6 +113,17 @@ A guide: shift it to fit the script (numbers -> infographics, places -> maps, st
 - **Source text**: where the voice names a source, set `SRC = {line: 'EB RATE CARD'}` (first line of the scene, at most 3 words or so, never on a line without a spoken source); a small "Source: ..." label appears at the bottom of the content side. Look at a still of each.
 - Money-math: a scene with a live ₹ number (infographic, or a 2D scene with the amount) at least every 15 to 20 s.
 - **Money story order** (Pocket-Trap, Business P&L, Salary blueprint, Brand decode; his own blueprint wins if he pastes one): hook with the big ₹ number → first ranking (like `race` or `towers`) → Twist 1, the hidden cost (like `iceberg`, `hook`, `juice`, with a shake and a push-in) → ranking after the twist with another design (`race` shows the change of places inside one scene) → the 3 zones (like `speedo`: MONEY TRAP / CAREFUL / WINNER, or LOSS / BREAK-EVEN / PROFIT, with the amount big) → lesson picture → one comment question → subscribe. Over 8 minutes: a second twist near the middle and a 2D scene at the mid-video dip.
+
+## WORDS ON SCREEN (question 6, user rule 2026-12-27)
+**Old** (`TEXT=english`): all on-screen words in English, exactly as before; this way is never removed or changed. **New** (`TEXT=mix`): mostly Tamil with only the necessary English words, in good Tamil fonts. Put `TEXT` in front of EVERY `plan.py`, `check2.py`, `infographic.py`, `story2d_render.py`, `whiteboard.py` and render command; the same way in both sections. In new:
+- **About 75% Tamil, 25% English.** English letters only for words everybody says in English (EMI, LOAN, PETROL, UPI, GST, BANK, ATM, INSURANCE, BONUS), names, places and brands. Everything else in Tamil: headings, sub headings, labels, results, warnings. Never an English word in Tamil letters (not லோன், பெட்ரோல்).
+- **Simple spoken Tamil** as in the voice (மிச்சம், கட்டுனது, போச்சு), never textbook Tamil, respectful (வாங்க / போங்க). Shorter than English: 1 to 3 words for a heading, 1 or 2 for a label, because Tamil letters are wider.
+- Numbers as always: ₹ and digits; in 2D scenes ₹6.32 லட்சம் / ₹1.25 கோடி (`rsName` does it).
+- The zones are பண வலை / கவனம் / லாபம், the warning words நஷ்டம் / லாபம். The rule against orders to the viewer holds in Tamil too (no "வாங்குங்க").
+- Fonts are chosen by the code: Anek Tamil (`engine/tamil.ttf`), on whiteboards the handwriting Kavivanar (`engine/tamil-hand.ttf`). The fixed words inside the designs (TOTAL, YEARS, EXAMPLE NUMBERS ...) become Tamil by themselves (`kit2d/mix.js`; a new fixed word is added there). `TEXT=mix python tools/infographic.py example TYPE` prints a Tamil model.
+- Unchanged: subscribe card, disclaimer card, ending, title, description, thumbnail.
+- `plan.py info` prints the Tamil share and warns about a clip rendered in the other way. The tools stop on Tamil words without `TEXT=mix`. LOOK at every still: no Tamil letter touches the number below it, no cut vowel sign.
+- **Big, clear and never too low (user rule 2026-12-27)**: people watch on a phone. Every word is at least 38 px high on the full screen and 30 px in the box beside him, and no word stands in the lowest 45 px. `infographic.py` stops on it, `story2d_render.py` and `plan.py info` report it. Then use a shorter word, never a smaller size. Strong contrast: light words on dark or dark on light, with the outline where the background is busy.
 
 ## PRESENTER TIME (question 1, user rule 2026-12-26)
 **Old** (`HOSTTIME=old`): nothing changes, he is in the scenes as before. **New** (`HOSTTIME=new`): over the full video he is on screen about 45% of the time and 55% is full screen without him; the voice goes on. Put `HOSTTIME` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, and in new also `SECTION=first` (first 2 minutes), `rest` (section 2) or `full` (made in one go), so that only the real first and last minute count as such.

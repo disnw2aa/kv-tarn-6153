@@ -1,7 +1,7 @@
 import math, wave, sys, os, random, json, subprocess
 from functools import lru_cache
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+from PIL import features, Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from host import prep, compose
 CHAR = os.environ.get('CHAR', 'M3')      # M3 is the standard presenter; H1, M2, F1, M3, or a newer character that ships its own host_<name>.py (characters/ in the GitHub repo)
 HSC = 1.0
@@ -24,6 +24,11 @@ elif CHAR != 'H1':
 W, H, FPS = 1920, 1080, 24
 AUD = '/home/claude/work/engine/full.wav'
 FP = '/usr/share/fonts/truetype/freefont/FreeSansBold.ttf'
+TAMIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tamil.ttf')
+TEXT = os.environ.get('TEXT', 'english')      # mix = Tamil + English words on screen, english = as always (user rule 2026-12-27)
+MIX = TEXT == 'mix'
+if TEXT not in ('mix', 'english'): raise SystemExit('TEXT is mix or english')
+if MIX and not features.check('raqm'): raise SystemExit('Tamil letters need Pillow with raqm: pip install -U pillow')
 CY = (0, 229, 255); MG = (255, 45, 200); YL = (255, 214, 10); WH = (255, 255, 255)
 RD = (255, 70, 90); GR = (60, 255, 160); NV = (9, 12, 38)
 REC = []          # layout rectangles (for the overlap check)
@@ -45,8 +50,8 @@ def rec(kind, x0, y0, x1, y1):
 
 @lru_cache(None)
 def fnt(s, ta=False):
-    # FreeSansBold has no Tamil glyphs; Tamil text uses FreeSerifBold (bold, Tamil-capable)
-    return ImageFont.truetype('/usr/share/fonts/truetype/notota/NotoSansTamil-ExtraBold.ttf' if ta else FP, int(s))
+    # FreeSansBold has no Tamil glyphs; Tamil letters use Anek Tamil (tamil.ttf in this folder)
+    return ImageFont.truetype(TAMIL if ta else FP, int(s))
 
 
 def has_ta(t):
@@ -280,7 +285,7 @@ def draw_bg(t, mood=0, tint=None):
 
 # ------------------------------------------------------------------ text
 def _runs(txt, size):
-    """split into (str, font) runs: Tamil letters use Noto Sans Tamil, everything else (digits, rupee, latin) the main font"""
+    """split into (str, font) runs: Tamil letters use Anek Tamil, everything else (digits, rupee, latin) the main font"""
     out = []
     for ch in txt:
         ta = has_ta(ch)
@@ -288,6 +293,17 @@ def _runs(txt, size):
         if out and out[-1][2] == ta: out[-1][0] += ch
         else: out.append([ch, None, ta])
     return [(t_, fnt(size, ta)) for t_, _, ta in out]
+
+
+def twidth(txt, size):
+    """real width of a heading as tx() and sticker() draw it (Tamil is drawn at 0.9 of the size)"""
+    return sum(f_.getlength(t_) for t_, f_ in _runs(txt, int(size * 0.9))) if has_ta(txt) else fnt(size).getlength(txt)
+
+
+def draw_mid(d, xy, txt, size, fill):
+    """Tamil + English text centred on xy"""
+    runs = _runs(txt, size); x = xy[0] - sum(f_.getlength(t_) for t_, f_ in runs) / 2; y = xy[1] + size * 0.30
+    for t_, f_ in runs: d.text((x, y), t_, font=f_, fill=fill, anchor='ls'); x += f_.getlength(t_)
 
 
 @lru_cache(None)
@@ -366,11 +382,19 @@ def tx(cv, txt, size, col, cx, cy, t, t0, style='pop', glow=True, rot=0, stroke=
     else:
         place(cv, im, cx, cy, rot=rot, alpha=min(1, r / 0.3))
     if box:
-        rec('text', cx - w / 2 + 30, cy - h / 2 + 30, cx + w / 2 - 30, cy + h / 2 - 30)
+        if RECON and has_ta(txt):                              # the line height of the Tamil font holds much empty space: measure the letters
+            _, y0, _, y1 = text_img(txt, size, col, False, 0).getbbox(); m = (h - text_img(txt, size, col, False, 0).height) / 2
+            rec('text', cx - w / 2 + 30, cy - h / 2 + m + y0, cx + w / 2 - 30, cy - h / 2 + m + y1)
+        else: rec('text', cx - w / 2 + 30, cy - h / 2 + 30, cx + w / 2 - 30, cy + h / 2 - 30)
 
 
 @lru_cache(None)
 def sticker_img(txt, size, fill, ink):
+    if has_ta(txt):
+        sz = int(size * 0.9); w = int(twidth(txt, size)) + 60; h = int(sz * 1.3) + 34
+        im = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((14, 14, w + 14, h + 14), 22, fill=(0, 0, 0, 120)); d.rounded_rectangle((8, 8, w + 6, h + 6), 22, fill=fill + (255,), outline=WH, width=4)
+        draw_mid(d, (8 + w / 2, 8 + h / 2 - sz * 0.03), txt, sz, ink + (255,)); return im
     f = fnt(size); bb = f.getbbox(txt)
     w = bb[2] - bb[0] + 60; h = bb[3] - bb[1] + 44
     im = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
