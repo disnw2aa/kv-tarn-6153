@@ -13,8 +13,8 @@ HD = {
 16: ('OLD + INJURED', 'KEPT IN SAFE CARE', 'g'), 17: ('DECEMBER 5', 'ESCAPED AT DAWN, 2026', 's'),
 }
 PT = {13: 'THE ESCAPE AND DAY 8 STATUS'}
-INFO = {7: ('flow', 'L1', dict(nodes=(('1', 'ESCAPE +', 'DAY 8'), ('2', 'CAPTURE', 'PLAN'), ('3', 'WHY SO', 'HARD')), title='3 BIG THINGS')),
-        14: ('bigstat', 'L1', dict(fixed='T37', unit='GFD-22', cap='12-YEAR-OLD MALE TIGER')),
+INFO = {7: ('clip3d', 'L1', dict(name='k2_three_doors')),
+        14: ('clip3d', 'L1', dict(name='obj_tiger_file')),
         10: ('forest_density', 'L1', dict()),
         15: ('tn_zoom', 'L2', dict())}
 CAM = {0: dict(shake=20), 3: dict(push=0.05), 11: dict(push=0.05), 13: dict(punch=0.16, shake=14), 17: dict(push=0.04)}

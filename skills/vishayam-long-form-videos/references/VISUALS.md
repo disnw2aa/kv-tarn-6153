@@ -2,61 +2,72 @@
 Read before writing the scene plan. The shares per scene type are in SKILL.md (SCENE MIX).
 
 ## LAKH / CRORE RULE: 2D ANIMATION SCENES ONLY
-- **In 2D animation scenes** (kit2d clips, `clip3d`, `story2d` painters, and the `info2` scenes `station`, `evap`, `moneyflow`, `teashop`, `lease`, `income`): any rupee amount of 1 lakh or more is written with its name: ₹6,32,000 -> **₹6.32 lakh**, ₹12,50,000 -> **₹12.5 lakh**, ₹1,25,00,000 -> **₹1.25 crore**. Below 1 lakh keep Indian commas (₹45,000). At most 2 decimals, trailing zeros dropped (₹2.5 lakh). Code: `info2.rs_name(n)`; `rs_name(n, exact=True)` gives full digits. Why: short text fits inside the small labels of an animation.
-- **In infographics** (bigstat, scoreboard, ledger, rupee_math, eq, bars, donut, compare, checklist, VS cards, charts, flows, timelines: the numbers drawn inside the panel): do NOT shorten. Show the **full number in detail with Indian commas**, even above 1 lakh (₹6,32,000, ₹1,25,00,000); `info2.rs(n)` does this. Never write a dot as the separator (not ₹6.32.000).
+- **In 2D animation scenes** (kit2d clips, `clip3d`, `story2d` painters, and the old `info2` scenes): any rupee amount of 1 lakh or more is written with its name: ₹6,32,000 -> **₹6.32 lakh**, ₹12,50,000 -> **₹12.5 lakh**, ₹1,25,00,000 -> **₹1.25 crore**. Below 1 lakh keep Indian commas (₹45,000). At most 2 decimals, trailing zeros dropped (₹2.5 lakh). Code: `info2.rs_name(n)`; `rs_name(n, exact=True)` gives full digits. Why: short text fits inside the small labels of an animation.
+- **In infographics and on whiteboards**: do NOT shorten. Show the **full number in detail with Indian commas**, even above 1 lakh (₹6,32,000, ₹1,25,00,000); `info2.rs(n)` does this. Never write a dot as the separator (not ₹6.32.000).
 - Inside any one box or scene keep one style for the same number. The on-screen amount must match the spoken amount.
 
-## INFOGRAPHICS (chosen from the script content)
-- numbers or money: big count-up stat, or a small stat box
-- money rankings and decisions (use for Pocket-Trap / Business P&L / Salary style videos): `scoreboard` (ranked bars that swap places after a twist, green ▲ / red ▼ rank badges), `cutoff_zones` (3 coloured zones MONEY TRAP / CAREFUL / WINNER with options dropping onto the bar then the winner lights up and its rupee amount counts up big: `win=dict(zone=2, amount=100000, label='SAVED IN 5 YEARS', at=spoken second)`; give every zone its own range text), `rupee_math` (live ₹ addition and subtraction line by line with a running total). Examples: `INFO = {4: ('scoreboard','L1',dict(rows=(('SOLAR',650000,310000),('EV BIKE',420000,520000)),title='5-YEAR SAVINGS',title2='AFTER THE TWIST',twist='PETROL RISES 12%',twist_at=.5))}`, `('cutoff_zones','L2',dict(options=(('OPTION A',.12,0),('OPTION B',.5,1),('OPTION C',.86,2)),verdict='C COSTS LESS'))`, `('rupee_math','L1',dict(lines=(('SALARY',50000),('RENT',-15000),('EMI',-18000))))`. Only real numbers from the script; if a value is an estimate, label it ESTIMATE.
-- steps or a process: flow with 3 to 4 nodes
-- years or history: timeline
-- A versus B: comparison panel
-- trends: line chart
-- places: see MAPS (exact places only)
-- small gap widgets: countdown, people, bonus, magnifier, falling, shield, three icons, names, failed X marks, calendar date, cost-down bars
-Rules: an infographic scene has no picture over it; text inside boxes wraps to a new line at the same size and only shrinks if still too wide (see `samples/fit_text.py`).
-- **Labels** on `vs` / `pct` cards are one or two words (about 9 characters in the title, 12 in the sub line; long names go in the heading). `vs` accepts `cols=(left_rgb,right_rgb)`, `kind='pct'`, `at`, `badge`; `pricetags` accepts `end=` text.
-- **Only real facts from the script.** Never invent values; a shape without data is labelled ILLUSTRATIVE.
-- More painters (`ledger`, `eq`, `donut`, `bars`, `checklist`, `compare`) are in `engine/info2.py`; `samples/info_full_all_painters.py` has every base painter.
+## INFOGRAPHICS (user rule 2026-12-27: advanced only, the script decides)
+**No basic graphics.** Plain bars, pie or donut, line chart, timeline, checklist, number card, VS cards, boxes with arrows, scoreboard and table panels are gone; `plan.py` stops on them. Every infographic is a real thing or place that a viewer in Tamil Nadu knows, it moves, it tells the point by what happens to it, and it has a clear ending (something opens, falls, wins, breaks, runs out).
 
-## INFOGRAPHIC MOTION (go beyond basic charts; mix these, never the same motion twice in a row)
-**Now coded in `kit2d.js`, not just described** - use these directly instead of hand-rolling basic bar/donut motion every time: `raceBars({x,y,w,h,rows,t,t0,title})` (bars grow AND re-order by rank live, with ▲▼ badges - the real "scoreboard" motion, not just growth), `gauge({x,y,r,val,max,t,t0,label})` (needle swings past the target and settles, for risk/time/difficulty meters), `iconArray({x,y,cols,rows,n,hi,draw,t,t0})` (icons pop in one by one, first `hi` highlighted - for "6 out of 10" style counts). All three use the new `E.elastic`/`E.bounce` eases in `kit2d.js` for livelier settle-in than the old `back`/`out` alone gave. Reach for these before reaching for a plain `barChart`/`donut` when the script calls for a ranking, a meter, or a count.
-- **Bars**: grow with a bounce, then the winning bar glows and its number counts up; race bars that re-order; stacked bars that fill segment by segment.
-- **Lines**: line draws on with a moving dot and trail, the area below fills, a label follows the dot, key points pop with a ring.
-- **Donut / pie**: slices sweep in, the key slice pulls out and grows, centre number counts up.
-- **Big numbers**: count-up with a ticking odometer roll, digits flip, a short shake and glow on the final value; "+1" style counters for live counts.
-- **Icon arrays**: people, tigers, cameras etc. as rows of icons that fill in one by one, the highlighted ones change colour (good for "6 out of 10").
-- **Gauges and meters**: a needle swings and settles, a progress ring fills, a thermometer rises (risk, time left, difficulty).
-- **Timeline**: the camera slides along the line, each date card flips open as the voice reaches it; a clock or calendar page flip for days passing.
-- **Comparison**: split screen wipes, VS card that slams in, scales that tip toward the heavier side, ticks and crosses stamping in.
-- **Checklist / scorecard**: items tick with a pen-stroke check, a score bar fills, stars or grades stamp in.
-- **Text motion**: key words slide and lock in, highlight sweep behind a word, word-by-word reveal on the beat, kinetic number punches.
-- **Extras**: morphing shapes (circle → bar → icon), particles flowing along arrows, a magnifier zooming into one part of a chart, radar/scan sweep for searches, a stopwatch for time pressure, a heat-map that warms up.
-Rules: one message per infographic, motion follows the voice beat, ease in and out (no linear moves), finish moving before the next line starts, keep text short and inside its box.
+**For every infographic line, in this order:**
+1. **Read the line**: what is the message, what is counted, what feeling (loss, trap, win, risk)? One message per infographic.
+2. **Search the collection**: `python tools/infographic.py list loan years` (words from the line, in English). Take a design only when its thing says the same as the line: 20 years of EMI = `hourglass`, a "free" offer = `hook`. Choose by meaning, never by turn and never because it is ready.
+3. **Nothing says the same: draw a fresh one from the words of the line.** Write 3 ideas (which object, what happens to it, how it ends) and take the most surprising one that is still understood in 2 seconds with the sound off: "petrol price eats the salary" = a fuel nozzle sucking notes out of a wallet. Never force an old design and never fall back to a basic one.
+4. **Limits for the whole video, both sections together**: the same design at most 2 times, never back to back, the second time with the data of its own line. `plan.py info` checks it.
+5. **Save every fresh design** to the collection by yourself, see COLLECTIONS.
 
-## OBJECT INFOGRAPHICS
-Real things that show the money; understood in 2 seconds with the sound off. Pick by what the line says, never by turn:
+**The bar for every design, old or fresh** (redo it if one is missing):
+- a full scene: background with depth (at least 3 layers), light, shadow, its own colours and mood; never an object on an empty dark page
+- the thing itself carries the number: what moves, fills, breaks or wins changes with the amount
+- a start, a build on each spoken word, and one strong ending moment; something small keeps moving
+- every number readable at once in the box beside the presenter; nothing touches or covers another thing; correct physics (gates open upwards, wheels turn forwards)
 
-| type | the line is about | data |
-|---|---|---|
-| `bill` | where the money went, hidden charges in a bill | `title, items [[label, amount]] 2-6, stamp` |
-| `scale` | A or B, which one is heavier | `left / right {label, amount, icon: house, bag, coins, shop, bike, word}` |
-| `note` | who takes a part of one price | `value, parts` 2-5, must add up to the value |
-| `pot` | income leaks away | `in {label, amount}, leaks` 2-6 |
-| `iceberg` | the price seen and the hidden cost | `top {label, amount}, hidden` 2-6, `note` |
-| `towers` | growth over years, ranking of amounts | `items` 2-6 |
-| `phone` | salary day, EMI, daily spending | `time, messages [[label, +/- amount, time]]` 2-5, `opening, spent, side [label, value]` |
-| `snakes` | good and bad decisions, a business story (sparingly) | `ups, downs` 1-2 each |
+**Collection now** (`list` shows it with the data; new ones are added all the time):
 
-1. One JSON per scene, named after the content (`rent_leak.json`), in the project folder. `python tools/object_info.py types` prints an example of each.
-2. Real numbers from the script only. `"example": true` puts EXAMPLE NUMBERS on it. Totals, balances and the rest are calculated by the tool. Labels of 1 to 3 short English words, no company or bank names or logos, full numbers with Indian commas.
-3. `"at"`: the spoken second of every item minus the scene start; `"total_at"` for the total; `"dur"`: the scene length. The scene needs at least 1.2 s after the total. For `snakes` the order is ups, then downs.
-4. `python tools/object_info.py stills x.json`, LOOK at both columns (full screen and box), then `render x.json` and `INFO = {i: ('clip3d', 'L1', dict(name='obj_x'))}`. The heading comes from `HD`. The engine adds soft ticks and one hit.
-5. They count as infographics, not as 2D animation. Each type once per video; `plan.py info` warns. For a new line idea you may draw a new object in `kit2d/objects.js` (same rules), saved to the skill only when he says "update".
+| design | the line is about |
+|---|---|
+| `vault` | one very big number |
+| `road` | a story year by year |
+| `race` | who wins, with a twist that changes the order |
+| `dosa` | shares of one amount, where the money goes |
+| `speedo` | safe, careful or trap: 3 zones and a result |
+| `coaster` | a price or value going up and down over years |
+| `machine` | how a price builds up step by step, a process |
+| `domino` | one mistake that causes the next |
+| `tree` | savings or money growing slowly, then fast |
+| `bus` | X out of N people |
+| `hook` | an offer that hides costs, a trap |
+| `jenga` | risk: safety taken away piece by piece |
+| `hourglass` | what a loan costs over the years |
+| `gates` | ready or not: conditions to pass |
+| `juice` | one income minus many expenses, what is left |
+| `bill` | where the money went, hidden charges in a bill |
+| `scale` | A or B, which one is heavier |
+| `note` | who takes a part of one price |
+| `pot` | income leaks away |
+| `iceberg` | the price you see and the hidden cost |
+| `towers` | growth over years, ranking of amounts |
+| `phone` | salary day, EMI, daily spending |
+| `snakes` | good and bad decisions, a business story (sparingly) |
+
+**Build**
+1. One JSON per scene, named after the content (`rent_leak.json`), in the project folder. `python tools/infographic.py example hourglass` prints a model.
+2. Real numbers from the script only, never invented. `"example": true` puts EXAMPLE NUMBERS on it, an estimate is labelled ESTIMATE. Totals, balances and the rest are calculated by the tool. Labels of 1 to 3 short English words, no company or bank names or logos.
+3. `"at"`: the spoken second of every item minus the scene start; `"total_at"` for the total; `"dur"`: the scene length. The scene needs at least 1.2 s after the total (`jenga` and `race` 2 s). Read the data column for designs with their own order of `at`.
+4. A fresh design: `<spec>.js` beside the JSON: `Object.assign(S,{wallet:{cam:[x,y,w,h],beat:[1,.8],draw(t){...}}});`, its data in `D`, `cam` = the part shown in the box, `beat` = first item and step when there is no `at`. Use the helpers at the top of `infographics.js` (`T` text that fits, `RR`, `poly`, `coin`, `tag`, `roll`, `burst`, `glow`, `vig`, `key`, `IO`, `B`; `SET.shop / hall / desk / kitchen / city / bus / floor` are finished places to stand in front of, but a new place fits a new design better) and read one or two designs there first. Keep the top 180 px free for the heading.
+5. `python tools/infographic.py stills x.json`, LOOK at both columns (full screen and box), then `render x.json` and `INFO = {i: ('clip3d', 'L1', dict(name='obj_x'))}`. The heading comes from `HD`. The engine adds soft ticks and one hit.
+6. They count as infographics, not as 2D animation. They look best full screen without the presenter; with him they are shown in the box.
+- The small gap widgets beside a picture (countdown, falling, shield, date, cost-down) stay as they are; they are no infographics. Places: see MAPS.
+
+## COLLECTIONS ON GITHUB (user rule 2026-12-27, always without asking)
+Every fresh infographic and every fresh 2D scene of a video is saved, so the next videos can choose from more. Do it before delivering each section (`add_repo` with access `push` first):
+- `python tools/collection.py info x.json "what it is for" "its data"` and `python tools/collection.py 2d scene.js "what the line is about"`. Give them a COPY with sample words and example numbers. The tool shows the words inside; read them, then run it again with `--ok`.
+- `python tools/collection.py save "what is new"`. Say it is saved only when it prints "uploaded to GitHub".
+- The repo is public: never a line of his script, his voice, a real person's or company's name, or the real numbers of an unpublished video.
+- `infographics/infographics.js` holds all designs in one file, `2d-scenes/` one file per scene; `LIST.md` in each says what every one is for. A saved one is never overwritten; an improved version gets a new name.
 
 ## WHITEBOARD INFOGRAPHICS
-**40 to 50% of the number infographics (by screen time) are hand-written boards.** The rest stay the usual animated infographics. Boards count as infographics, never as 2D animation.
+**Only where the line needs one, never to fill a share (user rule 2026-12-27).** At most 30% of the infographic time of the video; 0% is fine. A line needs one when a calculation is worked out step by step and the steps themselves are the point, or when he explains like a teacher. In every other case a design of the collection is stronger. The same board drawing at most 2 times, never two boards back to back. Boards count as infographics, never as 2D animation.
 - Boards: white, green, black. Change board and text colours from scene to scene; never the same board twice in a row.
 - Numbers, words and small drawings write themselves (marker tip only, **no hand**). Each number starts on the spoken word (`at` = CTC time minus scene start).
 - Add drawings that match the line: stall, teaglass, milkcan, cup, cylinder, house, moneybag, coins. For other things add a new shape in `icon()`.
@@ -70,7 +81,7 @@ Real things that show the money; understood in 2 seconds with the sound off. Pic
 ## DIAGRAMS (use often, wherever the script explains how something works)
 Animated diagrams count toward the infographics + diagrams + maps group and are drawn in kit2d, never as a still picture:
 - **Labelled diagram**: the object or place in clean 2D (drone, dart gun, camera trap, fence, dam, engine…), parts get leader lines with labels that pop in one by one as the voice names them.
-- **Process / step diagram**: boxes or icons joined by arrows that draw on in order (step 1 → 2 → 3), the active step glows (`flow`).
+- **Process / step diagram**: the real things of each step (field, lorry, shop) with something travelling through them in order, the active step glows. Never plain boxes with arrows.
 - **Cycle diagram**: steps on a circle with a moving dot going round (for repeating processes: water cycle, day–night patrol).
 - **Cut-away / inside view**: outer shape slides open to show the inside layers or parts, with labels.
 - **System diagram**: who connects to whom (team, tools, control room) with lines and moving packets/dots along them.
@@ -82,8 +93,8 @@ Rules: one idea per diagram, max 5 labels on screen, labels in short English, ea
 ## 2D SCENES (one standard for every new 2D scene)
 For **Basic 2D** see 2D TYPE in SKILL.md: it replaces the depth rules here. Maps and the subscribe card keep their own code.
 
-**1. Fresh for every line, never a template.** Never copy, re-skin or replay a finished scene: not from an earlier video, not from `samples/2d_examples/*.js` (tea_shop, upi, rain, bike, price_rise_no_people), not `station`, `evap`, `teashop`, `lease`, `income`, `moneyflow` or the kit2d example scenes. They only show the quality and how to use the pieces. If a line is truly about the same thing, redraw it with a new layout, action, camera and numbers.
-**2. No repeats.** The same clip is never used more than 2 times in a video, and even 2 is the exception. List the 2D scenes by name, count them across both sections, and build a new scene instead of a 3rd use. Say in the delivery message how many are new and which repeat.
+**1. The script line decides, then collection or fresh (user rule 2026-12-27).** Look first: `python tools/collection.py list rent month end` (words from the line). Take a saved scene (`take NAME`) only when it truly tells the same thing as the line, and change its numbers, words, clothes and spoken beats to this line. In every other case make a fresh scene from the words of the line; never bend the line to a ready scene. No basic scenes: not the old painters (`station`, `evap`, `teashop`, `lease`, `income`) and not the examples in `samples/`, which only show the quality and how to use the pieces.
+**2. No repeats.** The same scene at most 2 times in the whole video, never back to back; even 2 is the exception. `plan.py info` checks it over both sections. Save every fresh scene, see COLLECTIONS. Say in the delivery message how many are fresh, how many came from the collection and which repeat.
 **3. The sentence decides the visual (user rule).** With or without characters, whichever tells the line best:
 - characters acting
 - objects that come alive (a ₹ note being nibbled, a basket emptying, a jar leaking, a bill growing)
@@ -110,7 +121,7 @@ For every 2D line write: sentence -> idea -> why this shows it. Think of 3 ideas
 - With `HOSTTIME=new` the scene may fill the whole screen: put `HOSTTIME=new` in front of both commands (full-size frames, and the check for text under the heading: keep the top 180 px free of text and faces).
 - The panel is about half screen size: text size 80 or more on the 1920x1080 canvas. Money from 1 lakh up uses `rsName`. Label invented numbers EXAMPLE NUMBERS and reduced diagrams SIMPLIFIED, without leaving out a step the script names.
 
-**6. After the video** add genuinely new reusable pieces (a prop, an actor, an infographic painter) to `kit2d/` or `engine/`, not whole scenes. The bundled code is a starting point, not a limit.
+**6. After the scene is approved by your own check** save it with `tools/collection.py`. New props and actors stay inside the scene file; they go into `kit2d/` only when he says "update". The bundled code is a starting point, not a limit.
 
 ## STORY PEOPLE SCENES (kit2d/people.js, user rule 2026-12-26)
 Jointed people who walk, run, jump, ride, push, sit, give, wave, wipe sweat, sleep, cry, with feelings that change in the scene, in Tamil places. He approved this style ("new style"). For lines about what happens to a person.
@@ -140,7 +151,7 @@ Use `kit2d/kit2d.js` in a browser page (Canvas 2D, every frame a pure function o
 - Scenery: `sky`, `cloud`, `hills`, `ground`, `path`, `tree`, `bush`, `grass`, `forestBand`, `rays`, `fogBand`, `vignette`, `tint`, `shadow`.
 - Working example scenes for a whole video (escape, dense bush + dart clock, no clear shot, quiet team, camera traps, watch tower, bush run, drone scan, fog, homes nearby, no crowds, fake forwards, flowcharts, count-up, exact maps, map → place): `kit2d/scenes2d_example.html`. Copy it next to `kit2d.js`, `map2d.js`, `districts.json`, run `npm i d3-geo@3` there, and use an import map pointing at `node_modules/d3-geo/dist/d3-geo.mjs`, `node_modules/d3-array/dist/d3-array.mjs` and `node_modules/internmap/src/index.js`.
 - Rigged actors (side view, walk/run cycles from a phase): `tiger(c,x,y,s,{ph,gait,face,lie,look})`, `elephant({ph,gait,face,rider,riderPose})`, `person({ph,gait,face,pose:'stand'|'walk'|'aim'|'binoc'|'point'|'hush'|'sit',col})`, `drone`, `jeep({siren})`, `house(lit)`, `camtrap(flash)`, `dart`, `fence(k)`, `tower`, `cage`, `heat`, `soundWaves`.
-- Motion graphics: `barChart`, `lineChart`, `donut`, `flow` (nodes pop in, dashed arrows draw on), `callout` (leader line + label), `counter`, `card`, `text`, `xMark`, `check`, `clock`.
+- Labels: `callout` (leader line + label), `counter`, `card`, `text`, `xMark`, `check`, `clock`. `barChart`, `lineChart`, `donut` and `flow` in the file are basic: do not use them.
 - Keyframes: `key(t, [[t0, v0], [t1, v1, E.back], ...])`, `prog(t, a, b, ease)`, `rng(seed)` at build time only.
 
 ## MAPS (exact places only, always moving, never a static picture)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The GitHub repo that holds the presenter characters, the music, the newest copy of this skill and its old versions.
+"""The GitHub repo that holds the presenter characters, the music, the infographic and 2D scene collections, the newest copy of this skill and its old versions.
    python tools/github_repo.py get                 download it, or bring it up to date (about 2 s), and compare skill versions
-   python tools/github_repo.py save "what changed" upload changes made in characters/ and music/
+   python tools/github_repo.py save "what changed" upload changes made in characters/, music/, infographics/ and 2d-scenes/
 Folder used: $ASSETS_DIR, else /home/claude/kv-tarn-6153 (or ~/kv-tarn-6153). Reading needs no login.
 Saving needs push access: call the add_repo tool (owner disnw2aa, repo kv-tarn-6153, access push) first."""
 import os, subprocess, sys
@@ -9,7 +9,7 @@ OWNER, REPO = 'disnw2aa', 'kv-tarn-6153'
 URL = os.environ.get('GITHUB_REPO_URL') or f'https://github.com/{OWNER}/{REPO}'      # the variable is only for tests
 SKILL = 'vishayam-long-form-videos'
 HERE = os.path.dirname(os.path.abspath(__file__))
-WANTED = ['characters', 'music', 'records', 'skills/' + SKILL]          # old-versions/ is not downloaded for videos
+WANTED = ['characters', 'music', 'infographics', '2d-scenes', 'records', 'skills/' + SKILL]          # old-versions/ is not downloaded for videos
 _fresh = False
 REF = '+refs/heads/main:refs/remotes/origin/main'            # named in full: some clones have no fetch rule of their own
 
@@ -82,5 +82,5 @@ if __name__ == '__main__':
     elif len(sys.argv) == 3 and sys.argv[1] == 'save':
         d = folder()
         if not os.path.isdir(os.path.join(d, '.git')): raise SystemExit('no GitHub copy here: run "get" first')
-        print('uploaded to GitHub' if push(['characters', 'music'], sys.argv[2]) else 'nothing new to upload')
+        print('uploaded to GitHub' if push([p for p in ('characters', 'music', 'infographics', '2d-scenes') if os.path.isdir(os.path.join(d, p))], sys.argv[2]) else 'nothing new to upload')
     else: raise SystemExit(__doc__)

@@ -9,6 +9,7 @@ from engine import *   # noqa
 import placement as PL
 import opening as OP
 import hosttime as HT
+import designs as DS
 # Picture placement chosen by the user in the first message: 'old' (L1/L2/L3 as before) or 'new' (full-bleed, behind-presenter and
 # two-pictures-at-once layouts with a built-in variety scheduler, see placement.py). Set by the environment variable PLACEMENT.
 PLACEMENT = os.environ.get('PLACEMENT', 'old')
@@ -30,13 +31,13 @@ HD = {
 }
 HD[14] = ('2002', 'THE START', 'n')
 PT = {14: '2002 start and Falcon 1'}   # CH = lines where the topic changes, PT = their YouTube chapter titles (never drawn on screen)
-INFO = {8: ('flow', 'L1', dict(nodes=(('1', '2002-2008', 'FALCON 1'), ('2', 'REUSABLE', 'ROCKETS'), ('3', 'NASA TO', 'STARSHIP')), title='3 BIG THINGS')),
-        9: ('timeline', 'L2', dict(items=[('2002', 'STARTS', True), ('2008', 'FALCON 1 WIN', True)], title='THE ROAD', foot='6 YEARS. 3 FAILURES. 1 WIN.')),
-        10: ('vs', 'L1', dict(kind='rocket', L=('USED ONCE', 'FALLS IN THE SEA'), R=('REUSED', 'LANDS AND FLIES AGAIN'))),
-        11: ('flow', 'L2', dict(nodes=(('1', 'NASA', 'DEALS'), ('2', 'FALCON', '9'), ('3', 'CREW', 'DRAGON'), ('4', 'STAR', 'SHIP')), title='HOW IT GREW')),
+INFO = {8: ('clip3d', 'L1', dict(name='k2_three_doors')),               # k2_ = a 2D scene, obj_ = an infographic design (tools/infographic.py), wb_ = a board, map_ = a map
+        9: ('clip3d', 'L2', dict(name='obj_falcon_road')),               # type road
+        10: ('clip3d', 'L1', dict(name='k2_rocket_lands')),
+        11: ('clip3d', 'L2', dict(name='obj_starship_towers')),          # type towers
         6: ('globe_land', 'L2', dict(pin=(28.5, -80.6), orbit=True, tags=(('CARGO', YL), ('ASTRONAUTS', CY)), label='SPACE STATION RUNS')),
         15: ('usmap', 'L1', dict()),
-        18: ('bigstat', 'L1', dict(fixed='$90-100M', unit='MILLION SPENT', cap='FIRST 3 LAUNCHES FAILED'))}
+        18: ('clip3d', 'L1', dict(name='obj_launch_cost'))}              # type vault
 CAM = {0: dict(shake=20), 2: dict(shake=14), 3: dict(push=0.05), 7: dict(push=0.05), 12: dict(push=0.05), 14: dict(punch=0.16, shake=14), 17: dict(push=0.04), 19: dict(push=0.05)}
 # MUSIC: {line_index: (mood, level)} - a quiet ambient bed under JUST that line's scene (synthesized, royalty-free,
 # never the whole video). mood in sfx.MOODS ('tension','uplift','curious','warm'); level ~0.08-0.14 (fraction of voice
@@ -259,7 +260,7 @@ def round_ok(tile, start, secs):
     if _rnd['used'] + secs > max(ROUND_SHARE * _rnd['total'], 4.0): return False
     _rnd['used'] += secs; _rnd['last'] = start; return True
 
-TWO_D = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
+TWO_D = {'station', 'evap', 'teashop', 'lease', 'income', 'tiger', 'forest', 'forest_density', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
 import outfits as _OF
 HOSTS = []; SOLO = set()   # scenes, and the ones shown full screen without the presenter
 def sc_name(li): return str(INFO[li][2].get('name', ''))
@@ -269,6 +270,7 @@ def full_band(cv):
         a = np.zeros((230, W, 4), np.uint8); a[..., :3] = (6, 8, 22); a[..., 3] = (200 * np.clip(1 - np.arange(230) / 230, 0, 1) ** .8).astype(np.uint8)[:, None]; _base['fb'] = Image.fromarray(a, 'RGBA')
     cv.alpha_composite(_base['fb'], (0, 0))
 def build():
+    for _l in INFO: DS.stop_basic(INFO, _l)
     # 1. group lines into scenes
     items = []       # dict(lines=[i..], t0, t1)
     i = 0
@@ -452,15 +454,7 @@ def build():
                 sc['back'] = full2d
             _m = anim2d.object_meta(sc['clip']) if sc['clip'] else None
             if _m: SFX.extend([(t0 + a, 'tick') for a in _m['at'] if t0 + a < t1]); SFX.append((t0 + min(_m['end'], dur - .3), 'hit'))
-            if kind == 'bigstat': SFX.append((t0 + 0.5, 'rise')); SFX.append((t0 + 2.9, 'hit'))
-            elif kind in ('flow',): [SFX.append((t0 + 0.6 + k * (max(2.0, dur - 1.0)) / 3, 'tick')) for k in range(3)]
-            elif kind == 'vs': SFX.append((t0 + 0.3, 'tick')); SFX.append((t0 + 0.75, 'tick')); SFX.append((t0 + 0.9, 'hit'))
-            elif kind == 'timeline': SFX.append((t0 + 0.5, 'tick'))
-            elif kind == 'scoreboard':
-                SFX.extend([(t0 + 0.4 + k * 0.25, 'tick') for k in range(4)]); SFX.append((t0 + dur * INFO[g['lines'][0]][2].get('twist_at', 0.55), 'hit')); SFX.append((t0 + dur * INFO[g['lines'][0]][2].get('twist_at', 0.55) + 1.2, 'chime'))
-            elif kind == 'cutoff_zones': SFX.extend([(t0 + 0.3, 'tick'), (t0 + 1.4, 'pop'), (t0 + 2.3, 'pop'), (t0 + 3.2, 'pop'), (t0 + 4.0, 'chime')])
-            elif kind == 'rupee_math': SFX.extend([(t0 + 0.5 + k * 0.9, 'tick') for k in range(5)]); SFX.append((t0 + 5.2, 'hit'))
-            elif kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_', 'obj_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
+            if kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_', 'obj_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
             elif kind == 'forest_density': SFX.extend([(t0 + 0.4, 'rise'), (t0 + 1.4, 'whoosh2'), (t0 + 2.4, 'hit'), (t0 + 3.4, 'tick')])
             elif kind == 'tn_zoom': SFX.extend([(t0 + 0.2, 'whoosh'), (t0 + 3.4, 'chime'), (t0 + 4.4, 'whoosh2'), (t0 + 7.8, 'pop'), (t0 + 10.0, 'chime')])
             elif kind in ('globe_land', 'usmap'): SFX.append((t0 + 0.2, 'whoosh')); SFX.append((t0 + 1.4, 'chime')); SFX.append((t0 + 1.9, 'pop'))
@@ -631,9 +625,8 @@ if __name__ == '__main__':
             if HT.SECTION != 'first' and TOT > 240 and max(_t.values()) / sum(_t.values()) > .33: print('WARNING: one outfit takes more than about 30% of his time: add an OUTFIT entry where a new sub-topic starts')
             if len(_w) > 6 or any(b[0] - a[0] < 30 for a, b in zip(_w, _w[1:])): print('WARNING: clothes change too often (3 to 5 times in a full video, at topic changes)')
         _ob = [(s['clip'], (anim2d.object_meta(s['clip']) or {}).get('type'), s) for s in SC if str(s.get('clip', '')).startswith('obj_')]
-        if _ob: print('object infographics:', ', '.join('%d:%02d %s' % (s['t0'] // 60, s['t0'] % 60, k) for _, k, s in _ob))
-        for k in {k for _, k, _ in _ob}:
-            if sum(1 for _, q, _ in _ob if q == k) > 1: print('WARNING: the', k, 'infographic is used more than once: each type only once per video')
+        if _ob: print('infographic designs:', ', '.join('%d:%02d %s' % (s['t0'] // 60, s['t0'] % 60, k) for _, k, s in _ob))
+        for _l in DS.report(SC, lambda c: (anim2d.object_meta(c) or {}).get('type')): print(_l)
         for n_, k, s in _ob:
             e = (anim2d.object_meta(n_) or {}).get('end', 0)
             if e + 1.2 > s['t1'] - s['t0']: print('WARNING:', n_, 'shows its total at %.1f s but the scene is only %.1f s' % (e, s['t1'] - s['t0']))

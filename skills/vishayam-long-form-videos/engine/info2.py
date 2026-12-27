@@ -1,5 +1,4 @@
-"""New painters for the petrol-bunk money video: ledger / equations / donut / bars / checklist / compare + 2D animated scenes
-(station, evap, moneyflow, teashop, lease, income, subscribe). Each: fn(cv, t, T0, T1, cx, cy, **kw), panel 1100x620."""
+"""Older 2D scenes (station, evap, teashop, lease, income) and money formatting. Only for old plans: new videos use fresh 2D scenes."""
 import math, random
 from PIL import Image, ImageDraw, ImageFilter
 import info as I
@@ -26,139 +25,6 @@ def _fitsize(s, size, maxw, lo=30):
 
 def _title(d, s, col=CY, y=56, size=48):
     d.text((PW // 2, y), s, font=fnt(_fitsize(s, size, PW - 120)), fill=col + (255,), anchor='mm')
-
-
-# ---------------------------------------------------------------- ledger (live subtraction)
-def ledger(cv, t, T0, T1, cx, cy, rows=(), title='WHAT IS LEFT', shown=None, start=None):
-    p, d = frame(YL)
-    k = len(rows) if shown is None else shown
-    vis = rows[:k]; v0 = max(0, len(vis) - 6)
-    _title(d, title, CY, 52)
-    tot = 0; prev = 0
-    for i, (lab, amt) in enumerate(vis):
-        prev = tot; tot += amt
-    a = cl((t - T0 - 0.25) / 0.45)
-    for i, (lab, amt) in enumerate(vis):
-        if i < v0: continue
-        j = i - v0; y = 126 + j * 64
-        last = (i == len(vis) - 1)
-        off = (1 - eout(a)) * 420 if last else 0
-        col = GR if amt >= 0 else RD
-        d.rounded_rectangle((36, y - 28, PW - 36, y + 28), 16, fill=(28, 34, 80, 255) if not last else (40, 50, 110, 255))
-        sz = _fitsize(lab, 46, 600)
-        d.text((62 + off, y), lab, font=fnt(sz), fill=WH + (255,), anchor='lm')
-        sgn = '' if i == 0 else ('+ ' if amt >= 0 else '− ')
-        fit_text(d, (PW - 62 + off, y), sgn + rs(abs(amt)), 46, 300, col + (255,), fnt, 'rm')
-    # running total
-    r = ease(cl((t - T0 - 0.5) / 1.5)); cur = prev + (tot - prev) * r
-    d.rounded_rectangle((36, 520, PW - 36, 592), 20, fill=(8, 60, 50, 255), outline=GR + (255,), width=4)
-    d.text((62, 556), 'LEFT' if len(vis) > 1 else 'START', font=fnt(44), fill=WH + (255,), anchor='lm')
-    d.text((PW - 62, 556), rs(cur), font=fnt(56), fill=YL + (255,), anchor='rm')
-    show(cv, p, cx, cy, t, T0)
-
-
-# ---------------------------------------------------------------- equation stack (calc lines appear in order)
-def eq(cv, t, T0, T1, cx, cy, lines=(), title='THE MATHS', col=CY, at=None):
-    p, d = frame(col)
-    _title(d, title, col, 52)
-    n = len(lines); dur = max(1.5, (T1 - T0) - 0.8)
-    for i, ln in enumerate(lines):
-        txt, c, sz = (ln + (None, None))[:3] if isinstance(ln, tuple) else (ln, None, None)
-        c = c or (YL if i == n - 1 else WH); sz = sz or (70 if i == n - 1 else 54)
-        ta = (at[i] if at else 0.4 + i * dur / max(1, n)) + 0.0
-        a = eout_back(cl((t - T0 - ta) / 0.45))
-        if a <= 0.02: continue
-        y = 150 + i * (400 / max(1, n - 1 if n > 1 else 1)) if n > 1 else 330
-        y = min(y, 520)
-        ln_img = Image.new('RGBA', (PW, 120), (0, 0, 0, 0)); dd = ImageDraw.Draw(ln_img)
-        dd.text((PW // 2, 60), txt, font=fnt(_fitsize(txt, sz, PW - 100)), fill=c + (255,), anchor='mm')
-        s_ = max(0.01, a)
-        ln2 = ln_img.resize((int(PW * s_), int(120 * s_)), Image.BILINEAR)
-        p.alpha_composite(ln2, (PW // 2 - ln2.width // 2, int(y - ln2.height // 2)))
-    show(cv, p, cx, cy, t, T0)
-
-
-# ---------------------------------------------------------------- donut
-def donut(cv, t, T0, T1, cx, cy, parts=(), center='97%', sub='', title='', col=CY, at=0.5):
-    p, d = frame(col)
-    if title: _title(d, title, col, 52)
-    R = 190; ccx, ccy = 330, 345
-    r = ease(cl((t - T0 - at) / 1.6)); tot = sum(v for _, v, _ in parts); a0 = -90
-    for lab, v, c in parts:
-        sw = 360 * v / tot * r
-        d.arc((ccx - R, ccy - R, ccx + R, ccy + R), a0, a0 + sw, fill=c + (255,), width=64); a0 += 360 * v / tot
-    d.text((ccx, ccy - 8), center, font=fnt(_fitsize(center, 100, 300)), fill=WH + (255,), anchor='mm')
-    if sub: d.text((ccx, ccy + 66), sub, font=fnt(_fitsize(sub, 40, 300)), fill=YL + (255,), anchor='mm')
-    for i, (lab, v, c) in enumerate(parts):
-        a = cl((t - T0 - at - 0.5 - i * 0.5) / 0.4)
-        if a <= 0: continue
-        y = 250 + i * 110
-        d.rounded_rectangle((640, y - 34, 674, y + 0), 8, fill=c + (255,))
-        d.text((700, y - 17), lab, font=fnt(_fitsize(lab, 46, 360)), fill=WH + (255,), anchor='lm')
-        d.text((700, y + 32), f'{v:g}%', font=fnt(40), fill=c + (255,), anchor='lm')
-    show(cv, p, cx, cy, t, T0)
-
-
-# ---------------------------------------------------------------- bars
-def bars(cv, t, T0, T1, cx, cy, items=(), title='', col=CY, vmax=None, at=0.5, unit=''):
-    p, d = frame(col)
-    if title: _title(d, title, col, 52)
-    vmax = vmax or max(v for _, v, _, _ in items); n = len(items)
-    gap = 440 // max(n, 1); h = min(86, gap - 30)
-    for i, (lab, v, c, txt) in enumerate(items):
-        y = 150 + i * gap + gap // 2
-        r = ease(cl((t - T0 - at - i * 0.35) / 1.2))
-        d.text((50, y - h // 2 - 22), lab, font=fnt(_fitsize(lab, 42, 600)), fill=WH + (255,), anchor='lm')
-        W0 = 960
-        d.rounded_rectangle((50, y - h // 2 + 6, 50 + W0, y + h // 2 + 6), 18, fill=(30, 36, 86, 255))
-        w = max(1, W0 * v / vmax * r)
-        d.rounded_rectangle((50, y - h // 2 + 6, 50 + w, y + h // 2 + 6), 18, fill=c + (255,))
-        if r > .6:
-            tw = fnt(48).getlength(txt)
-            if w > tw + 60: d.text((50 + w - 26, y + 6), txt, font=fnt(48), fill=NV + (255,), anchor='rm')
-            else: d.text((50 + w + 18, y + 6), txt, font=fnt(48), fill=c + (255,), anchor='lm')
-    show(cv, p, cx, cy, t, T0)
-
-
-# ---------------------------------------------------------------- checklist
-def checklist(cv, t, T0, T1, cx, cy, items=(), title='', col=GR, at=None, nums=True, num0=1):
-    p, d = frame(col)
-    if title: _title(d, title, col, 52)
-    n = len(items); dur = max(2.0, (T1 - T0) - 1.0); gap = min(100, 470 // max(n, 1))
-    for i, it in enumerate(items):
-        ta = at[i] if at else 0.6 + i * dur / n
-        a = cl((t - T0 - ta) / 0.4)
-        y = 150 + gap // 2 + i * gap
-        if a <= 0: continue
-        off = (1 - eout(a)) * 300
-        d.rounded_rectangle((40 + off, y - gap // 2 + 8, PW - 40 + off, y + gap // 2 - 8), 20, fill=(28, 34, 80, 255))
-        d.ellipse((64 + off, y - 28, 120 + off, y + 28), fill=col + (255,))
-        if nums: d.text((92 + off, y), str(i + num0), font=fnt(40), fill=NV + (255,), anchor='mm')
-        else: d.line((78 + off, y + 2, 90 + off, y + 14, 108 + off, y - 12), fill=NV + (255,), width=8, joint='curve')
-        d.text((146 + off, y), it, font=fnt(_fitsize(it, 46, PW - 230)), fill=WH + (255,), anchor='lm')
-    show(cv, p, cx, cy, t, T0)
-
-
-# ---------------------------------------------------------------- compare (two cards)
-def compare(cv, t, T0, T1, cx, cy, L=('', '', '', RD), R=('', '', '', GR), mid='VS', at=(0.3, 0.9)):
-    p, d = frame(MG)
-    for k, (tit, big, sub, c) in enumerate((L, R)):
-        a = eout_back(cl((t - T0 - at[k]) / 0.5)); x0 = 20 + k * 560
-        if a <= 0.02: continue
-        card = Image.new('RGBA', (500, 520), (0, 0, 0, 0)); dd = ImageDraw.Draw(card)
-        dd.rounded_rectangle((4, 4, 496, 516), 30, fill=(24, 30, 76, 255), outline=c + (255,), width=6)
-        dd.text((250, 66), tit, font=fnt(_fitsize(tit, 50, 400)), fill=c + (255,), anchor='mm')
-        dd.text((250, 250), big, font=fnt(_fitsize(big, 90, 340)), fill=WH + (255,), anchor='mm')
-        sy = 390
-        for ln in sub.split('|'):
-            dd.text((250, sy), ln, font=fnt(_fitsize(ln, 44, 340)), fill=YL + (255,), anchor='mm'); sy += 56
-        s_ = min(1.0, max(0.02, a)); card = card.resize((int(500 * s_), int(520 * s_)), Image.BILINEAR)   # no overshoot: a bigger card would poke out past the panel border
-        p.alpha_composite(card, (x0 + 250 - card.width // 2, 310 - card.height // 2))
-    a = eout_back(cl((t - T0 - 0.6) / 0.4))
-    if a > 0.05:
-        r = int(50 * a); d.ellipse((PW // 2 - r, 310 - r, PW // 2 + r, 310 + r), fill=MG + (255,))
-        if a > .6: d.text((PW // 2, 310), mid, font=fnt(40), fill=WH + (255,), anchor='mm')
-    show(cv, p, cx, cy, t, T0)
 
 
 # ================================================================= 2D animated scenes
@@ -289,35 +155,6 @@ def evap(cv, t, T0, T1, cx, cy, loss_l=750, loss_rs=81000, show_money=True, col=
     show(cv, p, cx, cy, t, T0)
 
 
-def moneyflow(cv, t, T0, T1, cx, cy, big=('OIL CO + TAX', 97, RD), small=('OWNER', 3, GR), title='WHERE ₹100 GOES', at=0.4):
-    p, d = _scene_panel(CY, ((14, 20, 56), (36, 30, 84)))
-    d.text((PW // 2, 54), title, font=fnt(_fitsize(title, 50, 900)), fill=CY + (255,), anchor='mm')
-    _pump(d, 150, 520, 1.3, glow=True); d.text((150, 560), 'YOU PAY', font=fnt(40), fill=WH + (255,), anchor='mm')
-    def bez(p0, p1, p2, k): return ((1 - k) ** 2 * p0[0] + 2 * (1 - k) * k * p1[0] + k * k * p2[0], (1 - k) ** 2 * p0[1] + 2 * (1 - k) * k * p1[1] + k * k * p2[1])
-    S = (230, 420)
-    targets = [((860, 190), big, 5), ((860, 470), small, 1)]
-    for (E_, (lab, pc, c), n) in targets:
-        k = cl((t - T0 - at) / 0.5)
-        mid = (540, S[1] + (E_[1] - S[1]) * 0.25)
-        for q in range(0, 40):
-            pp = bez(S, mid, E_, q / 40); d.ellipse((pp[0] - 3, pp[1] - 3, pp[0] + 3, pp[1] + 3), fill=c + (int(90 * k),))
-        ww = 170; hh = 150 if pc > 50 else 130
-        a = eout_back(cl((t - T0 - at - 0.3) / 0.5))
-        d.rounded_rectangle((E_[0] - 20, E_[1] - hh // 2, E_[0] + 190, E_[1] + hh // 2), 24, fill=(24, 28, 70, 255), outline=c + (255,), width=6)
-        d.text((E_[0] + 85, E_[1] - 24), f'{pc}%', font=fnt(72 if pc > 50 else 64), fill=c + (255,), anchor='mm')
-        d.text((E_[0] + 85, E_[1] + 40), lab, font=fnt(_fitsize(lab, 30, 176, lo=14)), fill=WH + (255,), anchor='mm')
-        # coin stream
-        cnt = 12 if pc > 50 else 3
-        for i in range(cnt):
-            ph = (((t - T0 - at) * 0.55 + i / cnt) % 1.0)
-            if t - T0 < at: continue
-            pp = bez(S, mid, E_, ph); r_ = 13
-            if E_[0] - 40 < pp[0] < E_[0] + 210 and abs(pp[1] - E_[1]) < hh // 2 + 20: continue   # never draw a coin over the label box
-            d.ellipse((pp[0] - r_, pp[1] - r_, pp[0] + r_, pp[1] + r_), fill=(255, 214, 10, 255), outline=(255, 255, 255, 255), width=2)
-            d.text((pp[0], pp[1]), '₹', font=fnt(16), fill=NV + (255,), anchor='mm')
-    show(cv, p, cx, cy, t, T0)
-
-
 def teashop(cv, t, T0, T1, cx, cy, col=YL):
     p, d = _scene_panel(col, ((40, 24, 70), (120, 60, 70)))
     GY0 = 470
@@ -424,5 +261,5 @@ def fullclip(cv, t, T0, name='k_full_welcome'):
     cv.alpha_composite(Image.open(f'{fd}/{i:04d}.jpg').convert('RGBA'))
 
 
-for _n in ('fullclip ledger eq donut bars checklist compare station evap moneyflow teashop lease income inr rs').split():
+for _n in ('fullclip station evap teashop lease income inr rs').split():
     setattr(I, _n, globals()[_n])

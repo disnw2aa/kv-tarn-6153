@@ -1,6 +1,6 @@
 """Shared number formatting and text fitting for every painter (added 2026-12-20), so no painter formats its own numbers.
   inr(n)            -> '6,32,000'   Indian digit grouping
-  rs_full(n)        -> '₹6,32,000'  FULL number: use in INFOGRAPHICS (panels, charts, ledgers, scoreboards)
+  rs_full(n)        -> '₹6,32,000'  FULL number: use in INFOGRAPHICS and on whiteboards
   rs_name(n)        -> '₹6.32 lakh' / '₹1.25 crore' from 1 lakh up: use in 2D ANIMATION scenes only; below 1 lakh same as rs_full
   fit_size(s, size, maxw, fnt, lo)  largest font size <= size whose text width <= maxw
   fit_text(d, xy, s, size, maxw, fill, fnt, anchor)  draw text shrunk to fit maxw (never overflows its box)"""

@@ -9,9 +9,9 @@ It also writes a contact sheet (qa_out/contact.png) with every problem boxed in 
 This is a help for the VISUAL RECHECK rule, not a replacement: still LOOK at real stills before every render.
 
 Usage (from the engine folder):
-    python qa_panels.py                              # runs samples/petrol_plan_data.py (worked example)
+    python qa_panels.py                              # runs samples/qa_smoke_plan.py
     python qa_panels.py my_plan_data.py              # a plan data file that defines INFO = {line: (kind, layout, kwargs)}
-    python qa_panels.py my_plan_data.py --kinds teashop,ledger --out qa_out
+    python qa_panels.py my_plan_data.py --kinds teashop,evap --out qa_out
 Exit code 1 if any problem is found. Needs no character sprites and no audio (it stubs the presenter rig and makes a
 silent 3 s /home/claude/work/engine/full.wav only if that file is missing)."""
 import sys, os, re, types, wave, json, importlib.util, argparse, math
@@ -31,10 +31,10 @@ if not os.path.exists(AUD_DIR + '/full.wav'):
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import info, tnmap, forest2d, anim2d, info2   # noqa  (they register their painters on info, same order as in a plan; the money graphics are in anim2d)
+import info, tnmap, forest2d, anim2d, info2   # noqa  (they register their painters on info, same order as in a plan). Infographic designs are checked by tools/infographic.py
 
 PW, PH = info.PW, info.PH
-TWOD = {'station', 'evap', 'moneyflow', 'teashop', 'lease', 'income', 'tiger', 'forest', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
+TWOD = {'station', 'evap', 'teashop', 'lease', 'income', 'tiger', 'forest', 'noshot', 'bushrun', 'fog', 'quiet', 'forward'}
 SKIP = {'clip3d', 'fullclip', 'globe', 'globe_land', 'usmap', 'tn_zoom'}
 LOG = []          # text records for the painter being run
 PANELS = []       # captured panels
@@ -172,7 +172,7 @@ def run(plan_path, kinds=None, out='qa_out', ts=(0.7, 2.5, 5.0, 8.5, 13.0), T1=1
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('plan', nargs='?', default=os.path.join(HERE, '..', 'samples', 'petrol_plan_data.py'))
+    ap.add_argument('plan', nargs='?', default=os.path.join(HERE, '..', 'samples', 'qa_smoke_plan.py'))
     ap.add_argument('--kinds', default=''); ap.add_argument('--out', default='qa_out')
     a = ap.parse_args()
     kinds = set(k for k in a.kinds.split(',') if k) or None
