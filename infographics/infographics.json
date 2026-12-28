@@ -1497,5 +1497,27 @@
    "example": true
   },
   "added": "2026-12-27"
+ },
+ "wheelyears": {
+  "use": "how many years something ran, from a start year to an end year",
+  "data": "items: [[label, year],[label, year]], total",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "wheelyears",
+   "items": [
+    [
+     "1950",
+     1950
+    ],
+    [
+     "2000",
+     2000
+    ]
+   ],
+   "total": "50 YEARS",
+   "example": true
+  },
+  "added": "2026-12-28"
  }
 }

@@ -466,5 +466,59 @@
   "seconds": 6.79,
   "kit": "people",
   "added": "2026-12-27"
+ },
+ "missing_between": {
+  "use": "something is lost between two places, each side thinks the other has it",
+  "seconds": 6.7,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "report_cracks": {
+  "use": "an old report opens and the story everybody told cracks",
+  "seconds": 6.75,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "under_sand": {
+  "use": "the real reason lies under the ground, the camera goes down through the layers",
+  "seconds": 5.45,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "town_rises": {
+  "use": "an empty place turns back in time: school, hospital, post office rise",
+  "seconds": 6.1,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "ticket_train_ship": {
+  "use": "one ticket takes you by train and ship to a far city",
+  "seconds": 5.75,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "sea_door": {
+  "use": "the last town of a country is the first door abroad",
+  "seconds": 3.9,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "calendar_wind": {
+  "use": "months fly off a wall calendar in the wind before a storm",
+  "seconds": 4.65,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "queue_dream": {
+  "use": "tired people in a queue dream of an easier way, then a mail train comes",
+  "seconds": 6.0,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "wire_message": {
+  "use": "a warning message comes out of the office machine and wakes the clerk",
+  "seconds": 5.6,
+  "kit": "people",
+  "added": "2026-12-28"
  }
 }

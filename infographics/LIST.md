@@ -1,4 +1,4 @@
-# Infographic designs (40)
+# Infographic designs (41)
 All in one file: `infographics.js`. Data and an example of each: `infographics.json`.
 
 | Design | Use it for | Added |
@@ -43,3 +43,4 @@ All in one file: `infographics.js`. Data and an example of each: `infographics.j
 | yearwheel | things that happen in one month are spread over the year | 2026-12-27 |
 | grassfield | how much land is needed for a number of cows | 2026-12-27 |
 | tworupee | a price where almost everything is cost and two rupees are left | 2026-12-27 |
+| wheelyears | how many years something ran, from a start year to an end year | 2026-12-28 |

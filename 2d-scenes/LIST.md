@@ -1,4 +1,4 @@
-# 2D scenes (78)
+# 2D scenes (87)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -81,3 +81,12 @@ One file per scene.
 | full_pot_trick | seeing only one milking can hide milk that was saved up | 3.93 | 2026-12-27 |
 | write_the_date | write down the calving date and you know when the empty cup comes | 9.43 | 2026-12-27 |
 | job_or_farm | salary or a farm: which one would you take | 6.79 | 2026-12-27 |
+| missing_between | something is lost between two places, each side thinks the other has it | 6.7 | 2026-12-28 |
+| report_cracks | an old report opens and the story everybody told cracks | 6.75 | 2026-12-28 |
+| under_sand | the real reason lies under the ground, the camera goes down through the layers | 5.45 | 2026-12-28 |
+| town_rises | an empty place turns back in time: school, hospital, post office rise | 6.1 | 2026-12-28 |
+| ticket_train_ship | one ticket takes you by train and ship to a far city | 5.75 | 2026-12-28 |
+| sea_door | the last town of a country is the first door abroad | 3.9 | 2026-12-28 |
+| calendar_wind | months fly off a wall calendar in the wind before a storm | 4.65 | 2026-12-28 |
+| queue_dream | tired people in a queue dream of an easier way, then a mail train comes | 6.0 | 2026-12-28 |
+| wire_message | a warning message comes out of the office machine and wakes the clerk | 5.6 | 2026-12-28 |

@@ -451,6 +451,23 @@ at(300,430,B(t,A[1]),()=>{sh(24,10);RR(-190,-96,380,192,28,CARD,GR,8);ns();T('PR
 // palm with what is left
 const q=IO(t,e-.4,e+.4);c.save();c.translate(1420,780);c.fillStyle='#d99260';c.beginPath();c.moveTo(500,60);c.lineTo(500,190);c.lineTo(140,150);c.quadraticCurveTo(-120,170,-190,70);c.quadraticCurveTo(-210,20,-150,24);c.quadraticCurveTo(-40,70,60,40);c.quadraticCurveTo(200,0,300,40);c.closePath();c.fill();for(let i=0;i<4;i++)ln([[-150+i*8,30+i*18],[-30,66+i*12]],'#a4633d',7);c.restore();for(let i=0;i<2;i++){const z=cl(q*1.3-i*.2);if(z>0)coin(lerp(X,1360+i*120,z),lerp(700,780-i*12,z)-sin(z*PI)*260,64)}
 at(1420,470,B(t,e+.2)*(1+.03*sin(t*7)),()=>{sh(34,12);RR(-310,-140,620,280,36,YL,WH,10);ns();T('LEFT PER LITRE',0,-68,70,INK,'center',570);T('₹2',0,54,170,'#c22338')});burst(1420,560,t,e+.2,26,380);vig(.4)}}});}
+// wheelyears, 2026-12-28
+// a train wheel rolls along the rail while the year counter runs; the last stop shows how many years
+Object.assign(S,{wheelyears:{cam:[160,190,1600,830],beat:[1.4,1.4],draw(t){const a=D.items[0],b=D.items[1],w=when(2,1.4,1.4),t0=w(0),t1=w(1),end=last(2,w);
+ const P2=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};const k=P2(t,t0+.15,t1+.5);
+ c.fillStyle=G(0,0,0,H,'#1d2f66','#d8694f','#ffc37a');c.fillRect(-420,-300,2760,1700);const g=c.createRadialGradient(1400,620,20,1400,620,520);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(.2,'rgba(255,220,140,.6)');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.fillRect(-420,-300,2760,1700);
+ const r=rng(6);for(let i=0;i<9;i++){const x=((i*330-k*260+t*14)%2900+2900)%2900-400;c.fillStyle='rgba(255,190,160,.45)';c.beginPath();c.ellipse(x,250+i%3*70,150,30,0,0,7);c.fill()}
+ c.fillStyle=G(0,640,0,900,'#c8674f','#2a3a6a');c.fillRect(-420,640,2760,280);for(let i=0;i<40;i++){const x=((i*71+t*40)%2900)-400;RR(x,660+i%8*28,70+i%3*30,4,2,'rgba(255,230,190,.5)')}
+ c.fillStyle=G(0,860,0,1200,'#d9a06a','#5a3626');c.fillRect(-420,866,2760,600);for(let x=-420;x<2340;x+=70)RR(x,896,40,18,3,'#3f2a22');RR(-420,884,2760,12,2,'#cfd5e2');
+ // year posts
+ [[a,430,t0],[b,1490,t1]].forEach(([q,x,s],i)=>{const u=B(t,s);if(u<=.02)return;at(x,884,u,()=>{RR(-9,-250,18,250,3,'#4a342a');RR(-170,-390,340,170,18,'#ffce2e','#1b1b22',10);T(q[0],0,-300,128,'#17171f')})});
+ // wheel
+ const x=720+470*k,R=175,y=884-R,ro=(x-720)/R+t*.02;c.save();c.globalAlpha=.3;c.fillStyle='#1a0e10';c.beginPath();c.ellipse(x,890,150,14,0,0,7);c.fill();c.restore();
+ for(let i=0;i<7;i++){const q=(t*1.1+i/7)%1;c.globalAlpha=(1-q)*.5*(k>.02&&k<.98?1:.2);c.fillStyle='#fff0dc';c.beginPath();c.ellipse(x-160-q*330,850-q*110,24+q*60,20+q*46,0,0,7);c.fill();c.globalAlpha=1}
+ c.save();c.translate(x,y);c.rotate(ro);sh(30,10);c.fillStyle='#20222e';c.beginPath();c.arc(0,0,R,0,7);c.fill();ns();c.strokeStyle='#aeb6c8';c.lineWidth=14;c.beginPath();c.arc(0,0,R-7,0,7);c.stroke();c.strokeStyle='#c23a34';c.lineWidth=22;c.beginPath();c.arc(0,0,R-34,0,7);c.stroke();for(let i=0;i<10;i++){c.rotate(PI/5);RR(-9,-R+40,18,R-60,4,'#c23a34')}c.fillStyle='#ffd34a';c.beginPath();c.arc(0,0,84,0,7);c.fill();c.strokeStyle='#8a5a10';c.lineWidth=8;c.stroke();c.restore();
+ T(String(Math.round(a[1]+(b[1]-a[1])*k)),x,y+4,78,'#3a1c08');
+ // the result
+ const e=B(t,end);if(e>.02){at(960,330,e,()=>{sh(40,14);RR(-330,-105,660,210,34,'#0d1030','#ffd60a',10);ns();T(D.total,0,4,150,'#ffd60a','center',590)});if(window.burst)burst(960,330,t,end)}}}});
 // NEW DESIGNS ABOVE THIS LINE
 window.frame=(spec,t,box)=>{D=spec;BOX=!!box;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;ns();c.setLineDash([]);c.lineCap='butt';const s=S[spec.type];if(!s)throw Error('type: '+Object.keys(S).join(', '));if(box){const[x,y,w,h]=s.cam,foot=spec.example?46:0,k=Math.min((W-90)/w,(H-90-foot)/h);c.setTransform(k,0,0,k,-x*k+(W-w*k)/2,-y*k+(H-foot-h*k)/2)}
  s.draw(t);c.setTransform(1,0,0,1,0,0);ns();if(spec.example)T('EXAMPLE NUMBERS',W-(box?48:25),H-(box?50:26),box?36:28,'rgba(255,255,255,.85)','right',0,8);return cv.toDataURL('image/jpeg',.93)};
