@@ -146,7 +146,8 @@
   }
  ],
  "videos": [
-  "dairy"
+  "dairy",
+  "dhanushkodi#1"
  ],
  "used": {
   "dairy": [
@@ -158,6 +159,10 @@
    "big_reveal_the_truth.mp3",
    "calm_explain_morning_in_the_village.mp3",
    "calm_explain_now_it_makes_sense.mp3"
+  ],
+  "dhanushkodi#1": [
+   "curious_mystery_inside_the_machine.mp3",
+   "tense_danger_countdown.mp3"
   ]
  },
  "retired": [
