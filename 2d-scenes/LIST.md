@@ -1,4 +1,4 @@
-# 2D scenes (87)
+# 2D scenes (127)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -90,3 +90,43 @@ One file per scene.
 | calendar_wind | months fly off a wall calendar in the wind before a storm | 4.65 | 2026-12-28 |
 | queue_dream | tired people in a queue dream of an easier way, then a mail train comes | 6.0 | 2026-12-28 |
 | wire_message | a warning message comes out of the office machine and wakes the clerk | 5.6 | 2026-12-28 |
+| rain_two | a weather message, then a second one | 4.25 | 2026-12-28 |
+| missing_word | two notes that both leave out one danger | 6.95 | 2026-12-28 |
+| night_train_intro | a night train is introduced: number, coaches, engine, clock | 9.0 | 2026-12-28 |
+| driver_says | a driver warns of sand on the track | 7.35 | 2026-12-28 |
+| delay_clock | sand runs under a clock while hours are lost | 7.85 | 2026-12-28 |
+| two_trains | on time and late: two outcomes | 9.45 | 2026-12-28 |
+| road_splits | one moment, two versions of the story | 5.25 | 2026-12-28 |
+| time_truth | a wrong claim is corrected with the real time | 8.3 | 2026-12-28 |
+| who_inside | how many people were inside a train | 5.35 | 2026-12-28 |
+| asm_waits | a man on night duty gets a phone message | 7.5 | 2026-12-28 |
+| phone_dead | the phone goes dead while time passes | 4.85 | 2026-12-28 |
+| child_wakes_flood | a child wakes as water enters the house | 8.15 | 2026-12-28 |
+| boy_swims_wave | a boy swims from a giant wave | 7.1 | 2026-12-28 |
+| man_wakes_flood | a man wakes in waist deep water | 4.7 | 2026-12-28 |
+| two_offices | two offices believe two different things | 11.85 | 2026-12-28 |
+| coach_frames | only the frames of the coaches are left | 4.05 | 2026-12-28 |
+| inquiry | an inquiry clears each one, then the real cause | 11.0 | 2026-12-28 |
+| lamps_count | lamps on the sea for an uncertain count of people | 8.5 | 2026-12-28 |
+| girder_fall | bridge girders fall one after another | 3.8 | 2026-12-28 |
+| rise_or_not | one side is rebuilt, the other is not | 10.85 | 2026-12-28 |
+| land_sinks | the land sinks, the sea does not rise | 6.2 | 2026-12-28 |
+| sink_ruler | a depth compared with a house | 7.15 | 2026-12-28 |
+| sea_eats | the sea eats the land bit by bit | 7.35 | 2026-12-28 |
+| sand_house | building on sand fails | 7.3 | 2026-12-28 |
+| three_locks | three reasons lock a town gate | 6.3 | 2026-12-28 |
+| train_stops | the train stops one town early | 3.9 | 2026-12-28 |
+| one_way | the only way closes and the town closes | 5.2 | 2026-12-28 |
+| not_ghost | not a ghost town, people live there | 6.05 | 2026-12-28 |
+| stay_here | a family says no to moving away | 8.2 | 2026-12-28 |
+| sweet_water_well | fresh water lens in the sand, dig only so deep | 7.2 | 2026-12-28 |
+| jeep_bus | before a jeep, now a bus | 4.8 | 2026-12-28 |
+| foundation_waits | a foundation stone waits for years | 5.7 | 2026-12-28 |
+| cost_climb | the cost climbs a hill | 4.5 | 2026-12-28 |
+| two_sides | two fair sides on a scale | 10.2 | 2026-12-28 |
+| gate_closes_evening | a gate closes in the evening, come in the morning | 6.4 | 2026-12-28 |
+| wind_water | we fear the wind, the water did it | 6.7 | 2026-12-28 |
+| alert_tower | satellite warning shows the wave height early | 4.3 | 2026-12-28 |
+| leave_calm | leave when warned even if the sky is calm | 5.0 | 2026-12-28 |
+| vote_two_sides | comment question with two choices | 11.4 | 2026-12-28 |
+| like_share | like and share with the elders | 5.05 | 2026-12-28 |

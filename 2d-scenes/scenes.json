@@ -520,5 +520,245 @@
   "seconds": 5.6,
   "kit": "people",
   "added": "2026-12-28"
+ },
+ "rain_two": {
+  "use": "a weather message, then a second one",
+  "seconds": 4.25,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "missing_word": {
+  "use": "two notes that both leave out one danger",
+  "seconds": 6.95,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "night_train_intro": {
+  "use": "a night train is introduced: number, coaches, engine, clock",
+  "seconds": 9.0,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "driver_says": {
+  "use": "a driver warns of sand on the track",
+  "seconds": 7.35,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "delay_clock": {
+  "use": "sand runs under a clock while hours are lost",
+  "seconds": 7.85,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "two_trains": {
+  "use": "on time and late: two outcomes",
+  "seconds": 9.45,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "road_splits": {
+  "use": "one moment, two versions of the story",
+  "seconds": 5.25,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "time_truth": {
+  "use": "a wrong claim is corrected with the real time",
+  "seconds": 8.3,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "who_inside": {
+  "use": "how many people were inside a train",
+  "seconds": 5.35,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "asm_waits": {
+  "use": "a man on night duty gets a phone message",
+  "seconds": 7.5,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "phone_dead": {
+  "use": "the phone goes dead while time passes",
+  "seconds": 4.85,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "child_wakes_flood": {
+  "use": "a child wakes as water enters the house",
+  "seconds": 8.15,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "boy_swims_wave": {
+  "use": "a boy swims from a giant wave",
+  "seconds": 7.1,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "man_wakes_flood": {
+  "use": "a man wakes in waist deep water",
+  "seconds": 4.7,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "two_offices": {
+  "use": "two offices believe two different things",
+  "seconds": 11.85,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "coach_frames": {
+  "use": "only the frames of the coaches are left",
+  "seconds": 4.05,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "inquiry": {
+  "use": "an inquiry clears each one, then the real cause",
+  "seconds": 11.0,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "lamps_count": {
+  "use": "lamps on the sea for an uncertain count of people",
+  "seconds": 8.5,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "girder_fall": {
+  "use": "bridge girders fall one after another",
+  "seconds": 3.8,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "rise_or_not": {
+  "use": "one side is rebuilt, the other is not",
+  "seconds": 10.85,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "land_sinks": {
+  "use": "the land sinks, the sea does not rise",
+  "seconds": 6.2,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "sink_ruler": {
+  "use": "a depth compared with a house",
+  "seconds": 7.15,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "sea_eats": {
+  "use": "the sea eats the land bit by bit",
+  "seconds": 7.35,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "sand_house": {
+  "use": "building on sand fails",
+  "seconds": 7.3,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "three_locks": {
+  "use": "three reasons lock a town gate",
+  "seconds": 6.3,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "train_stops": {
+  "use": "the train stops one town early",
+  "seconds": 3.9,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "one_way": {
+  "use": "the only way closes and the town closes",
+  "seconds": 5.2,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "not_ghost": {
+  "use": "not a ghost town, people live there",
+  "seconds": 6.05,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "stay_here": {
+  "use": "a family says no to moving away",
+  "seconds": 8.2,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "sweet_water_well": {
+  "use": "fresh water lens in the sand, dig only so deep",
+  "seconds": 7.2,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "jeep_bus": {
+  "use": "before a jeep, now a bus",
+  "seconds": 4.8,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "foundation_waits": {
+  "use": "a foundation stone waits for years",
+  "seconds": 5.7,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "cost_climb": {
+  "use": "the cost climbs a hill",
+  "seconds": 4.5,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "two_sides": {
+  "use": "two fair sides on a scale",
+  "seconds": 10.2,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "gate_closes_evening": {
+  "use": "a gate closes in the evening, come in the morning",
+  "seconds": 6.4,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "wind_water": {
+  "use": "we fear the wind, the water did it",
+  "seconds": 6.7,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "alert_tower": {
+  "use": "satellite warning shows the wave height early",
+  "seconds": 4.3,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "leave_calm": {
+  "use": "leave when warned even if the sky is calm",
+  "seconds": 5.0,
+  "kit": "people",
+  "added": "2026-12-28"
+ },
+ "vote_two_sides": {
+  "use": "comment question with two choices",
+  "seconds": 11.4,
+  "kit": "story",
+  "added": "2026-12-28"
+ },
+ "like_share": {
+  "use": "like and share with the elders",
+  "seconds": 5.05,
+  "kit": "people",
+  "added": "2026-12-28"
  }
 }
