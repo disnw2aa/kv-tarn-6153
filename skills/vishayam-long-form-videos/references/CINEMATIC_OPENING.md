@@ -1,16 +1,16 @@
-# New opening: the cinematic first minute (user approved 2026-12-29)
-Made because most viewers of his first videos left in the first 8 to 15 seconds. The viewer clicks a picture and at once sees that picture come alive; then the same story runs on without a stop. About 45 to 60 s. After it comes the normal video.
+# New opening: the cinematic start (user approved 2026-12-29)
+Made because most viewers of his first videos left in the first 8 to 15 seconds. The viewer clicks a picture and at once sees that picture come alive; then the same story runs on without a stop. **Length: 40 to 45 s (user rule 2026-12-29)**; up to 60 s only when the story needs it, then say why in one line. After it comes the normal video, but **the story itself goes on without background until about 1:00**, as the script has it.
 
 **Everything comes from THIS script**: pictures, places, colours, effects, sounds, words. Rain only if the story has rain, coins only if money moves. Never copy the look of the last video: two videos in a row must not open in the same kind of place, light and colour. Money topics are mostly bright (shop, road, farm, counter), history and danger may be dark.
 
 ## 1. Before the pictures
 1. **Title and thumbnail exist.** The first shot is the thumbnail's scene. If there is no thumbnail yet, send its prompt together with the pictures.
-2. **Voice**: join to `full.wav`, 0.1 s of silence in front, then `ctc_align.py`. The opening ends at the sentence end nearest 0:55 where the story turns to background or to the welcome.
+2. **Voice**: join to `full.wav`, 0.1 s of silence in front, then `ctc_align.py`. The cinematic part ends at the sentence end nearest 0:43, where a scene closes.
 3. **Shorter pauses, first minute only**: `python tools/tighten.py full.wav align.json full_t.wav align_t.json --until 60 --keep 3,13`. Pauses go to 0.35 s, the voice is not sped up. `--keep` = the 1 to 3 lines whose emotion needs the full pause. From here on use the new wav and times for the WHOLE video. Natural pauses after the first minute stay.
 4. **Does the script fit?** Hook in the first 10 s, a first small answer by about 0:20, the same story until about 1:00. If it was written for the old opening, say so in one line and offer to rewrite only the first minute.
 
 ## 2. Shots and prompts
-- A new shot about every 3 s (0.8 to 5 s), so about 16 to 18 pictures. The same picture at most 2 times, the second time from another place in it.
+- A new shot about every 3 s (0.8 to 5 s), so about 13 to 14 pictures (16 to 18 only for a 60 s one). The same picture at most 2 times, the second time from another place in it.
 - **Mix bright and dark, wide and close, people, things and places.** Never more than about 15 s of dark pictures in a row; put a warm or bright one in between.
 - **Prompts** (copy-ready in chat): (a) the first shot alone: "Make this same picture again without any text ... 16:9, highest quality", to paste in the chat where he made the thumbnail; (b) sheets of 8 pictures, 2 columns x 4 rows, "each exactly 16:9 (not thin strips)", white gaps, no text or logos, no real people's faces, "ultra-realistic cinematic film style" or the style of his thumbnail, year and place, the same people and things described the same way in every sheet, nothing disgusting or cruel. One line per picture: who or what, does what, where, light.
 - Sheets often come back as 3:1 strips. That is fine: the camera travels along them.
@@ -32,7 +32,7 @@ Made because most viewers of his first videos left in the first 8 to 15 seconds.
 - **texts**: only the few strongest words, 1 to 4 per picture, on the spoken word, never over a face, a lamp or the main thing. Tamil + English mix as in WORDS ON SCREEN (all English if he picked old). Modes: `pop`, `hold` (goes on over a cut), `fade` (small notes), `strike` (a word is crossed out; the struck word alone must be the wrong one). No text in the first 0.8 s.
 - **Pictures that are not exact history** get one small note "படங்கள்: சித்தரிப்பு" (`fade`, 44 px, bottom right) for some seconds.
 - **sounds** (soft, few, one kind of background at a time): backgrounds `sea under rain wind roar low crowd hum night`, short ones `thunder hit whoosh click chuff horn tone coin heart`. g .04 to .12 for backgrounds, .2 to .6 for short ones. **music** moods `low tense empty warm`, never in the first 10 s; none if he said no music.
-- No presenter, no disclaimer, no subscribe ask, no infographic in this minute.
+- No presenter, no disclaimer, no subscribe ask, no infographic in this part.
 
 ## 4. Make it
 1. `python tools/cine.py check plan.json` until 0 problems.
@@ -42,7 +42,7 @@ Made because most viewers of his first videos left in the first 8 to 15 seconds.
 
 ## 5. The join with the normal video
 - `cine.py end plan.json` gives the exact second E. For the part after it copy `engine` as for section 2: lines json without the opening lines and moved back by E, audio from E on, `OPENING_STYLE=new SECTION=first` (or `full`). Chapters, disclaimer and music times count the opening in.
-- **Soft change of style**: the first 2 scenes after the opening fill the screen without the presenter (a full-screen picture with slow movement, a map or a 2D scene) and keep the big yellow and white words; M3 comes in with the welcome.
+- **Soft change of style**: from the end of the opening to the welcome all scenes fill the screen without the presenter (`HOST_OFF`; the 15 s limit without him does not count here): full-screen pictures with slow movement, a map or a 2D scene, the first 2 with the same big yellow and white words. M3 comes in with the welcome.
 - Picture: join `opening.mp4` and the clean render with `-c:v copy` (same size, 24 fps, same encoder). Sound: one full mix = voice + `cine.py sound plan.json fx.wav --fx-only` + the engine's effects + music, muxed over the joined picture. No click and no jump in loudness at E.
 - `finish.py` with `--at` = start of the welcome line for the disclaimer card.
 - The opening's pictures do not count for the scene mix, the repeats and the 2D share.

@@ -229,7 +229,8 @@ def check(P, TX=None):
     n = [q['pic'] for q in P.shots]; dark = []; L = [q['t1'] - q['t'] for q in P.shots]
     print(f'{len(L)} shots in {P.end:.1f} s, {P.end / len(L):.1f} s each on average, {len(set(n))} pictures')
     if P.shots[0]['t'] != 0: say('FIX', 'the first shot must start at 0')
-    if P.end > 75: say('LOOK', 'the cinematic opening is about 1 minute')
+    if P.end > 62: say('FIX', f'{P.end:.0f} s: the cinematic opening is 40 to 45 s, 60 at most')
+    elif P.end > 48.5: say('LOOK', f'{P.end:.0f} s: 40 to 45 s is the rule, longer only when the story needs it')
     for q, l in zip(P.shots, L):
         if l < .8: say('FIX', f'{q["pic"]} at {q["t"]:.1f}: only {l:.1f} s')
         if l > 5: say('FIX', f'{q["pic"]} at {q["t"]:.1f}: {l:.1f} s is too long, cut it in 2 shots or move the camera to another part')

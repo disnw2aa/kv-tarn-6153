@@ -44,7 +44,7 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `infograp
 4. **Background music?** Yes / No. [default: yes]
 5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
 6. **Words on screen?** "New: Tamil + English mix" / "Old: all English". [default: old]
-7. **Which opening?** "New opening: cinematic first minute" / "Old opening: as before". [no default: ask again. If the script chat already says which opening the script was written for, take that one and do not ask]
+7. **Which opening?** "New opening: cinematic start, 40 to 45 s" / "Old opening: as before". [no default: ask again. If the script chat already says which opening the script was written for, take that one and do not ask]
 
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
@@ -73,7 +73,7 @@ What the answers mean:
 
 ## FIRST 2 MINUTES, THEN THE REST (user rule)
 A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
-1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00 (New opening: the cinematic minute + the normal part up to there, joined as `references/CINEMATIC_OPENING.md` says). Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
+1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00 (New opening: the cinematic start + the normal part up to there, joined as `references/CINEMATIC_OPENING.md` says). Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
 2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
 3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
 4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending --channel "Name"` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
@@ -93,7 +93,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 - **Comment ask only once, near the end.** If the script repeats it, cut the repeats from the audio and keep the one before the last subscribe line.
 
 ## OPENING (question 7, user rule 2026-12-29)
-**New opening** (`OPENING_STYLE=new`): the first minute is made of moving pictures by `tools/cine.py`, without the presenter, everything in it chosen from THIS script. Read `references/CINEMATIC_OPENING.md` and follow it. The rest of the video is made as always; put `OPENING_STYLE=new` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, so the engine does not add the old opening.
+**New opening** (`OPENING_STYLE=new`): the first 40 to 45 s (up to 60 s only when the story needs it) are made of moving pictures by `tools/cine.py`, without the presenter, everything in it chosen from THIS script. Read `references/CINEMATIC_OPENING.md` and follow it. The rest of the video is made as always; put `OPENING_STYLE=new` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, so the engine does not add the old opening.
 **Old opening** (`OPENING_STYLE=old`): exactly the rules below, never changed or removed.
 
 ### Old opening (first 15 seconds)
