@@ -2,7 +2,7 @@
 55% full screen without him: 70% with him in the first and the last minute of the whole video, 40% in between.
 SECTION=first | rest | full says which part of the video this plan is, so only the real first and last minute get the 70%.
 HOST_ON / HOST_OFF in the plan data (first lines of scenes) decide a scene by hand."""
-import os
+import json, os
 MODE = os.environ.get('HOSTTIME', 'old'); SECTION = os.environ.get('SECTION', 'full')
 CINE = os.environ.get('OPENING_STYLE', 'old') == 'new'       # the first minute is the cinematic opening without him, so this plan has no "first minute"
 MAX_RUN, MAX_SECS = 3, 15.0                 # never more than 3 full-screen scenes or 15 s without him
@@ -10,6 +10,26 @@ EDGE, MID = .30, .60                        # share without him: first / last mi
 # share of each kind's own time that goes full screen (story: pictures 15 of 40, 2D 30 of 35, infographics 10 of 25; money: 12/30, 25/30, 18/40)
 SPLIT = {'story': {'pic': 15 / 40, '2d': 30 / 35, 'info': 10 / 25}, 'money': {'pic': 12 / 30, '2d': 25 / 30, 'info': 18 / 40}}
 SPLIT = SPLIT['money' if os.environ.get('PROFILE') == 'money' else 'story']
+
+
+CINE_MAX = 6 if os.environ.get('PROFILE') == 'money' else 12       # most cinematic scenes in % of the video after the opening; how many there really are comes from the script
+CINE_FIRST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cine_first.json')
+
+
+def cine_report(scenes, total):
+    """cinematic scenes after the opening. The opening itself never counts: with the new one it is not in this plan, with the old one the first 45 s are left out"""
+    after = max(1.0, total - (45.0 if SECTION in ('first', 'full') and not CINE else 0.0)); secs = sum(s['t1'] - s['t0'] for s in scenes); L = []; tm = lambda t: '%d:%02d' % (t // 60, t % 60)
+    if SECTION == 'first': json.dump(dict(after=after, secs=secs), open(CINE_FIRST, 'w'))
+    if SECTION == 'rest' and os.path.exists(CINE_FIRST): f = json.load(open(CINE_FIRST)); after += f['after']; secs += f['secs']
+    p = secs / after * 100
+    L.append('CINEMATIC SCENES %.1f%% of the video after the opening (%d here, %.0f s together; at most %d%%, the script decides, 0 is fine)' % (p, len(scenes), secs, CINE_MAX) + (': ' + ', '.join('%s %s %.0f s' % (tm(s['t0']), s['clip'], s['t1'] - s['t0']) for s in scenes) if scenes else ''))
+    if p > CINE_MAX + .3: L.append('WARNING: too much cinematic time: keep only the strongest moments')
+    if scenes and SECTION == 'first': L.append('WARNING: no cinematic scene in the first 2 minutes, the opening is still fresh')
+    for s in scenes:
+        if not 9.5 <= s['t1'] - s['t0'] <= 22.5: L.append('WARNING: %s is %.0f s, a cinematic scene is 10 to 22 s' % (s['clip'], s['t1'] - s['t0']))
+    for a, b in zip(scenes, scenes[1:]):
+        if b['t0'] - a['t1'] < 60: L.append('WARNING: only %.0f s between %s and %s (60 s at least)' % (b['t0'] - a['t1'], a['clip'], b['clip']))
+    return L
 
 
 def zones(total):
@@ -57,5 +77,5 @@ def report(items, out, total):
     for i in items:
         if i['n'] in out: run += 1; secs += d(i)
         else: run = secs = 0
-        if run > MAX_RUN or secs > MAX_SECS + .1: L.append('WARNING: too long without him around %.0f s (max %d scenes / %.0f s)' % (i['t0'], MAX_RUN, MAX_SECS)); run = secs = 0
+        if (run > MAX_RUN or secs > MAX_SECS + .1) and not (run == 1 and i.get('cine')): L.append('WARNING: too long without him around %.0f s (max %d scenes / %.0f s)' % (i['t0'], MAX_RUN, MAX_SECS)); run = secs = 0
     return L

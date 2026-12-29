@@ -19,11 +19,11 @@ def stop_basic(info, line):
 
 
 def uses(scenes, type_of):
-    """[(seconds, group, design, clip, length)] in time order; group 'info' or '2d'. Maps, the hook clip and the subscribe card are not counted"""
+    """[(seconds, group, design, clip, length)] in time order; group 'info' or '2d'. Maps, the hook clip, cinematic scenes and the subscribe card are not counted"""
     out = []
     for s in scenes:
         clip, kind = str(s.get('clip') or ''), s.get('kind')
-        if clip.startswith(('map_', 'hook', 'k_sub')) or not kind: continue
+        if clip.startswith(('map_', 'hook', 'k_sub', 'cine_')) or not kind: continue
         if clip.startswith('obj_'): g, d = 'info', type_of(clip) or clip
         elif clip.startswith('wb_'): g, d = 'info', clip
         elif kind == 'clip3d' or kind in OLD_2D: g, d = '2d', clip or kind

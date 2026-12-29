@@ -16,6 +16,7 @@ Each rule is written once. This file is the flow and the main rules; read the de
 | `references/scene_plan_example.md` | while writing the plan data |
 | `references/picture_prompt_template.txt` | while writing picture prompts |
 | `references/CINEMATIC_OPENING.md` | if he picked the New opening: before the prompts, and before making it |
+| `references/CINEMATIC_SCENES.md` | before the picture prompts of the rest (cinematic scenes after the opening) |
 | `references/VISUAL_CHECK.md` | before EVERY render |
 | `references/MUSIC.md` | if the user wants music |
 | `references/CHARACTERS.md` | for poses and mouth details, or to add or fix a character |
@@ -60,14 +61,14 @@ What the answers mean:
 
 1. **Audio**: join to `full.wav` (24 kHz mono): `ffmpeg -i in.wav -af adelay=100:all=1 -ar 24000 -ac 1 full.wav`. `adelay=100` is **0.1 s of silence before the first word**. Add it once, at the very start of the whole video, before timing; never at the start of the second section, later files or chapters, never twice (check). The voice itself is not changed (New opening: only the pauses of the first minute get shorter, `tools/tighten.py`). Script to `script.txt`, one line per spoken sentence.
 2. **Time the first 2 minutes** (see TIMING), send that section's picture prompts right away with SendUserMessage, then time the full audio in the same turn (`engine/lines.json`) so the rest is ready.
-3. **Scene plan**: read the script scene by scene and fill the data block of `engine/plan.py`: `HD` (heading, sub heading, mood per line), `CH` (lines where the topic changes) and `PT` (a short title for each), `INFO` (infographics, 2D, maps), `WID` (gap widgets), `PARTNER`, `CAM` (rare camera effects), `TM` (pictures per line), `ROUND`. Keep `MUSIC = {}`. Send the user a short plan with the list of 2D scenes, one line each; for story people scenes: line, who, does what, object, feeling.
+3. **Scene plan**: read the script scene by scene and fill the data block of `engine/plan.py`: `HD` (heading, sub heading, mood per line), `CH` (lines where the topic changes) and `PT` (a short title for each), `INFO` (infographics, 2D, maps), `WID` (gap widgets), `PARTNER`, `CAM` (rare camera effects), `TM` (pictures per line), `ROUND`, `CINE_SC` (cinematic scenes). Keep `MUSIC = {}`. Send the user a short plan with the list of 2D scenes, one line each; for story people scenes: line, who, does what, object, feeling.
 4. **Pictures**: when the sheets arrive, cut each cell into `tiles2/a01_master.png`, `b01_master.png` ... (`engine/cut_sets.py` for 5x2 sheets, white gutters for others), then upscale every one: `python tools/upscale.py tiles2/a01_master.png tiles2/a01_master.png ...` (about 3 s each). Fill `TM`.
 5. **Check the plan** (see PRE-RENDER CHECK), fix, repeat until clean.
 6. **Sound**: `python sfx.py` -> `final_audio.wav` (voice + effects); add the board, 2D and subscribe sounds; then music if wanted.
 7. **Render** with `tools/safe_render.py` (see RENDER).
 8. **Look at the result**: about 30 stills across a full section (about 10 for a small fix), the joins between chunks, and a 16-frame strip of the presenter's face while speaking. Fix and re-render what fails.
 9. **Finish** with `tools/finish.py`: disclaimer, volume and (full video only) the ending in one go. Then deliver.
-10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, with / without the presenter (new), how many infographics and 2D scenes are fresh, how many came from the collection and that the fresh ones are saved on GitHub, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
+10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, the cinematic scenes (number and % after the opening), with / without the presenter (new), how many infographics and 2D scenes are fresh, how many came from the collection and that the fresh ones are saved on GitHub, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
 
 **Never update this skill by yourself (user rule 2026-12-24).** You may suggest improvements and fixes at any time; first show the update plan, then change the skill only after he says "update". When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
 
@@ -95,6 +96,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 ## OPENING (question 7, user rule 2026-12-29)
 **New opening** (`OPENING_STYLE=new`): the first 40 to 45 s (up to 60 s only when the story needs it) are made of moving pictures by `tools/cine.py`, without the presenter, everything in it chosen from THIS script. Read `references/CINEMATIC_OPENING.md` and follow it. The rest of the video is made as always; put `OPENING_STYLE=new` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, so the engine does not add the old opening.
 **Old opening** (`OPENING_STYLE=old`): exactly the rules below, never changed or removed.
+**Cinematic scenes later in the video (user rule 2026-12-29, both openings)**: a few strong moments after the first 2 minutes are made the same cinematic way, 10 to 22 s each. **The script decides how many and so the %**, never a fixed number and no question: story or history usually 8 to 12%, business told as a story 4 to 8%, mostly calculation 0 to 5%; 0 is fine. **The opening is not counted**: it is cinematic as a whole, and the % is measured only on the video after it. Tell him the scenes and the % in one line with the prompts. How: `references/CINEMATIC_SCENES.md`.
 
 ### Old opening (first 15 seconds)
 The first line must stop a scroller: the headline number or question, motion and one sound hit. No background music in the first 10 seconds.
@@ -103,7 +105,7 @@ The first line must stop a scroller: the headline number or question, motion and
 - **Opening pictures are decent and professional (user rule)**: clean, polished, well lit, even for loss, dirt or danger; show a hard topic through a clean symbol (an empty wallet, a falling graph, a locked shop). No blood, wounds, rotting food, insects, waste, vomit, distorted faces or hands, nothing scary, vulgar or revealing. Add to those 4 prompts: "clean, professional, tasteful, family-friendly; nothing disgusting, gory, dirty, scary or revealing; natural faces and hands". Ask for a redo if one breaks this.
 
 ## SCENE MIX
-A guide: shift it to fit the script (numbers -> infographics, places -> maps, story -> pictures and 2D, how it works -> diagrams), but the 2D share is a minimum. Tell him which profile was picked and why.
+These shares are for the normal part: the video without the opening and without the cinematic scenes. A guide: shift it to fit the script (numbers -> infographics, places -> maps, story -> pictures and 2D, how it works -> diagrams), but the 2D share is a minimum. Tell him which profile was picked and why.
 
 | Profile | Pictures | 2D animation | Infographics + diagrams + maps |
 |---|---|---|---|
@@ -166,7 +168,7 @@ A guide: shift it to fit the script (numbers -> infographics, places -> maps, st
 Use CTC forced alignment of the script against the audio: `python tools/ctc_align.py full.wav script.txt align.json` (recipe in LESSONS.md). faster-whisper is unreliable for this Tamil voice: whisper `tiny` (`tools/transcribe_align.py`) is only a rough fallback, and proportional or pause guesses drift by 9 s or more. Check 4 to 6 lines spread over each section against the audio (topic changes, the subscribe line, the comment line) and fix any drift before planning. Every heading and number lands on its spoken word; infographics take `at` and `total_at`, clips `off` and `warp` (see VISUALS.md).
 
 ## PRE-RENDER CHECK (never skip, for a section, the full video or a fix)
-1. `python plan.py info` (money: `PROFILE=money` in front). **2D ANIMATION SHARE must say OK**; if TOO LOW, build 2D scenes for the strongest beats. Not counted as 2D: clips named `wb_...` (boards), `map_...` and `hook`, so name them that way. It also checks the repeats and the whiteboards: put `SECTION=first`, `rest` or `full` in front in every presenter mode, because section 2 counts what section 1 used (`engine/designs_first.json`, copied along with `engine2`). Fix every WARNING.
+1. `python plan.py info` (money: `PROFILE=money` in front). **2D ANIMATION SHARE must say OK**; if TOO LOW, build 2D scenes for the strongest beats. Not counted as 2D: clips named `wb_...` (boards), `map_...`, `cine_...` (cinematic scenes) and `hook`, so name them that way. It also checks the repeats and the whiteboards: put `SECTION=first`, `rest` or `full` in front in every presenter mode, because section 2 counts what section 1 used (`engine/designs_first.json`, copied along with `engine2`). Fix every WARNING.
 2. `python check2.py`: overlaps 0.
 3. `python qa_panels.py my_plan_data.py`: 0 problems.
 4. **Look at real stills of every scene** and follow `references/VISUAL_CHECK.md`: all text fully inside its box, nothing overlapping, clean curves, numbers equal to the voice. The tools do not replace looking.

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Cinematic opening: still pictures become moving shots (depth camera, water, rain, steam, lamps, dust ...), big words and soft sounds.
+"""Cinematic opening and cinematic scenes later in the video: still pictures become moving shots (depth camera, water, rain, steam, lamps, dust ...), big words and soft sounds.
 Everything comes from ONE plan file made fresh from the script (how to write it: references/CINEMATIC_OPENING.md).
+A plan with "start" is a scene in the middle of the video (references/CINEMATIC_SCENES.md): same times as the section's lines.json, 10 to 22 s.
    python tools/cine.py cut SHEET.png PREFIX pics/            cut a sheet at its white gaps -> pics/PREFIX1.png ... (row by row)
    python tools/cine.py prep pics/*.png                       sharpen + depth map for each picture (about 8 s each)
    python tools/cine.py check plan.json                       times, shot lengths, words, repeats: fix every FIX, read every LOOK
    python tools/cine.py end plan.json                         the exact second where the opening ends (the normal engine starts there)
    python tools/cine.py still plan.json [t1 t2 ...]           contact sheet stills.jpg (no times = start, middle and end of every shot)
    python tools/cine.py sound plan.json out.wav [--fx-only]   voice + soft sounds (or the sounds alone, to mix into the full audio)
-   python tools/cine.py render plan.json out.mp4 [--jobs 2]   1920x1080, 24 fps, with the sound"""
+   python tools/cine.py render plan.json out.mp4 [--jobs 2]   1920x1080, 24 fps, with the sound
+   python tools/cine.py frames plan.json engine/clips/cine_NAME [--jobs 2]   a scene as a clip for plan.py (CINE_SC)"""
 import base64, glob, json, math, os, re, subprocess, sys, tempfile
 import numpy as np, cv2
 cv2.setNumThreads(1)
@@ -26,8 +28,9 @@ class Plan:
     def __init__(s, path):
         s.dir = os.path.dirname(os.path.abspath(path)); s.p = json.load(open(path, encoding='utf-8'))
         s.lines = json.load(open(s.f(s.p['align']), encoding='utf-8'))['lines'] if s.p.get('align') else []
-        s.end = round(s.t(s.p['end']) * FPS) / FPS; s.shots = s.p['shots']
+        s.end = round(s.t(s.p['end']) * FPS) / FPS; s.scene = 'start' in s.p; s.start = round(s.t(s.p['start']) * FPS) / FPS if s.scene else 0.0; s.shots = s.p['shots']
         for q in s.shots: q['t'] = s.t(q['t'])
+        if s.scene and abs(s.shots[0]['t'] - s.start) <= .05: s.shots[0]['t'] = s.start           # the start is rounded to a frame
         for i, q in enumerate(s.shots): q['t1'] = s.shots[i + 1]['t'] if i + 1 < len(s.shots) else s.end
         s.texts = s.p.get('texts', [])
         for q in s.texts: q['t'] = [s.t(v) for v in q['t']]
@@ -227,9 +230,12 @@ def check(P, TX=None):
     def say(k, m):
         nonlocal bad; bad += k == 'FIX'; print(k, m)
     n = [q['pic'] for q in P.shots]; dark = []; L = [q['t1'] - q['t'] for q in P.shots]
-    print(f'{len(L)} shots in {P.end:.1f} s, {P.end / len(L):.1f} s each on average, {len(set(n))} pictures')
-    if P.shots[0]['t'] != 0: say('FIX', 'the first shot must start at 0')
-    if P.end > 62: say('FIX', f'{P.end:.0f} s: the cinematic opening is 40 to 45 s, 60 at most')
+    D_ = P.end - P.start; print(f'{len(L)} shots in {D_:.1f} s, {D_ / len(L):.1f} s each on average, {len(set(n))} pictures')
+    if abs(P.shots[0]['t'] - P.start) > .05: say('FIX', f'the first shot must start at {P.start:.2f}')
+    if P.scene:
+        if not 8 <= D_ <= 25: say('FIX', f'{D_:.0f} s: a cinematic scene is 10 to 22 s')
+        elif not 10 <= D_ <= 22: say('LOOK', f'{D_:.0f} s: 10 to 22 s is the rule')
+    elif P.end > 62: say('FIX', f'{P.end:.0f} s: the cinematic opening is 40 to 45 s, 60 at most')
     elif P.end > 48.5: say('LOOK', f'{P.end:.0f} s: 40 to 45 s is the rule, longer only when the story needs it')
     for q, l in zip(P.shots, L):
         if l < .8: say('FIX', f'{q["pic"]} at {q["t"]:.1f}: only {l:.1f} s')
@@ -250,7 +256,7 @@ def check(P, TX=None):
         if b - a < .8 and q.get('mode') != 'hold' and not any(x is not q and x['s'] == q['s'] and abs(x['t'][0] - b) < .05 for x in P.texts): say('FIX', f'"{q["s"]}" is on screen only {b - a:.1f} s')
         if k > 4: say('FIX', f'"{q["s"]}": {k} words, 4 at most')
         if q.get('size', 120) < 38: say('FIX', f'"{q["s"]}": under 38 px')
-        if a < .8: say('LOOK', f'"{q["s"]}" at {a:.1f} s: let the picture speak first')
+        if a < P.start + .8: say('LOOK', f'"{q["s"]}" at {a:.1f} s: let the picture speak first')
     TX = TX or words(P)
     for s, q in zip(TX, P.texts):
         h, w = s.shape[:2]; x, y = q['at']
@@ -258,7 +264,7 @@ def check(P, TX=None):
     for q in P.p.get('sounds', []):
         if q['k'] not in SND | HIT: say('FIX', f'unknown sound {q["k"]}')
     for q in P.p.get('music', []):
-        if P.t(q['t'][0]) < 10: say('FIX', 'no music in the first 10 s')
+        if not P.scene and P.t(q['t'][0]) < 10: say('FIX', 'no music in the first 10 s')
     print('0 problems' if not bad else f'{bad} to fix'); return bad
 
 
@@ -266,8 +272,8 @@ def check(P, TX=None):
 def sound(P, out, only=False):
     import soundfile as sf
     from scipy.signal import butter, sosfilt, resample_poly
-    sr = 48000; L = int(P.end * sr); v, r0 = sf.read(P.f(P.p['voice'])); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, sr, r0); v = np.pad(v, (0, max(0, L - len(v))))[:L]
-    t = np.arange(L) / sr; r = np.random.RandomState(1); n, n2 = r.randn(L), r.randn(L); B = lambda x, a, b: sosfilt(butter(2, [a, b], 'band', fs=sr, output='sos'), x); nm = lambda x: x / np.sqrt((x ** 2).mean())
+    sr = 48000; L = int((P.end - P.start) * sr); r0 = sf.info(P.f(P.p['voice'])).samplerate; v, _ = sf.read(P.f(P.p['voice']), start=int(P.start * r0), stop=int(P.end * r0) + 1); v = v if v.ndim == 1 else v.mean(1); v = resample_poly(v, sr, r0); v = np.pad(v, (0, max(0, L - len(v))))[:L]
+    t = P.start + np.arange(L) / sr; r = np.random.RandomState(1); n, n2 = r.randn(L), r.randn(L); B = lambda x, a, b: sosfilt(butter(2, [a, b], 'band', fs=sr, output='sos'), x); nm = lambda x: x / np.sqrt((x ** 2).mean())
     bed = dict(sea=lambda: nm(B(n2, 250, 2600)) * (.65 + .35 * np.sin(t * 1.15)), under=lambda: nm(B(n, 60, 420)) * (1 + .3 * np.sin(t * 2.2)), rain=lambda: nm(B(n, 2200, 9000)), wind=lambda: nm(B(n, 220, 900)) * (.6 + .4 * np.sin(t * .9)),
                roar=lambda: nm(B(n, 60, 900)), low=lambda: nm(B(n2, 35, 130)), crowd=lambda: nm(B(n, 300, 1500)) * (.6 + .25 * np.sin(t * 7.1) * np.sin(t * 2.3)), hum=lambda: nm(np.sin(2 * np.pi * 50 * t) + .5 * np.sin(2 * np.pi * 100 * t) + .15 * n),
                night=lambda: nm(np.sin(2 * np.pi * 4100 * t) * (np.sin(2 * np.pi * 14 * t) > .2) * (np.sin(2 * np.pi * .9 * t) > 0)))
@@ -291,9 +297,11 @@ def sound(P, out, only=False):
         a, b = (P.t(z) for z in q['t']); c = CH[q['mood']]
         m += q.get('g', .17) * np.clip((t - a) / 1.5, 0, 1) * np.clip((b - t) / 1.5, 0, 1) * sum(np.sin(2 * np.pi * f * t + i) * (1 + .3 * np.sin(t * (.5 + .13 * i))) for i, f in enumerate(c)) / len(c)
     VR = np.sqrt((v[np.abs(v) > .01] ** 2).mean()); w = sr // 2; talk = [i for i in range(0, L - w, w) if np.sqrt((v[i:i + w] ** 2).mean()) > VR * .5]
-    top = max([(np.sqrt((m[i:i + w] ** 2).mean()), i / sr) for i in talk] or [(0, 0)]); print(f'sounds under the voice: at most {top[0] * 100:.0f}% of it (at {top[1]:.1f} s)')
+    top = max([(np.sqrt((m[i:i + w] ** 2).mean()), P.start + i / sr) for i in talk] or [(0, 0)]); print(f'sounds under the voice: at most {top[0] * 100:.0f}% of it (at {top[1]:.1f} s)')
     if top[0] > .4: print('FIX: a sound is too loud while he speaks (40% at most)')
-    o = m * VR if only else v + m * VR; o *= min(1, .97 / max(1e-6, np.abs(o).max())); sf.write(out, o, sr)
+    o = m * VR if only else v + m * VR; o *= min(1, .97 / max(1e-6, np.abs(o).max()))
+    if P.scene and only: o = np.concatenate([np.zeros(int(P.start * sr), 'f'), o.astype('f')])      # silence in front, so it can be mixed onto the section's audio at 0
+    sf.write(out, o, sr)
 
 
 def main():
@@ -307,6 +315,9 @@ def main():
     if a[0] == 'sound': return sound(P, a[2], '--fx-only' in a)
     if a[0] == 'part':
         TX = words(P); i0, i1 = int(a[3]), int(a[4])
+        if os.path.isdir(a[2]):
+            for i in range(i0, i1): cv2.imwrite(f'{a[2]}/{i - round(P.start * FPS):04d}.jpg', frame(P, TX, i / FPS), [cv2.IMWRITE_JPEG_QUALITY, 93])
+            return
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', a[2]], stdin=subprocess.PIPE)
         for i in range(i0, i1): p.stdin.write(frame(P, TX, i / FPS).tobytes())
         p.stdin.close(); sys.exit(p.wait())
@@ -317,9 +328,18 @@ def main():
         while len(I) % 3: I.append(I[0] * 0)
         for k in range(0, len(I), 18): f = P.f(f'stills{k // 18 + 1}.jpg'); cv2.imwrite(f, np.vstack([np.hstack(I[r:r + 3]) for r in range(k, min(k + 18, len(I)), 3)])); print(f)
         return
-    if a[0] != 'render': raise SystemExit(__doc__)
+    if a[0] not in ('render', 'frames'): raise SystemExit(__doc__)
     if check(P, TX): raise SystemExit('NOT RENDERED: fix the plan first')
-    J = int(a[a.index('--jobs') + 1]) if '--jobs' in a else max(1, os.cpu_count() or 1); F = round(P.end * FPS); d = tempfile.mkdtemp(dir=P.dir); cutp = [round(F * i / J) for i in range(J + 1)]
+    J = int(a[a.index('--jobs') + 1]) if '--jobs' in a else max(1, os.cpu_count() or 1); F0 = round(P.start * FPS); F = round(P.end * FPS) - F0; cutp = [F0 + round(F * i / J) for i in range(J + 1)]
+    if a[0] == 'frames':
+        if not P.scene or not os.path.basename(a[2].rstrip('/')).startswith('cine_'): raise SystemExit('frames: the plan needs "start" and the folder name must begin with cine_')
+        os.makedirs(a[2], exist_ok=True)
+        for f in glob.glob(f'{a[2]}/*.jpg'): os.remove(f)
+        ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__), 'part', a[1], a[2], str(cutp[i]), str(cutp[i + 1])]) for i in range(J)]
+        if any([p.wait() for p in ps]): raise SystemExit('a part failed')
+        open(f'{a[2]}/text.txt', 'w').write(os.environ.get('TEXT', 'english')); k = len(glob.glob(f'{a[2]}/*.jpg'))
+        return print('done:', a[2], k, 'frames', 'OK' if k == F else f'EXPECTED {F}')
+    d = tempfile.mkdtemp(dir=P.dir)
     ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__), 'part', a[1], f'{d}/{i}.mp4', str(cutp[i]), str(cutp[i + 1])]) for i in range(J)]
     if any([p.wait() for p in ps]): raise SystemExit('a part failed, nothing was joined')
     open(f'{d}/l.txt', 'w').write(''.join(f"file '{i}.mp4'\n" for i in range(J))); sound(P, f'{d}/s.wav')

@@ -50,6 +50,7 @@ PARTNER = {2: 'b03', 19: 'b02'}
 ROUND = set()   # normal pictures whose main subject sits near the centre, checked by eye, e.g. {'a07'}. Only these may appear in a round frame, see round_ok()
 CALL = {}
 OUTFIT = {}   # M3's clothes, {first line of a scene: 'navy'|'check'|'teal'|'black'|'olive'}, worn until the next entry; empty, or only an entry for line 0 = the engine changes them at topic changes (CH) and shares his time evenly
+CINE_SC = {}   # cinematic scenes after the opening, {first line: ('cine_wave', last line)}: clips made by tools/cine.py frames, full screen, no presenter and no heading (references/CINEMATIC_SCENES.md)
 HOST_ON, HOST_OFF = set(), set()   # HOSTTIME=new: first lines of scenes where the presenter must stay / must go (the rest is chosen by hosttime.py)
 SRC = {}   # small source text on a scene, only where the voice names the source: {first line of the scene: 'EB RATE CARD'}
 TM = {0: ['a01', 'a02'], 1: ['a03'], 2: ['a04'], 3: ['a07'], 4: ['a10'], 7: ['a06'], 12: ['b04'], 16: ['b05'], 17: ['a09'], 19: ['b01']}
@@ -271,6 +272,9 @@ def full_band(cv):
         a = np.zeros((230, W, 4), np.uint8); a[..., :3] = (6, 8, 22); a[..., 3] = (200 * np.clip(1 - np.arange(230) / 230, 0, 1) ** .8).astype(np.uint8)[:, None]; _base['fb'] = Image.fromarray(a, 'RGBA')
     cv.alpha_composite(_base['fb'], (0, 0))
 def build():
+    for _l, (_n, _z) in CINE_SC.items():
+        if not _n.startswith('cine_'): raise SystemExit(f'PROBLEM: the cinematic clip of line {_l} must be named cine_...')
+        INFO[_l] = ('clip3d', 'L1', dict(name=_n))
     for _l in INFO: DS.stop_basic(INFO, _l)
     # 1. group lines into scenes
     items = []       # dict(lines=[i..], t0, t1)
@@ -279,6 +283,8 @@ def build():
         L = LN[i]
         if PART_CARDS and i in CH:
             items.append(dict(lines=[i], t0=L['t0'], t1=L['t1'], card=True)); i += 1; continue
+        if i in CINE_SC:
+            z = CINE_SC[i][1]; items.append(dict(lines=list(range(i, z + 1)), t0=L['t0'], t1=LN[z]['t1'], card=False, cine=True)); i = z + 1; continue
         g = dict(lines=[i], t0=L['t0'], t1=L['t1'], card=False)
         if L['t1'] - L['t0'] < 2.9 and i + 1 < len(LN) and (i + 1) not in CH and i + 1 in HD and i != 0 and (i + 1) not in INFO and i not in INFO:
             g['lines'].append(i + 1); g['t1'] = LN[i + 1]['t1']; i += 1
@@ -289,15 +295,16 @@ def build():
         g['special'] = None
         if g['card']: continue
     for g in items:
-        g['tiles'] = [] if g['card'] else [t for l in g['lines'] for t in TM.get(l, [])]
+        g['tiles'] = [] if g['card'] else [] if g.get('cine') else [t for l in g['lines'] for t in TM.get(l, [])]
     _rnd['total'] = sum(g['t1'] - g['t0'] for g in items if g['tiles'] and g['lines'][0] not in INFO)
     # presenter time and clothes
     for g in items:
         li = g['lines'][0]; kind = INFO[li][0] if li in INFO else None; nm = str(INFO[li][2].get('name', '')) if kind == 'clip3d' else ''
         words = ' '.join(str(w) for w in HD.get(li, ('', ''))[:2]).upper(); last = g['t1'] > TOT - 12 and HT.SECTION != 'first'
-        k = None if g['card'] else ('info' if nm.startswith(('wb_', 'map_', 'obj_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
-        HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, best_full=nm.startswith('obj_'), force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
+        k = None if g['card'] or g.get('cine') else ('info' if nm.startswith(('wb_', 'map_', 'obj_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
+        HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, best_full=nm.startswith('obj_'), cine=bool(g.get('cine')), force=li in HOST_OFF or bool(g.get('cine')), keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
                           or (g['t0'] < 10 and HT.SECTION != 'rest' and not CINE) or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
+    SOLO.update(h['n'] for h in HOSTS if h['cine'])                 # never with him, also in HOSTTIME=old
     if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
     wear = _OF.plan(OUTFIT, [(c, LN[c]['t0']) for c in CH], [(h['t0'], h['t1']) for h in HOSTS if h['n'] not in SOLO], TOT)
     # 4. build scene specs
@@ -306,7 +313,7 @@ def build():
         t0, t1 = g['t0'], g['t1']; dur = t1 - t0; th = g['th']
         sc = dict(n=g['n'], t0=t0, t1=t1, th=th, pics=[], texts=[], host=None, special=g['special'], lines=g['lines'],
                   wear=wear[max([l for l in wear if l <= g['lines'][0]], default=min(wear))])
-        SFX.append((t0, 'whoosh' if not g['card'] else 'chime'))
+        if not g.get('cine'): SFX.append((t0, 'whoosh' if not g['card'] else 'chime'))
         if g['card']:
             pn = CH.index(g['lines'][0]) + 1
             sc['host'] = dict(x=300, scale=0.62, bottom=H - 40, poses=[(0, 'present')], expr='happy')
@@ -387,6 +394,7 @@ def build():
                           vs=any(w in (main + ' ' + sub).upper() for w in (' VS', 'VS ', 'VERSUS', 'BEFORE', 'AFTER', 'OLD', 'NEW')))
         solo = g['n'] in SOLO
         if solo: lay = ('S2' if INFO[lines0][0] == 'clip3d' and anim2d.clip_width(sc_name(lines0)) >= 1600 else 'S1') if lines0 in INFO else 'F1'
+        if g.get('cine'): lay = 'S3'
         if (not solo and PLACEMENT == 'new' and has_pic and g['lines'][0] not in INFO and g['lines'][0] not in WID and len(g['tiles']) == 1 and round_ok(g['tiles'][0], t0, dur)):
             lay = 'R1' if g['n'] % 2 == 0 else 'R2'      # rare round layout
         if has_pic and g['lines'][0] not in INFO:
@@ -397,7 +405,8 @@ def build():
         sc['cam'] = CAM.get(g['lines'][0])
         # texts
         sub_t = t0 + (1.3 if dur > 3.4 else 0.9)
-        if lay in ('S1', 'S2'):   # full screen without the presenter: small heading at the top, everything else for the content
+        if lay == 'S3': pass      # cinematic scene: its few words are in the clip
+        elif lay in ('S1', 'S2'):   # full screen without the presenter: small heading at the top, everything else for the content
             sc['texts'].append(lambda cv, t, m=main, c=col, st=ms, T0=t0, q=(84, 66) if lay == 'S2' else (76, 52): tx(cv, m, fit(m, q[0], 1500), c, 960, q[1], t, T0 + 0.3, st))
             SFX.append((t0 + 0.3, 'pop'))
             if sub:
@@ -453,9 +462,11 @@ def build():
             if lay == 'S2':
                 def full2d(cv, t, T0=t0, T1=t1, kw=kw): anim2d.clip3d(cv, t, T0, T1, 960, 540, **dict(kw, full=True)); full_band(cv)
                 sc['back'] = full2d
+            if lay == 'S3': sc['back'] = lambda cv, t, T0=t0, T1=t1, kw=kw: anim2d.clip3d(cv, t, T0, T1, 960, 540, **dict(kw, full=True))
             _m = anim2d.object_meta(sc['clip']) if sc['clip'] else None
             if _m: SFX.extend([(t0 + a, 'tick') for a in _m['at'] if t0 + a < t1]); SFX.append((t0 + min(_m['end'], dur - .3), 'hit'))
-            if kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_', 'obj_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
+            if lay == 'S3': pass      # its sounds come from tools/cine.py sound
+            elif kind == 'clip3d' and not str(INFO[g['lines'][0]][2].get('name', '')).startswith(('wb_', 'k2_', 'obj_')): SFX.extend([(t0 + 0.2, 'whoosh2'), (t0 + 0.6, 'rise')])
             elif kind == 'forest_density': SFX.extend([(t0 + 0.4, 'rise'), (t0 + 1.4, 'whoosh2'), (t0 + 2.4, 'hit'), (t0 + 3.4, 'tick')])
             elif kind == 'tn_zoom': SFX.extend([(t0 + 0.2, 'whoosh'), (t0 + 3.4, 'chime'), (t0 + 4.4, 'whoosh2'), (t0 + 7.8, 'pop'), (t0 + 10.0, 'chime')])
             elif kind in ('globe_land', 'usmap'): SFX.append((t0 + 0.2, 'whoosh')); SFX.append((t0 + 1.4, 'chime')); SFX.append((t0 + 1.9, 'pop'))
@@ -514,7 +525,9 @@ def build():
     ti = 0
     for k, sc in enumerate(SC):
         if k == 0: sc['trans'] = 'cut'; continue
-        if sc['lay'] == 'card': sc['trans'] = 'flash'
+        if sc['lay'] == 'S3': sc['trans'] = 'cut'                       # a cinematic scene cuts in and fades out
+        elif SC[k - 1]['lay'] == 'S3': sc['trans'] = 'fade'
+        elif sc['lay'] == 'card': sc['trans'] = 'flash'
         elif SC[k - 1]['lay'] == 'card': sc['trans'] = 'wipe'
         else:
             sc['trans'] = TRANSK[ti % len(TRANSK)]
@@ -624,9 +637,11 @@ if __name__ == '__main__':
             if os.path.exists(_f) and open(_f).read().strip() != E.TEXT: print('WARNING:', s['clip'], 'was rendered with TEXT=' + open(_f).read().strip() + ', this video is TEXT=' + E.TEXT + ': render it again')
         print('placement:', PLACEMENT)
         two = TWO_D
-        t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_', 'obj_'))))
+        t2 = sum(s['t1'] - s['t0'] for s in SC if s.get('kind') in two or (s.get('kind') == 'clip3d' and s['clip'] != 'hook' and not s['clip'].startswith(('wb_', 'map_', '3d_', 'obj_', 'cine_'))))
+        _ci = [s for s in SC if s['lay'] == 'S3']; _cs = sum(s['t1'] - s['t0'] for s in _ci); NORMAL = max(1, TOT - _cs)      # the scene mix is counted without the cinematic scenes
         need = 30 if os.environ.get('PROFILE') == 'money' else 35
-        print('2D ANIMATION SHARE', round(t2 / TOT * 100, 1), '% (need', need, '%)', 'OK' if t2 / TOT * 100 >= need else 'TOO LOW')
+        print('2D ANIMATION SHARE', round(t2 / NORMAL * 100, 1), '% (need', need, '%)', 'OK' if t2 / NORMAL * 100 >= need else 'TOO LOW')
+        for _l in HT.cine_report(_ci, TOT): print(_l)
         for _l in PL.variety_report(SC, HOOK_CLIP, new=PLACEMENT == 'new'): print(_l)
         if HT.MODE == 'new':
             for _l in HT.report(HOSTS, SOLO, TOT): print(_l)

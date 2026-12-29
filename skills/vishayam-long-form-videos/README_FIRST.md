@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 3.4, 2026-12-29: cinematic scenes later in the video: the script decides where and how many (story about 8 to 12%, business story 4 to 8%, calculation 0 to 5%); the opening never counts in the % (`references/CINEMATIC_SCENES.md`, `CINE_SC` in `engine/plan.py`, `cine.py frames`).
 - 3.3, 2026-12-29: the New opening is 40 to 45 s with 13 to 14 pictures (up to 60 s only when the story needs it); the story still goes on without background until about 1:00.
 - 3.2, 2026-12-29: new question "Which opening?": New = cinematic first minute made from the script (`tools/cine.py`, `tools/tighten.py`, `references/CINEMATIC_OPENING.md`), Old = exactly as before; thumbnails now have one big idea and 2-3 words, titles start with the famous name or main topic (the old thumbnail style and title order are gone); title and thumbnail are decided before the script.
 - 3, 2026-12-27: new question "Words on screen?": new = Tamil + English mix with Tamil fonts (`TEXT=mix`, `kit2d/mix.js`, `tools/mixtext.py`, `engine/tamil.ttf`), old = all English, exactly as before.
