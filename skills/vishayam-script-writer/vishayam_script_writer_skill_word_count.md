@@ -1,11 +1,11 @@
 ---
 name: vishayam-script-writer
-description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels Profit Logic Tamil and Vishayam Untold, or any channel name he types (asked first for every script; paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, a story engine instead of a lesson (big question, twists, few questions, numbers as story, full answer), human psychology retention engineering, politics told as a fair investigation, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, punchy 0:00-0:10 / 25s hook + story start + welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and natural, human TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
+description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels Profit Logic Tamil and Vishayam Untold, or any channel name he types (asked first for every script; paired with vishayam-long-form-videos), supporting Classic Single-Arc Explainer Mode, New Viral 4-Engine Blueprint Mode, YouTube Video Link Remake Mode, and Last-7-Days Tamil YouTube Viral Search, with saved viral benchmarks + on-demand fresh topic searches, a story engine instead of a lesson (big question, twists, few questions, numbers as story, full answer), human psychology retention engineering, politics told as a fair investigation, post-generation fact-check & fix pass, clear answers without advice (YouTube monetisation safety), a short "our view", spoken sources, original-angle check, a choice of new cinematic opening (10 s hook, first answer by 0:20, same story until 1:00) or the old 25 s hook, title and thumbnail decided before the script, welcome at ~1:30, Puck as default preferred TTS voice + M3 default presenter, and natural, human TTS speaking style prompts. After the script, on a yes, also gives 3 titles, a description and 2 thumbnail prompts. Use when the user wants a new video script, trending Tamil YouTube ideas, or a title, description or thumbnail prompt from a script.
 ---
 
 # Vishayam Script Writer
 
-**File version: WC 1.3 (27-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: WC 1.4 (29-12-2026), the word count file (made from 2.9): length by word count, no syllable count, with Content Suggestion (option 6).** It is a separate file next to the main file `vishayam_script_writer_skill.md` (syllable count); neither one ever replaces the other. **When the user asks for the script MD file, send the main file; send this one only when he asks for the word count file.** The newest file has the highest number. Every update raises it (WC 1.1, WC 1.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -40,6 +40,16 @@ Custom without a name: ask only for the name. The answer holds for the whole vid
 | Profit Logic Tamil | "வணக்கம் மக்களே, இது Profit Logic Tamil" | Profit Logic Tamil |
 | Vishayam Untold | "வணக்கம் மக்களே, இது விஷயம் Untold" | Vishayam Untold |
 | Custom | "வணக்கம் மக்களே, இது <name>" | the name as he typed it |
+
+**Opening question, right after the channel (user rule 2026-12-29), for every mode.** Tap-to-choose question if there is a tool, else as text; no default; skip it if he already said it in this chat:
+
+> **Which opening?**
+>
+> 1. **New opening** — cinematic first minute: 10-second hook, quick first answer, the same story goes straight on
+>
+> 2. **Old opening** — as before: hook until 0:25, then the story starts
+
+**Old opening**: every rule of this file as it stands. **New opening**: B3b replaces the opening rules for the first 1:30; everything after it stays the same. Say the chosen opening in one line above the finished script, so that the video skill knows it.
 
 Below, **WELCOME LINE** means the line of this table. Never use another channel's name in the script or the upload texts. Titles and thumbnails do not need the channel name; use it only where it fits. Say the chosen channel in one line above the finished script.
 
@@ -281,6 +291,10 @@ Look at what the top 3-5 Tamil and English videos or articles on the topic alrea
 
 **Topic question check (before writing):** the topic must fit in **one simple question of at most 8 words** that an ordinary family would ask about something it pays for, uses or sees every week ("1 பவுன் வித்தா ஓனருக்கு லாபம் எவ்வளவு?", "5 வருஷத்துல எந்த வண்டி செலவு கம்மி?"). The same style of video and thumbnail can do very well or very badly; the question matters more than the style. Weak signs: only a few people have the problem, it needs an explanation first, or the answer is already known. If it is weak, sharpen the question on the same topic and build the hook, title and thumbnail on it; tell the user the old and the new question in one line and go on. For a remake (A3) the question that already won stays. Never refuse his topic because of this check.
 
+### B1c. Title and thumbnail before the script (mandatory, both openings, user rule 2026-12-29)
+
+After the research and before the first line, decide the best title and the thumbnail (big idea + 2 or 3 words) with the rules of Section E. They are the PROMISE of the video: the first line of the script pays into it at once, and the big answer keeps it. If the script changes the promise, change title and thumbnail too. He gets them in the check box (Section C, point 4), without extra questions.
+
 ### B1a. Post-Generation Check & Fix Pass (mandatory)
 
 **After drafting the full script, ALWAYS run a complete second-pass audit BEFORE delivering it to the user:**
@@ -471,6 +485,28 @@ Keep the same **Hook (0:00–0:25, ~55–65 words)**, **Story Start + First Usef
   * If the hook is too long, **cut words**. **Do not speed up the voice.**
 
 * **Single Best Hook Only:** Put the single strongest hook directly inside the script. **Do NOT output extra/alternate hook options** after the script.
+
+### B3b. NEW OPENING (only if he picked it; wins over B2c, B3, B3a, A3 and B8 for the first 1:30)
+
+Made because most viewers left in the first 8 to 15 seconds, while those who stayed watched on. The hook is short, the first answer comes early, and the story never starts a second time.
+
+| Time | Words | What the voice does |
+|---|---|---|
+| 0:00-0:03 | about 8 | **The title's promise as a picture**: one short sentence (under 10 words) that says what the thumbnail shows. No question, no "imagine", no greeting |
+| 0:03-0:10 | about 19 | The most shocking true fact about it, with **one number only** |
+| 0:10-0:20 | about 27 | **The first small answer**: what really happened or where the money really went, in one plain line. The bigger "why" stays open |
+| 0:20-1:00 | about 108 | **The same moment goes on**: what people did, saw and missed, step by step, something new about every 10 seconds. The big question opens once, as a statement |
+| 1:00-1:30 | | Only the background the story needs now, 3 or 4 lines, opened by a line that makes it wanted ("இத்தனைக்கும், அது ஒரு சாதாரண ஊர் இல்ல.") |
+| about 1:30 | about 240 before it | (politics: the 3 disclaimer lines,) WELCOME LINE and one short subscribe ask |
+
+* **Start in the middle of the strongest scene of the whole story**, also when it happens late, then stay there. No jump back to an ordinary day, a salary, a price list, a history lesson or a list of what comes in the video before 1:00.
+* **An example person** is introduced in half a line inside the running scene ("உதாரணத்துக்கு அவர் பேரு Saravanan-ன்னு வச்சுக்குவோம்"), never as a new start.
+* **No riddles that make sense only later**, at most 2 numbers in the first 20 seconds, no list.
+* **What the opening tells is not told again later in the same words.** The later scene brings new details.
+* **Every line can be shown** as one picture with movement (who or what, does what, where), because the video changes the shot about every 3 seconds. Mix places and light: not a whole minute in one dark place, unless the story truly has nothing else.
+* **Write 5 different openings for yourself** (a strange picture, a loss, a contradiction, a last moment, a found object), give each 1 to 10 for: fits title and thumbnail, picture in the first second, money or feeling, simple words, wish to know more. Send only the best one inside the script; no alternatives.
+* **Test:** cover everything after 0:10. Does a stranger know what it is about, and does he want the next line? Then read from 0:20 to 1:00: is there any line where the story stops? Rewrite it.
+* The line about "two clear picture ideas in the first 10 seconds" and "tease the 2 strongest points" are for the old opening only.
 
 ### B4. Bridge lines (NO spoken part labels)
 Never say "பகுதி 1", "பகுதி 2", "Part 1" or a section title in the voice-over. It sounds like a lesson and gives viewers a point to leave. Open each new section with one natural **bridge line** that closes the last point and pulls into the next one. Mostly a statement, because questions are few (B2c). Rotate the types and never use the same type twice in a row:
@@ -765,7 +801,7 @@ Deliver **ONLY** these 4 items first so the response stays clean and ready for T
 
 3. **Final Verified Voice-Over Script** in its own clean **copy-text code block ONLY** (**NO downloadable `.txt` file**), with word count and predicted time (words ÷ 2.7 per second). **Single best hook only — NO extra/alternate hook options.**
 
-4. **Short check box (max 8 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), and the **source list for the description** in its own copy block, one name + link per line, only sources really used. **Only if the voice leaves out working steps of a calculation:** a small copy block **SCREEN NUMBERS** (spoken line -> the steps to show), which he gives to the video skill together with the script.
+4. **Short check box (max 10 lines):** the 2 "our view" lines ("Read these once; change them if you don't agree"), the original angle in one line (for remakes: the 3 new things), the **title and the thumbnail** decided in B1c (title, picture idea in one line, the 2 or 3 words), and the **source list for the description** in its own copy block, one name + link per line, only sources really used. **Only if the voice leaves out working steps of a calculation:** a small copy block **SCREEN NUMBERS** (spoken line -> the steps to show), which he gives to the video skill together with the script.
 
 *After delivering these 4 items, ask the question of Section E:* **"Do you need the title, description and thumbnail prompt too? yes / no"** *Then one short line:* *"You can also ask for the **beat sheet**, **fact-check table**, or (for remakes) the **What We Kept / Cut / Fixed** summary. Next step: generate the voice in AI Studio, then give the script and the audio to **`vishayam-long-form-videos`**."* — **Only generate those extras if the user explicitly asks.**
 
@@ -779,12 +815,15 @@ Change only what the user asks, then run the post-generation check & fix pass an
 
 Right after the 4 items of Section C, ask exactly one question: **"Do you need the title, description and thumbnail prompt too? yes / no"**. Yes: send these 3 together, no more questions. No: stop and do not ask again. If he asks for only one of them ("only title", "thumbnail prompt"), send only that one. He can also send any script and / or title of his own and ask for them; read it first and build on it.
 
+**The best title and the thumbnail idea were already decided in B1c**: they are the BEST PICK here; the other titles and prompt 2 are other ideas for the same promise.
+
 The title, the thumbnail and the first description line all promise the **same one thing**: the strongest number, question or surprise of this script, and the script must really answer it.
 
 **1. Title: 3 titles**, each alone in its own copy block, with the label (**BEST PICK**, **Option 2**, **Option 3**) as normal text above the block, then one line on why the best pick wins.
 
    * **95 characters at most**, usually 75 to 90, never filled up only to be longer. One emoji at most, no all-caps shouting.
-   * **2 titles with one `|`:** `<Tamil + English mix> | <English search words>`. Left side: 50 characters at most, search word first, the full curiosity, clear alone because phones cut the rest. Right side: English words people really type, usually ending in "in Tamil", adding a new search word instead of translating the left.
+   * **The famous name or main topic comes first (user rule 2026-12-29)**, as the first word or two, because phones cut the end; then the curiosity. The title gives the topic or place, the thumbnail gives the doubt: never the same words in both.
+   * **2 titles with one `|`:** `<Tamil + English mix> | <English search words>`. Left side: 50 characters at most, the famous name or main topic first, the full curiosity, clear alone because phones cut the rest. Right side: English words people really type, usually ending in "in Tamil", adding a new search word instead of translating the left.
      `Solar Panel போட்டா EB Bill உண்மையா Zero ஆகுமா? | Solar Panel Real Cost in Tamil`
    * **1 title without `|`:** one long Tamil + English mix, main question or number in the first 50 characters, then a second reason to click. For a person's story this is often the best pick.
      `₹25,000 Salary, மாசக் கடைசில வெறும் ₹312! Arvind பண்ண ஒரே Change, எல்லாமே மாறுச்சு!`
@@ -803,45 +842,36 @@ for t in ["title 1", "title 2", "title 3"]:
 
    * **Never put chapters, timestamps or minutes in it**, also no guessed ones and no empty place for them: there is no video or audio yet. `vishayam-long-form-videos` adds the real chapters and the disclaimer text after the video is made. Say this in one line below the block.
 
-**3. Thumbnail prompts:** **2 copy-ready prompts** for ChatGPT or Gemini, each in its own code block in chat (never a file), with **PROMPT 1 (best pick)** and **PROMPT 2** as normal text above the blocks. They are two different ideas for the same promise: another layout, other people, another reaction and other words, not the same picture in other colours. Under each one line: why people click it. This skill makes no image itself. Every prompt is complete by itself: layout, each person (age, clothes, face, body, hands), object, exact text in quotes with "Spell the text exactly like this", background, and the "No ..." line. "Another one" -> a layout and people not used yet in this chat. When he sends the finished picture, say honestly what works and what does not, and give one edit prompt that keeps the good parts. If a word comes out wrong, he can ask for the same picture without text. Never promise views or a click rate.
+**3. Thumbnail prompts:** **2 copy-ready prompts** for ChatGPT or Gemini, each in its own code block in chat (never a file), with **PROMPT 1 (best pick)** and **PROMPT 2** as normal text above the blocks. They are two different big ideas for the same promise: another subject, place and words, not the same picture in other colours. Under each one line: why people click it. This skill makes no image itself. Every prompt is complete by itself: camera, main subject, helper, a person if there is one (age, clothes, face, body, hands), colours and light, exact text in quotes with "Spell the text exactly like this", background, and the "No ..." line. "Another one" -> a subject and place not used yet in this chat. When he sends the finished picture, say honestly what works and what does not, and give one edit prompt that keeps the good parts. If a word comes out wrong, he can ask for the same picture without text. Never promise views or a click rate.
 
-   **THUMBNAIL STYLE (user approved 2026-12-24; learned from the 31 videos of a Tamil business channel, where many of the most watched ones asked one simple money question about something everybody pays for).** The look stays the same in every video; the people, feelings, place, objects, numbers and layout come from THIS script and change every time.
+   **THUMBNAIL STYLE (user rule 2026-12-29; replaces the old two-people, two-text-lines, red-and-teal style, which looked crowded and got about 3% clicks).** One picture, understood in one second on a phone. Everything comes from THIS script, and the look changes with every video.
 
-   **Step 1. Read the script and fill this card for yourself (never skip it):**
-   - WHO pays or loses, and WHO earns or wins? Take the person's age, gender, job and district from the script.
-   - WHAT is the topic object or place that everybody recognises in one second?
-   - The strongest REAL number, and the answer to HIDE.
-   - The FEELING of each person in the script's strongest moment.
-   - The money QUESTION in 2 to 5 words.
+   **Step 1. Fill this card for yourself:**
+   - The PROMISE: the one thing the title asks and the video answers.
+   - The STRANGEST TRUE PICTURE in this story: something people know, in a place or state where it should not be (a train under the sea, a full shop with an empty cash box, ten cows and an empty can).
+   - The DOUBT the viewer should feel, in 2 or 3 words.
 
-   **Step 2. Choose the layout that fits the story:**
-   | Layout | Use it when | Picture |
-   |---|---|---|
-   | 1 Loser and winner | somebody earns from somebody | one person on each side, the topic object big in the centre |
-   | 2 Comparison | A vs B (or A, B, C) | 2 or 3 panels, one person per panel with the thing, a glowing line between them |
-   | 3 Happy owner | how much a business earns | the business fills the picture, one owner counting money |
-   | 4 Trap or metaphor | hidden cost, trick, loan | the topic as one simple picture idea (bait on a hook, a leaking pot of coins, a maze, a tug of war) |
-   | 5 Rise and fall / before and after | a story over time | the same place or person in two times, torn or split in the middle |
+   **Step 2. Build it from at most 3 things: one big subject, one small helper, the words.**
+   * **One big idea**: one main person OR one main object, filling about half of the picture. No second story, no crowd of faces, no price tags, no row of icons.
+   * **A helper only if it makes the idea stronger**: a tiny boat that shows how big the engine is, the cows behind the man with the empty can.
+   * **The picture shows the topic, the words make the doubt.** Never ask for what the picture already shows ("Train எங்க?" over a visible train), and never words that make sense only after the video ("சொல்லாத தேதி").
+   * **2 or 3 words, 1 line**, simple spoken Tamil (a number or one English word everybody uses is fine), huge and thick, one colour that stands out, dark outline, in an empty part of the picture, away from the edges. A person's face, if there is one, is large and has ONE clear feeling from the script.
+   * **Do not give the answer or the whole topic away**: people who feel they already know it scroll past. The place or name stands in the title, not in the picture.
+   * **Strong light and contrast**: the subject is the brightest or clearest thing, the rest is simple. Bright where the story allows it.
+   * **A new look every time**: another place, colour, camera angle, subject and style than the last thumbnails (realistic photo, split view, view from above, extreme close-up, giant object next to a tiny man, before / after in one object). Never one fixed layout or colour pair.
+   * Bottom right corner free (YouTube puts the video length there).
+   * **Honest and safe:** the video must show or answer it. Fictional people only, never a real person's face, no company logo or brand name, no "scam" or "fraud" about a named company, no order to buy or invest, no blood, bodies or cruelty, nobody shown as bad because of religion, caste or region.
 
-   **Step 3. Cast new people every time.** Never fall back on "worried moustache uncle on the left, smiling young man on the right". Take them from the script and vary age (college student to grandmother), gender, body, hair, clothes, job (nurse, auto driver, IT worker, farmer, housewife, tailor, delivery rider, shopkeeper, retired teacher), alone, couple or family. If the chat shows an earlier thumbnail, nobody in the new one may look like the people in it.
-   **Reaction = the script's feeling, with a matching body and hands**, never only "shocked": doubtful (one eyebrow up, arms crossed), cheated (tight jaw, bill crushed in the fist), tired (hand on the forehead, empty purse), calculating (phone calculator, eyes up), secret (finger on the lips), proud (chin up, keys in hand), greedy smile (counting notes), relieved, jealous side look, arguing face to face, begging, laughing. The two people always feel different things. Most of them hold something from the topic.
+   **Step 3. Test it before sending:** say the picture in one short sentence; if it needs an "and" twice, take something out. Think of it 168 px wide: is the subject clear, can the words be read, is the question still open? When he sends the finished picture, really shrink it to 320 and 168 px, look, and say honestly what to keep and what to change.
 
-   **Step 4. The fixed look (this is the channel's own look):**
-   * **Two lines of text**, Tamil + English, 2 to 5 words together, across the full width: line 1 huge white letters with the search word in yellow and a black outline; line 2 the money question in yellow on a bright red box. In layout 2 and 3 the text may stand below or on the free side.
-   * **Dark red against teal blue** in the background (loss side red, gain side teal), strong glow around the people.
-   * **One real number and one hidden "₹?"**: the number big and red on the object somebody holds, the "₹?" on a yellow tag. Only numbers that are in the script.
-   * The topic object very bright, everything else simpler and darker. At most 3 main things. Clear at phone size (about 320 px wide). Bottom right corner free (YouTube puts the video length there).
-   * The text does not repeat the title word for word.
-   * **Honest and safe:** the video must show or answer it. Fictional people only, never a real person's face, no company logo or brand name, no "scam" or "fraud" about a named company, no order to buy or invest, no blood or cruelty, nobody shown as bad because of religion, caste or region.
-
-   **Two examples** (copy the way they are built, never their people, topic, words or numbers):
+   **Two examples** (copy the way they are built, never their topic or words):
 
 ```
-Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realistic digital painting with crisp outlines, very high contrast and saturated colours. LEFT: a fictional middle-class Tamil man in his 40s with glasses and a moustache, plain light green shirt, large, waist up, shocked and confused, one hand open as if asking why, the other hand holding a simple clean electricity bill with one huge red number "₹4,800". CENTRE: a Tamil Nadu house in evening light, a little dark, with huge shiny blue solar panels covering the whole roof, the brightest object in the picture. RIGHT: a different fictional man, a solar shop owner in a dark blue shirt, large, waist up, arms crossed, confident happy smile, looking at the first man. In front of him, a little left of the corner, stacks of ₹500 notes with a bright yellow price tag showing "₹?" in thick black letters. TOP TEXT in two lines across the full width: line 1 "SOLAR போட்டா", SOLAR in yellow and போட்டா in white, huge thick letters with a heavy black outline; line 2 "லாபம் யாருக்கு?" in huge yellow letters inside a bright red box. Spell the text exactly like this. BACKGROUND: strong dark red on the left, strong teal blue on the right, bright glow around both people. Faces and text must be clear at a very small size. Keep the bottom right corner free. No other text, no logos, no brand names, no watermark, no real person's face.
+Create a 16:9 YouTube thumbnail, realistic cinematic photo style, extremely clear at a very small phone size. MAIN SUBJECT, large in the centre: a big open steel cash box on a petrol station counter, seen from slightly above, completely empty except for one single coin in the corner, bright light falling into it. HELPER, small and slightly blurred behind it: a long line of cars and bikes waiting at the petrol pumps in bright daylight, so the station is clearly full. COLOURS: warm sunlight outside, cool dark steel inside the box, strong contrast. TEXT: in the free area at the top, one line, huge extra-thick yellow Tamil letters with a heavy black outline: "காசு எங்க?" Spell it exactly like this, with a clear gap from the edges, not covering the box. RULES: only 3 things in the picture: box, line of vehicles, text. Keep the bottom right corner empty. No other text, no price tags, no logos, no brand names, no watermark, no real person's face.
 ```
 
 ```
-Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realistic digital painting with crisp outlines, very high contrast and saturated colours. TWO PANELS split by a glowing yellow lightning line. LEFT PANEL, dark red: a fictional young Tamil woman, an IT worker with a ponytail, yellow kurti and an ID card without text, large, waist up, tired, one hand on her forehead, the other hand holding a rent receipt with one huge red number "₹15,000", a small apartment door behind her. RIGHT PANEL, teal blue: a fictional Tamil auto driver in his 50s, grey hair, khaki shirt, large, waist up, proud but unsure, chin up, one eyebrow raised, holding up a big shining house key with a bright yellow tag showing "₹?" in thick black letters, a newly built small house behind him. TOP TEXT in two lines across the full width: line 1 "வாடகை VS சொந்த வீடு" in huge thick white letters, VS in yellow, heavy black outline; line 2 "யாருக்கு நஷ்டம்?" in huge yellow letters inside a bright red box. Spell the text exactly like this. Strong glow around both people. Faces and text must be clear at a very small size. Keep the bottom right corner free. No other text, no logos, no brand names, no watermark, no real person's face.
+Create a 16:9 YouTube thumbnail, realistic cinematic photo style, extremely clear at a very small phone size. MAIN SUBJECT, filling the right half: an old city bus standing deep in a green jungle, a huge tree growing out through its roof, sunbeams falling on its front. HELPER, tiny in front of it: one fictional Tamil boy seen from behind, looking up at the bus, which shows how big it is. COLOURS: fresh bright green, faded red bus, golden light. TEXT: upper left, one line, huge extra-thick white Tamil letters with a heavy black outline: "ஏன் விட்டாங்க?" Spell it exactly like this, with a clear gap from the edges. RULES: only 3 things in the picture: bus, boy, text. Keep the bottom right corner empty. No other text, no logos, no brand names, no watermark, no real person's face.
 ```
 
 ## Checklist
@@ -853,6 +883,10 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 * All data researched with current month/year; **B1a post-generation check & fix pass completed** (all numbers, math, and rules verified and fixed directly inside the final script).
 
 * **Hypothetical characters clearly labeled** (*"உதாரணத்துக்கு Priya-ன்னு வச்சுக்குவோம்..."* / *"for example, imagine Priya"*) unless it is a verified, sourced true story.
+
+* **New opening picked:** B3b table met (promise line, one number by 0:10, first small answer by 0:20, same scene until 1:00, welcome about 1:30), 5 openings written and scored, only the best sent. **Old opening picked:** the next points.
+
+* **Title and thumbnail decided before the script (B1c)** and shown in the check box; the first line pays into them.
 
 * **0:00 to 0:25 hook only (~55–65 words):** tease only the 2 strongest points; zero greeting or subscribe ask; **strongest 0:00–0:10 hook** with immediate shock/contrast + high-stakes pocket hit/twist; **single best hook only inside the script (no extra hook options)**.
 
@@ -916,6 +950,6 @@ Create a 16:9 YouTube thumbnail, bold Indian business-story style, semi-realisti
 
 * **Safety and boredom check (B11d)** done line by line.
 
-* **Title, description, thumbnail prompt (Section E):** sent only after "yes" or when asked; titles counted with code (95 at most); **no chapters or times in the description**; 2 thumbnail prompts with different layouts, people and reactions taken from this script, one real number and one hidden "₹?", nothing the script does not answer.
+* **Title, description, thumbnail prompt (Section E):** sent only after "yes" or when asked; titles counted with code (95 at most); **no chapters or times in the description**; 2 thumbnail prompts, each with one big idea and 2 or 3 words, taken from this script, nothing the script does not answer; name or main topic first in the title; title and thumbnail do not repeat each other.
 
 * **Streamlined Output (Section C):** Delivered **ONLY** (1) Voice & Presenter Recommendation (`Puck` + **`M3`** default + 3 Male / 3 Female alternatives + verdict), (2) Natural TTS Style Prompt, (3) Final Verified Script in **copy-text format ONLY (no downloadable `.txt` file)**, and (4) the short check box ("our view", original angle, source list). Then the one yes / no question of Section E. Extras (beat sheet, fact-check table, remake summary) held back until requested. Paired video skill referenced as **`vishayam-long-form-videos`**.
