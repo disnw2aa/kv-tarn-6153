@@ -4,6 +4,7 @@ SECTION=first | rest | full says which part of the video this plan is, so only t
 HOST_ON / HOST_OFF in the plan data (first lines of scenes) decide a scene by hand."""
 import os
 MODE = os.environ.get('HOSTTIME', 'old'); SECTION = os.environ.get('SECTION', 'full')
+CINE = os.environ.get('OPENING_STYLE', 'old') == 'new'       # the first minute is the cinematic opening without him, so this plan has no "first minute"
 MAX_RUN, MAX_SECS = 3, 15.0                 # never more than 3 full-screen scenes or 15 s without him
 EDGE, MID = .30, .60                        # share without him: first / last minute, middle
 # share of each kind's own time that goes full screen (story: pictures 15 of 40, 2D 30 of 35, infographics 10 of 25; money: 12/30, 25/30, 18/40)
@@ -13,7 +14,7 @@ SPLIT = SPLIT['money' if os.environ.get('PROFILE') == 'money' else 'story']
 
 def zones(total):
     z = 60.0 if SECTION != 'full' else min(60.0, total / 6)
-    a = z if SECTION in ('first', 'full') else 0.0; b = total - z if SECTION in ('rest', 'full') else total
+    a = z if SECTION in ('first', 'full') and not CINE else 0.0; b = total - z if SECTION in ('rest', 'full') else total
     return [(n, lo, hi, s) for n, lo, hi, s in (('first minute', 0.0, min(a, total), EDGE), ('middle', a, b, MID), ('last minute', max(a, b), total, EDGE)) if hi - lo > .5]
 
 

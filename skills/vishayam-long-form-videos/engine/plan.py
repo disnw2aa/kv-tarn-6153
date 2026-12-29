@@ -13,7 +13,8 @@ import designs as DS
 # Picture placement chosen by the user in the first message: 'old' (L1/L2/L3 as before) or 'new' (full-bleed, behind-presenter and
 # two-pictures-at-once layouts with a built-in variety scheduler, see placement.py). Set by the environment variable PLACEMENT.
 PLACEMENT = os.environ.get('PLACEMENT', 'old')
-HOOK_CLIP = os.environ.get('HOOK_CLIP', '0') == '1'   # an AI hook clip is used for the opening (so the first 10 s need not be duo pictures)
+CINE = os.environ.get('OPENING_STYLE', 'old') == 'new'   # new opening: tools/cine.py made the first minute, this plan starts after it
+HOOK_CLIP = CINE or os.environ.get('HOOK_CLIP', '0') == '1'   # an AI hook clip is used for the opening (so the first 10 s need not be duo pictures)
 
 D = json.load(open('/home/claude/sx/lines.json'))
 PART_CARDS = os.environ.get('PART_CARDS', '0') == '1'   # old 'PART n' title cards; off (user rule 2026-12-23), a CH line is a normal scene
@@ -296,7 +297,7 @@ def build():
         words = ' '.join(str(w) for w in HD.get(li, ('', ''))[:2]).upper(); last = g['t1'] > TOT - 12 and HT.SECTION != 'first'
         k = None if g['card'] else ('info' if nm.startswith(('wb_', 'map_', 'obj_')) or kind not in TWO_D | {'clip3d'} else '2d') if kind else 'pic' if g['tiles'] else None
         HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, best_full=nm.startswith('obj_'), force=li in HOST_OFF, keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
-                          or (g['t0'] < 10 and HT.SECTION != 'rest') or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
+                          or (g['t0'] < 10 and HT.SECTION != 'rest' and not CINE) or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
     if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
     wear = _OF.plan(OUTFIT, [(c, LN[c]['t0']) for c in CH], [(h['t0'], h['t1']) for h in HOSTS if h['n'] not in SOLO], TOT)
     # 4. build scene specs

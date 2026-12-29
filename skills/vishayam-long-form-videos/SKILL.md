@@ -15,6 +15,7 @@ Each rule is written once. This file is the flow and the main rules; read the de
 | `references/VISUALS.md` | before the scene plan (infographics, boards, diagrams, 2D, maps, lakh / crore) |
 | `references/scene_plan_example.md` | while writing the plan data |
 | `references/picture_prompt_template.txt` | while writing picture prompts |
+| `references/CINEMATIC_OPENING.md` | if he picked the New opening: before the prompts, and before making it |
 | `references/VISUAL_CHECK.md` | before EVERY render |
 | `references/MUSIC.md` | if the user wants music |
 | `references/CHARACTERS.md` | for poses and mouth details, or to add or fix a character |
@@ -36,26 +37,28 @@ The public repo `disnw2aa/kv-tarn-6153` holds `characters/`, `music/`, `infograp
 ## FIRST REPLY (every new video, before any other work)
 **A. The presenter is always M3 (user rule 2026-12-26).** Never ask which character and do not show the character picture. Another one (H1, M2, F1 or a new one) only when he says so himself, and only for that video; the next video is M3 again. If he asks which characters there are, send the picture whose path `python tools/get_characters.py --picker` prints.
 
-**B. Ask these 6 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name: it has no default, so ask it again.
+**B. Ask these 7 questions in ONE AskUserQuestion call** (one per page, tap to choose; the tool adds the "type your own" box itself, so no "Other" option). Skip any he already answered in this chat. Never send them as a text list; if the tool is missing, ask one at a time with numbered choices. Wait for the answers before planning, timing or sending prompts; an unanswered one takes the default, except the channel name and the opening: they have no default, so ask them again.
 1. **Presenter on screen: old or new?** "Old: he is in the scenes as before" / "New: about 45% with him, 55% full screen without him". [default: old]
 2. **Which channel is this video for?** "Profit Logic Tamil" / "Vishayam Untold" / "Custom (type the name)". If he taps Custom without a name, ask only for the name. Never guess it, not from the last video or the script. [no default]
 3. **AI video clip (6 to 10 s) for the opening?** No / Yes. [default: no]
 4. **Background music?** Yes / No. [default: yes]
 5. **2D animation type?** "High 2D (detailed, takes more time)" / "Basic 2D (simple, faster)". [default: High 2D]
 6. **Words on screen?** "New: Tamil + English mix" / "Old: all English". [default: old]
+7. **Which opening?** "New opening: cinematic first minute" / "Old opening: as before". [no default: ask again. If the script chat already says which opening the script was written for, take that one and do not ask]
 
 **C.** Then one short message, not a question: "Please send the full voiceover audio and the full script text, and the pictures for the first 2 minutes if you already have them."
 
 What the answers mean:
 - **Presenter** (not asked) -> `CHAR=M3`, or the one he named. A new character -> follow NEW CHARACTER BUILD in `references/CHARACTERS.md`.
 - **Presenter on screen** -> `HOSTTIME=old|new`, see PRESENTER TIME.
+- **Opening** -> `OPENING_STYLE=new|old`, see OPENING. With New, question 3 (AI clip) does not count: the new opening makes its own first shot.
 - **Channel** -> see CHANNEL NAME. **Clip** -> see OPENING. **Music** -> see MUSIC. **2D type** -> see 2D TYPE. **Words on screen** -> `TEXT=mix|english`, see WORDS ON SCREEN. Each answer holds for the whole video.
 - **Never asked**: the character (see A), sample frames or direct video (always direct video; sample frames only if he asks: then about 6 to 8 numbered stills per minute as contact sheets, fix, resend only the changed ones, render after his OK), picture placement (always `PLACEMENT=old`; `new` only if he asks).
 
 ## THE JOB, STEP BY STEP
 **Setup once per container**: `bash tools/setup_all.sh`. Work in a project folder: copy `engine/` into it, run `python tools/get_characters.py <project>/engine`, then `python engine/setup.py` (it links the folders by itself) and copy `full.wav` into the engine folder. After ANY change to `engine/*.py` run `cd engine && python qa_panels.py ../samples/qa_smoke_plan.py` (must say 0 problems). Number formatting and text fitting live in `engine/fmt.py`; painters never format numbers themselves.
 
-1. **Audio**: join to `full.wav` (24 kHz mono): `ffmpeg -i in.wav -af adelay=100:all=1 -ar 24000 -ac 1 full.wav`. `adelay=100` is **0.1 s of silence before the first word**. Add it once, at the very start of the whole video, before timing; never at the start of the second section, later files or chapters, never twice (check). The voice itself is not changed. Script to `script.txt`, one line per spoken sentence.
+1. **Audio**: join to `full.wav` (24 kHz mono): `ffmpeg -i in.wav -af adelay=100:all=1 -ar 24000 -ac 1 full.wav`. `adelay=100` is **0.1 s of silence before the first word**. Add it once, at the very start of the whole video, before timing; never at the start of the second section, later files or chapters, never twice (check). The voice itself is not changed (New opening: only the pauses of the first minute get shorter, `tools/tighten.py`). Script to `script.txt`, one line per spoken sentence.
 2. **Time the first 2 minutes** (see TIMING), send that section's picture prompts right away with SendUserMessage, then time the full audio in the same turn (`engine/lines.json`) so the rest is ready.
 3. **Scene plan**: read the script scene by scene and fill the data block of `engine/plan.py`: `HD` (heading, sub heading, mood per line), `CH` (lines where the topic changes) and `PT` (a short title for each), `INFO` (infographics, 2D, maps), `WID` (gap widgets), `PARTNER`, `CAM` (rare camera effects), `TM` (pictures per line), `ROUND`. Keep `MUSIC = {}`. Send the user a short plan with the list of 2D scenes, one line each; for story people scenes: line, who, does what, object, feeling.
 4. **Pictures**: when the sheets arrive, cut each cell into `tiles2/a01_master.png`, `b01_master.png` ... (`engine/cut_sets.py` for 5x2 sheets, white gutters for others), then upscale every one: `python tools/upscale.py tiles2/a01_master.png tiles2/a01_master.png ...` (about 3 s each). Fill `TM`.
@@ -70,7 +73,7 @@ What the answers mean:
 
 ## FIRST 2 MINUTES, THEN THE REST (user rule)
 A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
-1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00. Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
+1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00 (New opening: the cinematic minute + the normal part up to there, joined as `references/CINEMATIC_OPENING.md` says). Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
 2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
 3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
 4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending --channel "Name"` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
@@ -89,7 +92,11 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 - Never use any picture or icon that shows a watermark.
 - **Comment ask only once, near the end.** If the script repeats it, cut the repeats from the audio and keep the one before the last subscribe line.
 
-## OPENING (first 15 seconds)
+## OPENING (question 7, user rule 2026-12-29)
+**New opening** (`OPENING_STYLE=new`): the first minute is made of moving pictures by `tools/cine.py`, without the presenter, everything in it chosen from THIS script. Read `references/CINEMATIC_OPENING.md` and follow it. The rest of the video is made as always; put `OPENING_STYLE=new` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, so the engine does not add the old opening.
+**Old opening** (`OPENING_STYLE=old`): exactly the rules below, never changed or removed.
+
+### Old opening (first 15 seconds)
 The first line must stop a scroller: the headline number or question, motion and one sound hit. No background music in the first 10 seconds.
 - **AI clip = yes**: send ONE copy-ready prompt (fill `references/hook_clip_prompt_template.txt` from the first line: one visual idea, no text, logos or real faces) and wait. Then `python tools/prep_hook_clip.py hook.mp4 engine/clips/hook 10`, `INFO = {0: ('clip3d', 'L3', dict(name='hook'))}`, and `HOOK_CLIP=1` on every `plan.py` and render command. The clip's own sound is dropped; add a `rise` + `hit` on the beat. The heading and big ₹ number are drawn by the engine, never inside the clip. For videos over 8 minutes you may offer ONE more clip at the mid-video dip.
 - **AI clip = no**: the first 10 s are pictures only (no infographic or 2D scene), done by `engine/opening.py`: **0-3 s** two pictures with the presenter in the middle, **3-6 s** one big picture left and presenter right, **6-10 s** one full-screen picture with a big presenter left and heading right. Set `OPENING = ['a01','a02','a03','a04']` (strongest first) or leave it empty for the first 4 of `TM`; the first sheet's prompt starts with these 4.
@@ -127,6 +134,7 @@ A guide: shift it to fit the script (numbers -> infographics, places -> maps, st
 
 ## PRESENTER TIME (question 1, user rule 2026-12-26)
 **Old** (`HOSTTIME=old`): nothing changes, he is in the scenes as before. **New** (`HOSTTIME=new`): over the full video he is on screen about 45% of the time and 55% is full screen without him; the voice goes on. Put `HOSTTIME` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, and in new also `SECTION=first` (first 2 minutes), `rest` (section 2) or `full` (made in one go), so that only the real first and last minute count as such.
+- **New opening**: he is not in the first minute at all; he comes in with the welcome. The numbers below then hold for the video after the opening (the code knows it from `OPENING_STYLE=new`).
 - With him: first minute 70%, middle 40%, last minute 70%. The first 2 minutes alone therefore show him about 55%.
 - With him / without him, in % of the video. Story: pictures 25 / 15, 2D 5 / 30, infographics and maps 15 / 10. Money: pictures 18 / 12, 2D 5 / 25, infographics and maps 22 / 18. The kinds move a little with the script; the 45 / 55 total and the first / middle / last minute matter more.
 - `engine/hosttime.py` picks the scenes. He always stays for the hook, welcome, subscribe, a big twist (`CAM` shake or punch), the comment question and the ending. Never more than 3 full-screen scenes or 15 s without him. Correct single scenes with `HOST_ON` / `HOST_OFF` in the plan (first line of the scene); the closing lesson or a big reveal with him goes into `HOST_ON`.
@@ -149,7 +157,7 @@ A guide: shift it to fit the script (numbers -> infographics, places -> maps, st
 - **Effects are rare**: a shake on shocking lines, a slow push-in on key lines, one punch-in on the biggest twist. Sounds: soft pops, ticks, hits, chimes, rises (`samples/sfx_mix.py`), a whoosh on about one in five scene changes, a chime on map pins. No loud neon grid.
 
 ## PICTURE PROMPTS
-**All prompts (pictures, characters, clips, thumbnail) go out as copy-ready text in chat, never as a file**: each complete prompt in its own code block, in order, with a one-line label above it ("SHEET 1 - wide, 10 pictures"). Full text every time: no summaries, placeholders, "same as before" or explanations inside the block.
+**All prompts (pictures, characters, clips, thumbnail) go out as copy-ready text in chat, never as a file**: each complete prompt in its own code block, in order, with a one-line label above it ("SHEET 1 - wide, 10 pictures"). Full text every time: no summaries, placeholders, "same as before" or explanations inside the block. The New opening has its own prompts (`references/CINEMATIC_OPENING.md`); the count below is then for the part after it.
 1. **Count from the time**: `python tools/picture_count.py --seconds 130 [--profile money] [--hook]` = section seconds x picture share (0.40 story, 0.30 money) / 5, rounded up, split into sheets. First 2 minutes: about 10 (story) or 8 (money). The other 11 minutes: about 53 (story) or 40 (money). Once the plan exists, count the lines that really show pictures instead. Add 1 or 2 only for a closing lesson or twist.
 2. **Tell him the total first**: "First section: 2.1 min, 10 pictures (1 sheet)". Sheets hold up to 10 wide pictures (2 columns x 5 rows); 11 to 16 = one wide sheet plus one square sheet (3 x 2); more = extra sheets of up to 10. A sheet is its exact count, not padded, with a simple grid.
 3. **Write them** from `references/picture_prompt_template.txt`: one image on pure white, clear white gaps, no text, logos, borders or real people's faces, cinematic semi-illustrated painterly style with neon accents, then a numbered list matching the script beats in time order, with symbolic pictures for money, failure, success and the closing lesson. Ask for exactly 16:9 pictures, not thin strips. Normal full pictures only: nothing about circles. Low resolution is fine; upscale instead of asking again.
@@ -178,7 +186,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 - "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
 
 ## DISCLAIMER CARD (every video)
-A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences. It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
+A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences (**New opening: just before the welcome line, at about 1:30**: `finish.py --at` the start of that line, in place of `--lines`). It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
 - It is added by `tools/finish.py` (see FINISH), which picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only. Chapters after it move 2 s later.
 - It says: education purpose only, no company / brand / person targeted, Copyright Act, 1957 (India) Section 52 (fair dealing), trademarks belong to their owners. Do not add US law. Put the same text in the description.
 - It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
@@ -195,4 +203,5 @@ A 2 s card with its own sound **at about 45 s**, after the hook and story start,
 
 ## AFTER THE FULL VIDEO
 Ask exactly one question: **"Do you want the rest now (3 titles with the best pick marked, 1 thumbnail + 2 prompts, description, tags, pinned comment)? yes / no"**. Yes -> send all of it in one go from `references/UPLOAD_PACK.md`. No -> stop. Shorts cuts only if he asks.
+**Title and thumbnail come first (user rule 2026-12-29)**: they are decided before the script is written (script writer) and the first shot of the New opening shows the thumbnail's scene. If the script came without them, decide both before the picture prompts and show them to him in 2 lines.
 **Thumbnail alone**: "generate thumbnail" -> only the image (after the video); "thumbnail prompt" -> only the 2 prompts, also from a script and title without any video. Rules in `references/UPLOAD_PACK.md`, point 2.

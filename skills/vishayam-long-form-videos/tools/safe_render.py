@@ -4,7 +4,7 @@
 Renders plan.py in chunks, checks every chunk, retries a failed one, joins only when all are good.
 Run the same command again after a stop or failure: good chunks are reused, the rest are rendered.
 A chunk is reused only if code, pictures, clips, timings and settings are unchanged since it was made.
-Set CHAR / PLACEMENT / HOOK_CLIP / HOSTTIME / SECTION in the environment as for plan.py.
+Set CHAR / PLACEMENT / HOOK_CLIP / HOSTTIME / SECTION / OPENING_STYLE in the environment as for plan.py.
 Estimate: python safe_render.py --estimate SECONDS   minutes for that much video, from the speed of the last render in this project
 (saved in ../render_speed.json), or 1.5 min per video minute before anything was measured.
 Long renders: setsid nohup python safe_render.py ... > render.log 2>&1 &   then wait for OUT.done or OUT.failed
@@ -14,7 +14,7 @@ import argparse, fcntl, hashlib, json, math, os, shutil, subprocess, sys, time
 FPS = 24
 SKIP_DIRS = {'__pycache__', 'qa_out', 'seg', 'node_modules'}
 SKIP_EXT = ('.mp4', '.log', '.done', '.failed', '.pyc', '.part', '.lock')
-ENV_KEYS = ('CHAR', 'PLACEMENT', 'HOOK_CLIP', 'M3_WAV', 'PROFILE', 'HOSTTIME', 'SECTION')
+ENV_KEYS = ('CHAR', 'PLACEMENT', 'HOOK_CLIP', 'M3_WAV', 'PROFILE', 'HOSTTIME', 'SECTION', 'OPENING_STYLE')
 
 
 def fingerprint(roots, files, skip):

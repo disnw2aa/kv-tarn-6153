@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 3.2, 2026-12-29: new question "Which opening?": New = cinematic first minute made from the script (`tools/cine.py`, `tools/tighten.py`, `references/CINEMATIC_OPENING.md`), Old = exactly as before; thumbnails now have one big idea and 2-3 words, titles start with the famous name or main topic (the old thumbnail style and title order are gone); title and thumbnail are decided before the script.
 - 3, 2026-12-27: new question "Words on screen?": new = Tamil + English mix with Tamil fonts (`TEXT=mix`, `kit2d/mix.js`, `tools/mixtext.py`, `engine/tamil.ttf`), old = all English, exactly as before.
 - 2.9, 2026-12-27: basic infographics removed; 23 advanced designs in one file (`kit2d/infographics.js`, `tools/infographic.py`); the script line decides, else a fresh design; same design at most 2 times and never back to back, also for 2D scenes (`engine/designs.py`); whiteboards only where needed, at most 30%; fresh designs and scenes are saved to the collections on GitHub (`tools/collection.py`).
 - 2.8, 2026-12-26: M3 is the presenter of every video, the character question and picture are gone; another character only when he names it.
