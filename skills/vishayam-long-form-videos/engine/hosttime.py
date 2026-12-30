@@ -38,9 +38,21 @@ def zones(total):
     return [(n, lo, hi, s) for n, lo, hi, s in (('first minute', 0.0, min(a, total), EDGE), ('middle', a, b, MID), ('last minute', max(a, b), total, EDGE)) if hi - lo > .5]
 
 
+SOFT = 10.0                                  # New opening: this many seconds after it stay full screen without him, then he is there (user rule 2026-12-30)
+
+
+def soft(items):
+    """New opening: the scenes of the first about 10 s after it, without him. The scene after them always shows him (first_with)"""
+    return {i['n'] for i in items if CINE and SECTION != 'rest' and i['t0'] < SOFT - 2 and not i.get('keep')}
+
+
+def first_with(items):
+    s = soft(items); return next((i['n'] for i in items if s and i['n'] not in s and not i.get('force')), None)
+
+
 def choose(items, total):
     """items: dict(n, t0, t1, kind 'pic'|'2d'|'info'|None, keep=True when he must stay, force=True when he must go) -> set of n without him"""
-    out = {i['n'] for i in items if i.get('force')}
+    out = {i['n'] for i in items if i.get('force')} | soft(items); first = first_with(items)
     def run_ok(n):
         idx = next(k for k, i in enumerate(items) if i['n'] == n); on = lambda k: 0 <= k < len(items) and (k == idx or items[k]['n'] in out)
         a = b = idx
@@ -53,7 +65,7 @@ def choose(items, total):
         here = [i for i in items if lo <= (i['t0'] + i['t1']) / 2 < hi]; want = share * (hi - lo)
         while True:
             left = want - sum(d(i) for i in here if i['n'] in out)
-            c = [i for i in here if i['n'] not in out and i['kind'] and not i.get('keep') and d(i) >= 2.5 and d(i) / 2 <= left and run_ok(i['n'])]
+            c = [i for i in here if i['n'] not in out and i['kind'] and i['n'] != first and not i.get('keep') and d(i) >= 2.5 and d(i) / 2 <= left and run_ok(i['n'])]
             if not c: break
             def score(i):
                 k = i['kind']; used = sum(d(j) for j in items if j['n'] in out and j['kind'] == k); goal = max(.1, SPLIT[k] * all_t[k])
@@ -73,8 +85,13 @@ def report(items, out, total):
         t = sum(d(i) for i in items if i['kind'] == k); o = sum(d(i) for i in items if i['kind'] == k and i['n'] in out)
         L.append('  %s: with him %.0f%%, full screen %.0f%% of the video' % (name, (t - o) / total * 100, o / total * 100))
     if abs(off / total * 100 - want) > 7: L.append('WARNING: presenter time is off the plan. Too much of him: more 2D scenes and infographics as own scenes, or HOST_OFF. Too little: HOST_ON')
+    sf = soft(items)
+    if sf:
+        e = max(i['t1'] for i in items if i['n'] in sf); L.append('  after the new opening: %.0f s without him, then he is there (plan about %.0f s)' % (e, SOFT))
+        if not 6 <= e <= 15: L.append('WARNING: he must come in about 10 s after the new opening: make the first scenes shorter or longer')
     run = secs = 0
     for i in items:
+        if i['n'] in sf: continue
         if i['n'] in out: run += 1; secs += d(i)
         else: run = secs = 0
         if (run > MAX_RUN or secs > MAX_SECS + .1) and not (run == 1 and i.get('cine')): L.append('WARNING: too long without him around %.0f s (max %d scenes / %.0f s)' % (i['t0'], MAX_RUN, MAX_SECS)); run = secs = 0

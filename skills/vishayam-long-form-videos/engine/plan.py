@@ -305,6 +305,7 @@ def build():
         HOSTS.append(dict(n=g['n'], t0=g['t0'], t1=g['t1'], kind=k, best_full=nm.startswith('obj_'), cine=bool(g.get('cine')), force=li in HOST_OFF or bool(g.get('cine')), keep=li in HOST_ON or li in WID or nm.startswith(('k_sub', 'hook')) or last
                           or (g['t0'] < 10 and HT.SECTION != 'rest' and not CINE) or 'WELCOME' in words or 'COMMENT' in words or bool({'shake', 'punch'} & set(CAM.get(li) or ()))))
     SOLO.update(h['n'] for h in HOSTS if h['cine'])                 # never with him, also in HOSTTIME=old
+    SOLO.update(HT.soft(HOSTS))                                     # about 10 s after the new opening, also in HOSTTIME=old
     if HT.MODE == 'new': SOLO.update(HT.choose(HOSTS, TOT))
     wear = _OF.plan(OUTFIT, [(c, LN[c]['t0']) for c in CH], [(h['t0'], h['t1']) for h in HOSTS if h['n'] not in SOLO], TOT)
     # 4. build scene specs

@@ -87,7 +87,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 
 **One card for every channel (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
 - Render, always with the picked name: `CHANNEL="Name" python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Without a name the tool stops. English, Tamil and long two-line names fit by themselves. Look at a still of both.
-- Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (usually around 1:30); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
+- Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (around 1:30, with the New opening 1:30 to 1:50); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
 - Sounds: `python tools/subscribe_sfx.py sub.wav WELCOME_START END:END_START`, mixed at 20 to 30% of the voice.
 - The same name goes on the ending (`--channel "Name"` in `tools/finish.py`) and is the only channel name used in the title, description, tags, pinned comment and thumbnail. No other channel name appears anywhere in that video.
 - Never use any picture or icon that shows a watermark.
@@ -136,7 +136,7 @@ These shares are for the normal part: the video without the opening and without 
 
 ## PRESENTER TIME (question 1, user rule 2026-12-26)
 **Old** (`HOSTTIME=old`): nothing changes, he is in the scenes as before. **New** (`HOSTTIME=new`): over the full video he is on screen about 45% of the time and 55% is full screen without him; the voice goes on. Put `HOSTTIME` in front of EVERY `plan.py`, `check2.py`, `story2d_render.py` and render command, and in new also `SECTION=first` (first 2 minutes), `rest` (section 2) or `full` (made in one go), so that only the real first and last minute count as such.
-- **New opening**: he is not in the first minute at all; he comes in with the welcome. The numbers below then hold for the video after the opening (the code knows it from `OPENING_STYLE=new`).
+- **New opening**: he is not in the cinematic part and the about 10 s after it; from about 0:55 he is there and goes on with the story, without a greeting (user rule 2026-12-30). The greeting comes with the welcome line. The numbers below then hold for the video after the opening (the code knows it from `OPENING_STYLE=new`).
 - With him: first minute 70%, middle 40%, last minute 70%. The first 2 minutes alone therefore show him about 55%.
 - With him / without him, in % of the video. Story: pictures 25 / 15, 2D 5 / 30, infographics and maps 15 / 10. Money: pictures 18 / 12, 2D 5 / 25, infographics and maps 22 / 18. The kinds move a little with the script; the 45 / 55 total and the first / middle / last minute matter more.
 - `engine/hosttime.py` picks the scenes. He always stays for the hook, welcome, subscribe, a big twist (`CAM` shake or punch), the comment question and the ending. Never more than 3 full-screen scenes or 15 s without him. Correct single scenes with `HOST_ON` / `HOST_OFF` in the plan (first line of the scene); the closing lesson or a big reveal with him goes into `HOST_ON`.
@@ -188,7 +188,7 @@ Use CTC forced alignment of the script against the audio: `python tools/ctc_alig
 - "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
 
 ## DISCLAIMER CARD (every video)
-A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences (**New opening: just before the welcome line, at about 1:30**: `finish.py --at` the start of that line, in place of `--lines`). It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
+A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences (**New opening: just before the welcome line, which the script has between 1:30 and 1:50**: `finish.py --at` the start of that line, in place of `--lines`). It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
 - It is added by `tools/finish.py` (see FINISH), which picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only. Chapters after it move 2 s later.
 - It says: education purpose only, no company / brand / person targeted, Copyright Act, 1957 (India) Section 52 (fair dealing), trademarks belong to their owners. Do not add US law. Put the same text in the description.
 - It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
