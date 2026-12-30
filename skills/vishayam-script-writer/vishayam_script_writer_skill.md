@@ -5,7 +5,7 @@ description: Writes 11-15 minute spoken-Tamil explainer scripts for his channels
 
 # Vishayam Script Writer
 
-**File version: 3.2 (29-12-2026), the main file: length by syllable count.** The word count file `vishayam_script_writer_skill_word_count.md` stands next to it on GitHub with its own WC numbers; neither one replaces the other. **Every update goes into both files, each in its own length way (user rule 2026-12-24).** When the user asks for the script MD file, send this one; send the word count file only when he asks for it. The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
+**File version: 3.3 (30-12-2026), the main file: length by syllable count.** The word count file `vishayam_script_writer_skill_word_count.md` stands next to it on GitHub with its own WC numbers; neither one replaces the other. **Every update goes into both files, each in its own length way (user rule 2026-12-24).** When the user asks for the script MD file, send this one; send the word count file only when he asks for it. The newest file has the highest number. Every update raises it (2.1, 2.2 ...) and never removes a feature the user did not ask to remove: compare the old and the new file line by line before sending.
 
 **This skill writes the script. After the script, and only if the user says yes, it also gives the title, the description and 2 thumbnail prompts (Section E).** It makes no video, no images and no voice.
 
@@ -49,7 +49,7 @@ Custom without a name: ask only for the name. The answer holds for the whole vid
 >
 > 2. **Old opening** — as before: hook until 0:25, then the story starts
 
-**Old opening**: every rule of this file as it stands. **New opening**: B3b replaces the opening rules for the first 1:30; everything after it stays the same. Say the chosen opening in one line above the finished script, so that the video skill knows it.
+**Old opening**: every rule of this file as it stands. **New opening**: B3b replaces the opening rules up to and with the welcome (between 1:30 and 1:50); everything after it stays the same. Say the chosen opening in one line above the finished script, so that the video skill knows it.
 
 Below, **WELCOME LINE** means the line of this table. Never use another channel's name in the script or the upload texts. Titles and thumbnails do not need the channel name; use it only where it fits. Say the chosen channel in one line above the finished script.
 
@@ -336,7 +336,7 @@ done = 0
 for l in lines:
     for m in (10, 20, 25, 60):               # 0:10, 0:20 and 1:00 are for the new opening, 0:25 for the old one
         if done / RATE <= m < (done + count(l)) / RATE: print(f'at {mmss(m)} the voice says:', l)
-    if 'வணக்கம் மக்களே' in l and done / RATE > 10: print('welcome line at', mmss(done / RATE))
+    if 'வணக்கம் மக்களே' in l and done / RATE > 10: print('welcome line at', mmss(done / RATE), '(new opening: must be 1:30 to 1:50; old opening: around 1:30)')
     done += count(l)
 ```
 
@@ -519,7 +519,7 @@ Keep the same **Hook (0:00–0:25, ~50–55 words)**, **Story Start + First Usef
 
 * **Single Best Hook Only:** Put the single strongest hook directly inside the script. **Do NOT output extra/alternate hook options** after the script.
 
-### B3b. NEW OPENING (only if he picked it; wins over B2c, B3, B3a, A3 and B8 for the first 1:30)
+### B3b. NEW OPENING (only if he picked it; wins over B2c, B3, B3a, A3 and B8 up to the welcome)
 
 Made because most viewers left in the first 8 to 15 seconds, while those who stayed watched on. The hook is short, the first answer comes early, and the story never starts a second time.
 
@@ -529,10 +529,17 @@ Made because most viewers left in the first 8 to 15 seconds, while those who sta
 | 0:03-0:10 | about 42 | The most shocking true fact about it, with **one number only** |
 | 0:10-0:20 | about 60 | **The first small answer**: what really happened or where the money really went, in one plain line. The bigger "why" stays open |
 | 0:20-1:00 | about 240 | **The same moment goes on**: what people did, saw and missed, step by step, something new about every 10 seconds. The big question opens once, as a statement |
-| 1:00-1:30 | | Only the background the story needs now, 3 or 4 lines, opened by a line that makes it wanted ("இத்தனைக்கும், அது ஒரு சாதாரண ஊர் இல்ல.") |
-| about 1:30 | about 520 before it | (politics: the 3 disclaimer lines,) WELCOME LINE and one short subscribe ask |
+| 1:00 to the welcome | | Only the background the story needs now, a few lines, opened by a line that makes it wanted ("இத்தனைக்கும், அது ஒரு சாதாரண ஊர் இல்ல."). It ends one small point and leaves one question open |
+| **anywhere from 1:30 to 1:50** | 520 to 600 before it | (politics: the 3 disclaimer lines,) WELCOME LINE and one short subscribe ask |
 
 * **Start in the middle of the strongest scene of the whole story**, also when it happens late, then stay there. No jump back to an ordinary day, a salary, a price list, a history lesson or a list of what comes in the video before 1:00.
+* **Place of the welcome block (user rule 2026-12-30): the story decides, anywhere from 1:30 to 1:50.** Look at all sentence ends in these 20 seconds and take the best one:
+  1. One small point has just ended there. Never inside a sentence, a calculation, a list or an emotional moment.
+  2. The line before it leaves **one question open** as a statement ("பஸ் full-ஆ போகுது, ஆனா owner கையில காசு இல்ல."). Never "we will see after this".
+  3. The block is short: welcome line + one subscribe sentence, 10 to 12 seconds, so with the 2 s disclaimer card 12 to 15 (the 3 political lines come on top).
+  4. The first line after it **goes on with that same open question**, same person, place or number. No "சரி, இப்போ விஷயத்துக்கு வருவோம்", no new start, no summary.
+  Test: read the script without the block. The line before and the line after must fit together as if nothing had been there. If no place passes, change the lines around it, not the time range.
+* **From about 0:55 the presenter is on the screen**, but the voice does not change: no greeting and no "நான்" before the welcome line, the story just goes on.
 * **An example person** is introduced in half a line inside the running scene ("உதாரணத்துக்கு அவர் பேரு Saravanan-ன்னு வச்சுக்குவோம்"), never as a new start.
 * **No riddles that make sense only later**, at most 2 numbers in the first 20 seconds, no list.
 * **What the opening tells is not told again later in the same words.** The later scene brings new details.
@@ -558,7 +565,7 @@ These are examples of the style. Write fresh lines that fit each video; do not c
 
 * In **New Viral Way**, make this single end-of-video comment ask a **specific binary/tribal choice or numbered poll** (for example: *"நீங்க Petrol, EV, இல்ல CNG — எதுல வர்றீங்க?"*, *"நீங்க counter-ல popcorn வாங்குற team-ஆ இல்ல வெளியவே சாப்பிட்டுட்டு போற team-ஆ?"*).
 
-* **Subscribe is asked twice only:** once in the welcome (around 1:30), and once at the very end.
+* **Subscribe is asked twice only:** once in the welcome (around 1:30; new opening: 1:30 to 1:50), and once at the very end.
 
 * **Final Closing CTA (End Only):** After the single comment question and moral, close with **one quick, warm ask to like, subscribe, and share the video if they found it useful** (plus "நன்றி").
 
@@ -917,7 +924,7 @@ Create a 16:9 YouTube thumbnail, realistic cinematic photo style, extremely clea
 
 * **Hypothetical characters clearly labeled** (*"உதாரணத்துக்கு Priya-ன்னு வச்சுக்குவோம்..."* / *"for example, imagine Priya"*) unless it is a verified, sourced true story.
 
-* **New opening picked:** B3b table met (promise line, one number by 0:10, first small answer by 0:20, same scene until 1:00, welcome about 1:30), 5 openings written and scored, only the best sent. **Old opening picked:** the next points.
+* **New opening picked:** B3b table met (promise line, one number by 0:10, first small answer by 0:20, same scene until 1:00, welcome block between 1:30 and 1:50 at the end of a small point, the lines before and after it fit together without it), 5 openings written and scored, only the best sent. **Old opening picked:** the next points.
 
 * **Title and thumbnail decided before the script (B1c)** and shown in the check box; the first line pays into them.
 
@@ -959,7 +966,7 @@ Create a 16:9 YouTube thumbnail, realistic cinematic photo style, extremely clea
 
 * Light ending: the first scene closes, bonus, single comment question, moral, and one tight **like, subscribe, and share if useful** ask (**NO next-video tease**).
 
-* **Syllables counted with code (B2a):** about 4,000–4,600 at natural speed, hook about 140 by 0:25, welcome at about 1:30; predicted time reported; **timing list read first and its last fixes followed (B2b)**.
+* **Syllables counted with code (B2a):** about 4,000–4,600 at natural speed, hook about 140 by 0:25, welcome at about 1:30 (new opening: 1:30 to 1:50); predicted time reported; **timing list read first and its last fixes followed (B2b)**.
 
 * Word count 1,450–1,950, no sentence over 25 words, one sentence per line.
 
