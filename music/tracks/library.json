@@ -148,7 +148,8 @@
  "videos": [
   "dairy",
   "dhanushkodi#1",
-  "dhanushkodi#2"
+  "dhanushkodi#2",
+  "pinnani_vehicles#1"
  ],
  "used": {
   "dairy": [
@@ -169,6 +170,9 @@
    "epic_inspiring_festival_of_light.mp3",
    "big_reveal_the_curtain_rises.mp3",
    "sad_emotional_rain_on_the_window.mp3"
+  ],
+  "pinnani_vehicles#1": [
+   "calm_explain_morning_in_the_village.mp3"
   ]
  },
  "retired": [
