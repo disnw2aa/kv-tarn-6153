@@ -760,5 +760,17 @@
   "seconds": 5.05,
   "kit": "people",
   "added": "2026-12-28"
+ },
+ "date_decides": {
+  "use": "one date decides how much stays in hand: cows and money on a balance",
+  "seconds": 6.0,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "pass_shed": {
+  "use": "every day after work he rides past the same cow shed",
+  "seconds": 4.6,
+  "kit": "people",
+  "added": "2026-12-31"
  }
 }

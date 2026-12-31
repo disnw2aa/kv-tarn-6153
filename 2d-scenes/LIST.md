@@ -1,4 +1,4 @@
-# 2D scenes (127)
+# 2D scenes (129)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -130,3 +130,5 @@ One file per scene.
 | leave_calm | leave when warned even if the sky is calm | 5.0 | 2026-12-28 |
 | vote_two_sides | comment question with two choices | 11.4 | 2026-12-28 |
 | like_share | like and share with the elders | 5.05 | 2026-12-28 |
+| date_decides | one date decides how much stays in hand: cows and money on a balance | 6.0 | 2026-12-31 |
+| pass_shed | every day after work he rides past the same cow shed | 4.6 | 2026-12-31 |
