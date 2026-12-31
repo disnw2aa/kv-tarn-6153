@@ -149,7 +149,8 @@
   "dairy",
   "dhanushkodi#1",
   "dhanushkodi#2",
-  "pinnani_vehicles#1"
+  "pinnani_vehicles#1",
+  "pinnani_vehicles#2"
  ],
  "used": {
   "dairy": [
@@ -173,6 +174,14 @@
   ],
   "pinnani_vehicles#1": [
    "calm_explain_morning_in_the_village.mp3"
+  ],
+  "pinnani_vehicles#2": [
+   "sad_emotional_empty_chair.mp3",
+   "opening_punchy_lights_on.mp3",
+   "big_reveal_the_truth.mp3",
+   "calm_explain_now_it_makes_sense.mp3",
+   "tense_danger_something_is_wrong.mp3",
+   "epic_inspiring_we_rise.mp3"
   ]
  },
  "retired": [
