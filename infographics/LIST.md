@@ -1,4 +1,4 @@
-# Infographic designs (44)
+# Infographic designs (53)
 All in one file: `infographics.js`. Data and an example of each: `infographics.json`.
 
 | Design | Use it for | Added |
@@ -47,3 +47,12 @@ All in one file: `infographics.js`. Data and an example of each: `infographics.j
 | samecrack | most of a group fail for one same reason | 2026-12-31 |
 | waittree | waiting many years for one thing | 2026-12-31 |
 | slotfull | a fixed limit is full and one more is refused | 2026-12-31 |
+| odometer | a big number of things sold rolls up on a car meter | 2026-12-31 |
+| dashboard80 | three features light up one after another inside an old car | 2026-12-31 |
+| tugpower | two bikes of different power pull one rope | 2026-12-31 |
+| linestop | a factory line stops, fewer were made than a round number | 2026-12-31 |
+| fuelleak | part of the fuel flies out unburnt: a cut open engine | 2026-12-31 |
+| litreroad | how far one litre goes, the bottle gets empty | 2026-12-31 |
+| citylamps | many cities switch off one after another | 2026-12-31 |
+| emptyhalls | a factory that can make much more than it sells | 2026-12-31 |
+| bikebowl | three things fall, one to one cause and two to another | 2026-12-31 |

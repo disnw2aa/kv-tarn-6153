@@ -1561,5 +1561,147 @@
    "example": true
   },
   "added": "2026-12-31"
+ },
+ "odometer": {
+  "use": "a big number of things sold rolls up on a car meter",
+  "data": "digits (Indian commas), label, w = label width, night, two = two cards",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "odometer",
+   "digits": "12,50,000",
+   "label": "SOLD",
+   "w": 600,
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "dashboard80": {
+  "use": "three features light up one after another inside an old car",
+  "data": "end = closing words; the three labels are in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "dashboard80",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "end": "LIKE IN A FILM!",
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "tugpower": {
+  "use": "two bikes of different power pull one rope",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "tugpower",
+   "items": [
+    1,
+    2
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "linestop": {
+  "use": "a factory line stops, fewer were made than a round number",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "linestop",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "fuelleak": {
+  "use": "part of the fuel flies out unburnt: a cut open engine",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "fuelleak",
+   "items": [
+    1,
+    2,
+    3
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "litreroad": {
+  "use": "how far one litre goes, the bottle gets empty",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "litreroad",
+   "items": [
+    1,
+    2
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "citylamps": {
+  "use": "many cities switch off one after another",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "citylamps",
+   "items": [
+    1,
+    2
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "emptyhalls": {
+  "use": "a factory that can make much more than it sells",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "emptyhalls",
+   "items": [
+    1,
+    2
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "bikebowl": {
+  "use": "three things fall, one to one cause and two to another",
+  "data": "no data, words in the code",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "bikebowl",
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "example": true
+  },
+  "added": "2026-12-31"
  }
 }

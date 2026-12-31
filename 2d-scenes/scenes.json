@@ -808,5 +808,191 @@
   "seconds": 3.3,
   "kit": "people",
   "added": "2026-12-31"
+ },
+ "key_pocket": {
+  "use": "the key goes into the pocket in front of the money",
+  "seconds": 4.78,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "barrier": {
+  "use": "a check gate with a smoke meter stops the bike",
+  "seconds": 5.68,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "four_cars": {
+  "use": "four patients with old hearts wait for a doctor who never comes",
+  "seconds": 8.18,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "chair_alto": {
+  "use": "the king's chair is taken by his own younger brother",
+  "seconds": 4.24,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "rule_press": {
+  "use": "a press that comes lower in two steps and hits all",
+  "seconds": 11.18,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "quiet_bike": {
+  "use": "the sound waves of a bike get flat and its friends leave",
+  "seconds": 9.44,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "vote_box": {
+  "use": "four old heroes stand for an election",
+  "seconds": 11.78,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "grandpa_car": {
+  "use": "the car itself is a grandfather with a stick",
+  "seconds": 5.14,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "next_line": {
+  "use": "vehicles stand in a line before a dark gate",
+  "seconds": 4.86,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "new_heart": {
+  "use": "Time itself stands at the door and refuses the shirt",
+  "seconds": 6.88,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "one_shop": {
+  "use": "a bazaar street where only one shop is open",
+  "seconds": 8.06,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "phone_rumor": {
+  "use": "a rumour card flies in circles like a merry go round",
+  "seconds": 8.28,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "upside_down": {
+  "use": "a wheel with shirt and heart turns upside down",
+  "seconds": 4.54,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "tightrope": {
+  "use": "a rope walker with a car on his head",
+  "seconds": 3.46,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "old_guest": {
+  "use": "a gate closes on one shore and a garland waits on the other",
+  "seconds": 4.7,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "three_walls": {
+  "use": "a crowned bike squeezed between two walls",
+  "seconds": 10.32,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "name_tug": {
+  "use": "two sides pull one name like a rope",
+  "seconds": 13.98,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "costume_car": {
+  "use": "an old car sits in a film make-up room and gets a new face",
+  "seconds": 9.32,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "cloth_over": {
+  "use": "he covers the old scooter with a cloth like a sleeping child",
+  "seconds": 3.84,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "empty_class": {
+  "use": "a winner step in an empty class room",
+  "seconds": 4.0,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "three_ends": {
+  "use": "three theatre windows with three different ends",
+  "seconds": 7.68,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "house_split": {
+  "use": "the house itself tears into two halves",
+  "seconds": 4.26,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "bro_falls": {
+  "use": "a big proud bike faints at the pump",
+  "seconds": 3.5,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "heartbeat_sound": {
+  "use": "the sound of the bike is drawn as its heart beat",
+  "seconds": 6.4,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "account_broken": {
+  "use": "a bike bursts through the black board",
+  "seconds": 9.8,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "hook_pull": {
+  "use": "the car that pushes all others off the stage is pulled by a hook itself",
+  "seconds": 4.74,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "name_leaves": {
+  "use": "the name board itself gets legs and leaves with a bag",
+  "seconds": 5.5,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "old_heart": {
+  "use": "a car that opens its shirt and shows an old heart",
+  "seconds": 6.78,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "chetak_wakes": {
+  "use": "a scooter in a hospital bed wakes up with a new heart",
+  "seconds": 4.82,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "smoke_money": {
+  "use": "the smoke of the bike turns into rupee notes",
+  "seconds": 7.14,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "old_runner": {
+  "use": "a race track where one car slowly stops",
+  "seconds": 5.44,
+  "kit": "people",
+  "added": "2026-12-31"
  }
 }
