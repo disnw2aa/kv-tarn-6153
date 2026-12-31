@@ -1,0 +1,28 @@
+// kit: people
+const HERO=make(MAN,{shirt:'#7fa9dd',pants:'#3b4358',hair:'#17110f'});
+const fade=(a,fn)=>{if(a<=.02)return;c.save();c.globalAlpha*=cl(a);fn();c.restore()};
+const at=(x,y,k,fn,r=0)=>{if(k<=.02)return;c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);fn();c.restore()};
+const plate=(x,y,k,s,col='#ffd34a',z=84,f='rgba(16,12,36,.94)')=>{if(k<=.02)return;at(x,y,k,()=>{c.font=`${z}px Ta,An`;const w=c.measureText(s).width*1.06+90;rr(-w/2,-z*.86,w,z*1.72,24,f,col,7);T(s,0,z*.05,z,col)})};
+const wheel=(x,y,r,a)=>{el(x,y,r,r,'#1b1d27');el(x,y,r*.62,r*.62,'#d9dee8');el(x,y,r*.5,r*.5,'#8f98ad');for(let i=0;i<5;i++)ln([[x,y],[x+cos(a+i*1.257)*r*.5,y+sin(a+i*1.257)*r*.5]],'#e9edf5',r*.09);el(x,y,r*.15,r*.15,'#3a3f52')};
+const cross=(x,y,k,s=1)=>at(x,y,k*s,()=>{ln([[-90,-90],[90,90]],'#fff',52);ln([[90,-90],[-90,90]],'#fff',52);ln([[-90,-90],[90,90]],'#e5243b',34);ln([[90,-90],[-90,90]],'#e5243b',34)});
+// old metal scooter, feet of the wheels at y, looks right when d=1
+function scooter(x,y,s,d=1,o={}){const b=o.col||'#2f8f5b',a=o.roll||0;c.save();c.translate(x,y);c.scale(s*d,s);if(o.rot)c.rotate(o.rot);if(!o.noshadow)el(0,5,170,13,'rgba(20,8,30,.3)');wheel(-104,-40,40,a);wheel(122,-40,40,a);
+ ln([[122,-40],[96,-150],[74,-236]],'#c8cfdc',13);rr(-60,-62,150,20,8,dk(b,.25));c.fillStyle=lg(-190,-170,-20,-40,lt(b,.32),b,dk(b,.28));c.beginPath();c.moveTo(-190,-70);c.bezierCurveTo(-196,-150,-130,-168,-60,-162);c.bezierCurveTo(-26,-158,-20,-110,-24,-52);c.lineTo(-54,-46);c.bezierCurveTo(-64,-96,-142,-98,-156,-44);c.lineTo(-184,-48);c.closePath();c.fill();
+ el(-104,-112,44,20,lt(b,.2));rr(-176,-190,168,30,14,'#241a1c');rr(-170,-190,70,12,6,'#4a3636');c.fillStyle=lg(60,-230,130,-60,lt(b,.38),b,dk(b,.2));c.beginPath();c.moveTo(52,-226);c.bezierCurveTo(96,-226,112,-150,120,-92);c.lineTo(84,-52);c.lineTo(56,-52);c.bezierCurveTo(70,-120,62,-180,44,-214);c.closePath();c.fill();
+ c.fillStyle=b;c.beginPath();c.moveTo(70,-66);c.bezierCurveTo(82,-112,154,-114,172,-54);c.lineTo(156,-48);c.bezierCurveTo(144,-86,100,-86,90,-46);c.closePath();c.fill();
+ rr(46,-254,52,34,12,b);el(100,-240,20,20,'#c8cfdc');el(104,-240,15,15,o.lamp?'#fff6c0':'#eef6ff');ln([[72,-250],[40,-268],[22,-262]],'#c8cfdc',9);ln([[24,-262],[4,-256]],'#20222c',13);ln([[70,-252],[62,-300]],'#c8cfdc',6);el(60,-310,20,14,'#dfe6f0');if(o.fn)o.fn();c.restore()}
+// rounded old sedan, side view, wheels stand on y
+function sedan(x,y,s,d=1,o={}){const b=o.col||'#f4f1e8',a=o.roll||0;c.save();c.translate(x,y);c.scale(s*d,s);el(0,6,330,16,'rgba(20,8,30,.3)');c.fillStyle=lg(0,-240,0,-40,lt(b,.4),b,dk(b,.22));c.beginPath();c.moveTo(-300,-60);c.bezierCurveTo(-312,-130,-250,-150,-176,-150);c.bezierCurveTo(-150,-226,-90,-246,0,-246);c.bezierCurveTo(70,-246,104,-206,130,-156);c.bezierCurveTo(220,-156,292,-140,302,-96);c.lineTo(304,-58);c.closePath();c.fill();
+ poly([[-146,-154],[-122,-206],[-30,-222],[-30,-154]],'#4c6b80');c.fillStyle='#4c6b80';c.beginPath();c.moveTo(-14,-222);c.quadraticCurveTo(70,-226,100,-156);c.lineTo(-14,-154);c.fill();ln([[-22,-226],[-22,-60]],dk(b,.35),4);ln([[-296,-108],[296,-108]],dk(b,.2),5);rr(-60,-134,26,7,3,'#c8cfdc');rr(30,-134,26,7,3,'#c8cfdc');rr(-322,-76,60,16,8,'#c8cfdc');rr(262,-76,60,16,8,'#c8cfdc');el(292,-112,15,18,'#fff3c4');el(-300,-108,9,14,'#d8323f');for(const q of[-182,186]){c.fillStyle=dk(b,.55);c.beginPath();c.arc(q,-52,62,PI,0);c.fill();wheel(q,-48,50,a)}c.restore()}
+const LINE={say:"an example person, a mechanic, is introduced in his shed",who:'the mechanic the mechanic and a small customer boy',does:'rolls out from behind the bike, stands up and wipes his hands, greets',object:'spanner and a bike on the stand',feels:'calm to happy',
+ ideas:['he pops up from behind the bike with a spanner like a hero entry','his name is painted letter by letter on the shed','a tool box opens and the shed unfolds from it'],beats:[[.5,'only a spanner is seen working'],[1.3,'he stands up'],[2.0,'name board lights up']]};
+const DUR=3.3,SFX=[[.3,900,.08,.03,20],[.6,900,.08,.03,20],[1.4,600,.3,.03,9]];const KID=make(BOY,{shirt:'#f0a22e'});
+window.draw=t=>{const k=.3,cam={x:key(t,[[0,1010],[1.1,1010],[2,970]]),y:key(t,[[0,-10],[1.2,-14],[2.1,-24]]),z:key(t,[[0,1.12],[1.1,1.1],[2.1,1.04]])},up_=P(t,1.05,1.5);
+ sky(k,cam,t);layer(cam,.35,()=>far(k));layer(cam,1,()=>{palm(130,GY-10,1.05,t,k);house(1560,460,300,'#8fb0d8',k,{door:180,win:[330]});ground(k);
+  // shed
+  rr(420,GY-470,1040,480,4,'#5b4636');for(let i=0;i<13;i++)ln([[430+i*80,GY-466],[430+i*80,GY]],'rgba(20,10,6,.35)',5);poly([[360,GY-460],[1520,GY-460],[1460,GY-570],[420,GY-570]],'#8f98ad');for(let i=0;i<17;i++)ln([[374+i*70,GY-462],[430+i*63,GY-568]],'rgba(255,255,255,.22)',6);
+  for(let i=0;i<7;i++){const x=500+i*62;ln([[x,GY-400],[x,GY-330]],'#cfd6e6',11);el(x,GY-404,14,14,'#cfd6e6');el(x,GY-406,6,8,'#5b4636')}for(const[x,r]of[[1370,56],[1420,40]]){el(x,GY-350,r,r,'#1b1d27');el(x,GY-350,r*.55,r*.55,'#5b4636')}
+  rr(440,GY-650,620,104,16,'#1f4f9a','#ffd34a',8);T('BIKE SHED',750,GY-596,64,'#ffffff','center',0,560);
+  const w=sin(t*16)*(1-up_);person(HERO,1230,GY+18+lerp(150,0,up_),1.5,-1,{t,look:.7,e:emo(t,[[0,'calm'],[1.3,'happy'],[2.0,'joy']]),noshadow:up_<1,hl:[lerp(84,104,up_),lerp(-6+w*16,key(t,[[1.5,40],[2.0,-64]]),up_),1],hold:an=>{c.save();c.rotate(-an+w*.5);ln([[0,0],[4,-66]],'#dfe5f2',13);el(5,-76,19,17,'#dfe5f2');el(8,-84,9,10,'#8f98ad');c.restore()}});
+  bike(1010,GY+46,1.5,t,{roll:t*3,col:'#c22338'});rr(1370,GY+10,150,74,8,'#d8323f');rr(1416,GY-12,58,24,8,null,'#8a1626',8);
+  person(KID,640,GY+58,1.5,1,{t:t+1,look:.6,gy:-.4,e:EMO.happy,hl:[40,-46+sin(t*9)*10,P(t,1.7,2)]})});grade(k,.35);plate(270,985,pop(t,.3),'EXAMPLE','#7dffb5',52)};

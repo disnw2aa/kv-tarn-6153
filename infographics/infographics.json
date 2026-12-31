@@ -1519,5 +1519,47 @@
    "example": true
   },
   "added": "2026-12-28"
+ },
+ "samecrack": {
+  "use": "most of a group fail for one same reason",
+  "data": "count, bad, label",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "samecrack",
+   "bad": 7,
+   "label": "SAME MISTAKE",
+   "count": 10,
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "waittree": {
+  "use": "waiting many years for one thing",
+  "data": "years, slip, label",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "waittree",
+   "years": 10,
+   "slip": "BOOKING",
+   "label": "YEARS WAITING",
+   "example": true
+  },
+  "added": "2026-12-31"
+ },
+ "slotfull": {
+  "use": "a fixed limit is full and one more is refused",
+  "data": "slots, title, label",
+  "heading": "",
+  "sub": "",
+  "example": {
+   "type": "slotfull",
+   "slots": 8,
+   "title": "LICENCE",
+   "label": "NO MORE THAN THIS",
+   "example": true
+  },
+  "added": "2026-12-31"
  }
 }

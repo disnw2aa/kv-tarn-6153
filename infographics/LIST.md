@@ -1,4 +1,4 @@
-# Infographic designs (41)
+# Infographic designs (44)
 All in one file: `infographics.js`. Data and an example of each: `infographics.json`.
 
 | Design | Use it for | Added |
@@ -44,3 +44,6 @@ All in one file: `infographics.js`. Data and an example of each: `infographics.j
 | grassfield | how much land is needed for a number of cows | 2026-12-27 |
 | tworupee | a price where almost everything is cost and two rupees are left | 2026-12-27 |
 | wheelyears | how many years something ran, from a start year to an end year | 2026-12-28 |
+| samecrack | most of a group fail for one same reason | 2026-12-31 |
+| waittree | waiting many years for one thing | 2026-12-31 |
+| slotfull | a fixed limit is full and one more is refused | 2026-12-31 |

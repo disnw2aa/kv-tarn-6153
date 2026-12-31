@@ -772,5 +772,41 @@
   "seconds": 4.6,
   "kit": "people",
   "added": "2026-12-31"
+ },
+ "badge_sold": {
+  "use": "neither the machine nor the car is sold, only the name",
+  "seconds": 4.45,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "calendar_eyes": {
+  "use": "the real problem was hiding inside a wait of many years",
+  "seconds": 5.3,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "dial_owner": {
+  "use": "the owner does not decide how many are made, an office does",
+  "seconds": 4.75,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "cuffed_scooter": {
+  "use": "more was made than allowed and the maker dares them to stop him",
+  "seconds": 6.75,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "resell_jump": {
+  "use": "people sell a thing again at a higher price on the same day",
+  "seconds": 4.2,
+  "kit": "people",
+  "added": "2026-12-31"
+ },
+ "mechanic_shed": {
+  "use": "an example person, a mechanic, is introduced in his shed",
+  "seconds": 3.3,
+  "kit": "people",
+  "added": "2026-12-31"
  }
 }

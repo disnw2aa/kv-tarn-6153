@@ -1,4 +1,4 @@
-# 2D scenes (129)
+# 2D scenes (135)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -132,3 +132,9 @@ One file per scene.
 | like_share | like and share with the elders | 5.05 | 2026-12-28 |
 | date_decides | one date decides how much stays in hand: cows and money on a balance | 6.0 | 2026-12-31 |
 | pass_shed | every day after work he rides past the same cow shed | 4.6 | 2026-12-31 |
+| badge_sold | neither the machine nor the car is sold, only the name | 4.45 | 2026-12-31 |
+| calendar_eyes | the real problem was hiding inside a wait of many years | 5.3 | 2026-12-31 |
+| dial_owner | the owner does not decide how many are made, an office does | 4.75 | 2026-12-31 |
+| cuffed_scooter | more was made than allowed and the maker dares them to stop him | 6.75 | 2026-12-31 |
+| resell_jump | people sell a thing again at a higher price on the same day | 4.2 | 2026-12-31 |
+| mechanic_shed | an example person, a mechanic, is introduced in his shed | 3.3 | 2026-12-31 |
