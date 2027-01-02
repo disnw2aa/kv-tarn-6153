@@ -994,5 +994,47 @@
   "seconds": 5.44,
   "kit": "people",
   "added": "2026-12-31"
+ },
+ "old_sign_falls": {
+  "use": "she holds a decision, it falls and another one takes its place",
+  "seconds": 3.99,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "one_name": {
+  "use": "many different vehicles all come from one old name",
+  "seconds": 5.53,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "clock_back": {
+  "use": "going back in time to an old year",
+  "seconds": 3.52,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "name_shrinks": {
+  "use": "a very long name is shortened to three letters",
+  "seconds": 4.22,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "long_plate": {
+  "use": "a joke: the name is longer than the scooter",
+  "seconds": 5.87,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "three_jobs": {
+  "use": "he leaves three jobs one after another and goes to his town",
+  "seconds": 4.47,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "advice_crowd": {
+  "use": "relatives come from everywhere to give advice",
+  "seconds": 3.66,
+  "kit": "people",
+  "added": "2027-01-02"
  }
 }
