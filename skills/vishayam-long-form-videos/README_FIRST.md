@@ -4,6 +4,7 @@
 3. The presenter pictures, the background music, the old versions and the full record of updates (`old-versions/version-records.csv`) are in the GitHub repo `disnw2aa/kv-tarn-6153`. `VERSION` = the number of this version.
 
 ## Latest changes (from 1.2 on, the record sheet on GitHub has them all)
+- 3.7, 2027-01-02: welcome, subscribe and the disclaimer card come only between 2:30 and 2:40 (both openings); the card is 1.5 s (was 2 s); section 1 has none of them.
 - 3.5, 2026-12-30: New opening: the presenter is there about 10 s after the cinematic part (about 0:55) and goes on with the story; disclaimer, welcome and subscribe between 1:30 and 1:50, where the script has them.
 - 3.4, 2026-12-29: cinematic scenes later in the video: the script decides where and how many (story about 8 to 12%, business story 4 to 8%, calculation 0 to 5%); the opening never counts in the % (`references/CINEMATIC_SCENES.md`, `CINE_SC` in `engine/plan.py`, `cine.py frames`).
 - 3.3, 2026-12-29: the New opening is 40 to 45 s with 13 to 14 pictures (up to 60 s only when the story needs it); the story still goes on without background until about 1:00.

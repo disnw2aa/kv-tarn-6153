@@ -67,14 +67,14 @@ What the answers mean:
 6. **Sound**: `python sfx.py` -> `final_audio.wav` (voice + effects); add the board, 2D and subscribe sounds; then music if wanted.
 7. **Render** with `tools/safe_render.py` (see RENDER).
 8. **Look at the result**: about 30 stills across a full section (about 10 for a small fix), the joins between chunks, and a 16-frame strip of the presenter's face while speaking. Fix and re-render what fails.
-9. **Finish** with `tools/finish.py`: disclaimer, volume and (full video only) the ending in one go. Then deliver.
+9. **Finish** with `tools/finish.py`: volume, and for the full video the disclaimer and the ending, in one go. Then deliver.
 10. **Deliver**: one line on what it is, the estimated and the real minutes, the real scene mix and 2D share, the cinematic scenes (number and % after the opening), with / without the presenter (new), how many infographics and 2D scenes are fresh, how many came from the collection and that the fresh ones are saved on GitHub, what was checked and fixed, and plainly anything approximate (timing, soft pictures; mouth sync follows loudness, not phonemes) or any rule missed. Remind him about the AI-content label and picture rights. After the full video ask the one upload-pack question.
 
 **Never update this skill by yourself (user rule 2026-12-24).** You may suggest improvements and fixes at any time; first show the update plan, then change the skill only after he says "update". When the user asks only to update the skill or asks a question, do only that: no rendering. Never reuse or ask for secret keys pasted in chat. Before saying an asset is missing, search the skill folder and the GitHub copy.
 
 ## FIRST 2 MINUTES, THEN THE REST (user rule)
 A video over 2 minutes is made in exactly two sections. 2 minutes or less is made in one go.
-1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00 (New opening: the cinematic start + the normal part up to there, joined as `references/CINEMATIC_OPENING.md` says). Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, with the disclaimer card and without the 15 s ending.
+1. **Section 1 = the first 2 minutes**, cut at the sentence end nearest 2:00 (New opening: the cinematic start + the normal part up to there, joined as `references/CINEMATIC_OPENING.md` says). Tell him the exact time ("First section: 0:00-2:04"). Prompts, pictures, build, then send it as a finished video, without disclaimer card, welcome and subscribe (they come at 2:30 to 2:40, so in section 2) and without the 15 s ending.
 2. **Wait for his OK.** Fix section 1 first and carry the same fix into the rest.
 3. **Section 2 = ALL the rest in one go**: one set of prompts (all sheets together, numbered), one plan, one build, no approval stop in the middle. Copy `engine` to `engine2`, write a lines json rebased to the section start and a trimmed audio, keep section 1 untouched.
 4. **Join**: keep the clean render of section 1 (before `finish.py`). Join clean section 1 + section 2 without re-encoding (`-c:v copy`), mux the full audio, then run `finish.py --ending --channel "Name"` once on the joined file. No sentence, scene or music block may cross the join. Count 2D share, 2D repeats, round frames and music over the whole video.
@@ -87,7 +87,7 @@ A video over 2 minutes is made in exactly two sections. 2 minutes or less is mad
 
 **One card for every channel (user rule 2026-12-23)**: a hanging signboard with only the channel name; the name appears letter by letter and a small drawn hand taps Subscribe and the bell. No logo, channel picture, phone page, subscriber count or YouTube logo, ever.
 - Render, always with the picked name: `CHANNEL="Name" python tools/clip_render.py kit2d/subscribe.html subscribe 6 engine/clips/k_subscribe` (welcome) and `... subscribeEnd 5.5 engine/clips/k_subscribe_end` (near the end). Without a name the tool stops. English, Tamil and long two-line names fit by themselves. Look at a still of both.
-- Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **They land on the welcome / subscribe line and the last subscribe line, wherever the script has them** (around 1:30, with the New opening 1:30 to 1:50); never assume a fixed time or move the line. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
+- Plan them as `clip3d` with names `k_subscribe` and `k_subscribe_end`. **The welcome / subscribe line comes only between 2:30 and 2:40 of the finished video, never earlier (user rule 2027-01-02, both openings)**; `k_subscribe_end` stays on the last subscribe line near the end. Look at its time right after the timing step: if the voice has the line at another time, tell him in one line and ask whether to move that part of the voice to the best sentence end between 2:30 and 2:40 or to leave it; never move it without his answer. The scene heading does not repeat the channel name (for example "WELCOME!" with "NEW HERE?").
 - Sounds: `python tools/subscribe_sfx.py sub.wav WELCOME_START END:END_START`, mixed at 20 to 30% of the voice.
 - The same name goes on the ending (`--channel "Name"` in `tools/finish.py`) and is the only channel name used in the title, description, tags, pinned comment and thumbnail. No other channel name appears anywhere in that video.
 - Never use any picture or icon that shows a watermark.
@@ -188,13 +188,13 @@ Use `python tools/align_words.py full.wav script.txt align.json`: TinyASR is the
 - "No" = no background music at all. The 15 s ending always keeps its own music and is not counted.
 
 ## DISCLAIMER CARD (every video)
-A 2 s card with its own sound **at about 45 s**, after the hook and story start, between two sentences (**New opening: just before the welcome line, which the script has between 1:30 and 1:50**: `finish.py --at` the start of that line, in place of `--lines`). It does not follow the subscribe line; if the subscribe card is on screen at that moment, it goes just before it.
-- It is added by `tools/finish.py` (see FINISH), which picks the sentence start nearest 45 s (`--at T` by hand; T is a sentence start). Once only. Chapters after it move 2 s later.
+A **1.5 s** card with its own sound, **just before the welcome line, between 2:30 and 2:40 (user rule 2027-01-02, both openings)**: the card starts at 2:30 at the earliest, the welcome line by 2:40. Never at 45 s or in the first 2 minutes any more.
+- It is added by `tools/finish.py` (see FINISH), which finds the welcome line in the lines json and warns when it is outside 2:30 to 2:40 (`--at T` = start of the welcome line by hand, always with the New opening, because its lines json starts after the opening). Once only, in the full video; section 1 is finished with `--no-disclaimer`. Chapters after it move 1.5 s later.
 - It says: education purpose only, no company / brand / person targeted, Copyright Act, 1957 (India) Section 52 (fair dealing), trademarks belong to their owners. Do not add US law. Put the same text in the description.
 - It does not by itself stop a complaint: say only facts with proof, avoid "scam" or "fraud" about a named company, label estimates and examples. To change the text: `tools/make_disclaimer.py`, then check a still.
 
 ## FINISH (the last step, one compression)
-`python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending --channel "Name"` (section 1: without `--ending` and `--channel`). It adds the disclaimer card, the ending and the same volume for every video (-14 LUFS; the balance of voice, music and effects stays) in ONE pass. Always start from the clean render, never from a finished file. Run long ones in the background.
+`python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending --channel "Name"` (New opening: `--at T` in place of `--lines`; section 1: only `--no-disclaimer`). It adds the disclaimer card, the ending and the same volume for every video (-14 LUFS; the balance of voice, music and effects stays) in ONE pass. Always start from the clean render, never from a finished file. Run long ones in the background.
 - **Ending (every full video)**: 15 s of "Thanks for watching" with its own music bars, no voice, also without background music. Never redesign it (`assets/ending/`). Check the join and the last frame.
 
 ## THE TWO LISTS ON GITHUB (user rule 2026-12-24)

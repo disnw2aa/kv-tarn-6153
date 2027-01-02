@@ -603,7 +603,7 @@ if __name__ == '__main__':
         print(len(SC), 'scenes'); from collections import Counter
         print(Counter(s['lay'] for s in SC)); print(sum(len(s['pics']) for s in SC), 'pics')
         pt = sum(p['t1'] - p['t0'] for s in SC for p in s['pics']); print('coverage', round(pt / TOT * 100, 1))
-        print('CHAPTERS (add 2 s after the disclaimer card): 0:00 ' + ' | '.join(['Start'] + ['%d:%02d %s' % (LN[c]['t0'] // 60, LN[c]['t0'] % 60, PT.get(c, '?')) for c in CH]))
+        print('CHAPTERS (add 1.5 s after the disclaimer card): 0:00 ' + ' | '.join(['Start'] + ['%d:%02d %s' % (LN[c]['t0'] // 60, LN[c]['t0'] % 60, PT.get(c, '?')) for c in CH]))
         for c in CH:
             if not PART_CARDS and not HD.get(c, ('',))[0]: print('WARNING: topic-change line', c, 'has no heading in HD (it is a normal scene now, not a card)')
         print(Counter(s['trans'] for s in SC))

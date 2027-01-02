@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild assets/disclaimer/disclaimer.mp4 (2 s card with effects and its own sound). Edit the c(...) lines to change the text."""
+"""Rebuild assets/disclaimer/disclaimer.mp4 (1.5 s card with effects and its own sound). Edit the c(...) lines to change the text."""
 import os, tempfile, subprocess, wave, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -8,7 +8,7 @@ os.chdir(tempfile.mkdtemp())
 def font(s,b=True):
     return ImageFont.truetype(subprocess.check_output(['fc-match','-f','%{file}','DejaVu Sans:bold' if b else 'DejaVu Sans']).decode(),s)
 from PIL import ImageFilter
-W,H=1920,1080; N=48
+W,H=1920,1080; N=36
 bg=Image.new('RGB',(W,H),(10,14,34)); d=ImageDraw.Draw(bg)
 d.ellipse((-200,-300,900,600),fill=(30,50,120)); d.ellipse((1200,600,2200,1400),fill=(80,30,100))
 bg=bg.filter(ImageFilter.GaussianBlur(160))
@@ -49,7 +49,7 @@ for f in range(N):
     if fl>0: im=Image.blend(im,Image.new('RGB',(W,H),(255,255,255)),0.55*fl)
     p.stdin.write(im.tobytes())
 p.stdin.close(); p.wait()
-sr=48000; L=int(2.0*sr); t=np.arange(L)/sr; rng=np.random.default_rng(1)
+sr=48000; L=int(1.5*sr); t=np.arange(L)/sr; rng=np.random.default_rng(1)
 a=np.zeros(L)
 n=int(.17*sr); nz=np.convolve(rng.standard_normal(n),np.ones(12)/12,'same'); a[:n]+=nz*np.linspace(0,1,n)**2*0.9
 q=t[n:]-t[n]
@@ -57,7 +57,7 @@ a[n:]+=0.8*np.sin(2*np.pi*(55*q+40*(1-np.exp(-q*18))/18))*np.exp(-q*9)
 for i,hz in enumerate([1175,1760,2349]):
     st=n+int(i*.07*sr); u=np.arange(L-st)/sr
     a[st:]+=0.22*(np.sin(2*np.pi*hz*u)+0.3*np.sin(2*np.pi*hz*2.76*u))*np.exp(-u*6)
-a*=np.minimum(1,(2.0-t)/0.2); a*=0.4/np.abs(a).max()
+a*=np.minimum(1,(1.5-t)/0.2); a*=0.4/np.abs(a).max()
 w=wave.open('s2.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a*32767).astype(np.int16).tobytes()); w.close()
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i','v.mp4','-i','s2.wav','-c:v','copy','-c:a','aac','-shortest',OUT],check=True)
 print(OUT)

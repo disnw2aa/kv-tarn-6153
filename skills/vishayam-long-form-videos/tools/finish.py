@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Last step of every video, all in ONE compression: disclaimer card, fixed 15 s ending, same volume in every video.
-   python tools/finish.py clean.mp4 out.mp4 --lines engine/lines.json              section 1 (disclaimer only)
+   python tools/finish.py clean.mp4 out.mp4 --lines engine/lines.json              a video made in one go
+   python tools/finish.py clean.mp4 out.mp4 --no-disclaimer                       section 1 (the first 2 minutes: the card comes later, at 2:30 to 2:40)
    python tools/finish.py clean.mp4 final.mp4 --lines engine/lines.json --ending --channel "Name"   full video
-   --at SECONDS = place the disclaimer by hand (a sentence start)    --no-disclaimer = only if the user asks
+   --at SECONDS = place the disclaimer by hand (a sentence start)    --no-disclaimer = section 1, or if the user asks
    --channel "Name" = the channel picked for this video, written on the ending (needed with --ending)
-The input is always the CLEAN render (never a file that already went through this tool). The disclaimer goes to the sentence start
-nearest 45 s; everything after it moves 2 s later. One fixed gain brings the video to -14 LUFS, so the balance of voice, music and effects does not change."""
+The input is always the CLEAN render (never a file that already went through this tool). The disclaimer (1.5 s) goes just before
+the welcome line, between 2:30 and 2:40 (user rule 2027-01-02); everything after it moves 1.5 s later. One fixed gain brings the video to -14 LUFS, so the balance of voice, music and effects does not change."""
 import argparse, json, os, subprocess, tempfile
+CARD, FROM, TO = 1.5, 150.0, 160.0                     # length of the card; the seconds between which card and welcome line start
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 TARGET, ENDING_LEVEL = -14.0, -16.0
 
@@ -43,7 +45,11 @@ def main():
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:format_tags=comment', '-of', 'json', a.video]))['format']
     if 'finished' in info.get('tags', {}).get('comment', ''): raise SystemExit(a.video + ' is already finished: use the clean render')
     dur = float(info['duration']); at = a.at
-    if a.lines: at = min((l['t0'] for l in json.load(open(a.lines))['lines'][1:]), key=lambda t: abs(t - 45))
+    if a.lines:
+        L = json.load(open(a.lines, encoding='utf-8'))['lines'][1:]
+        hello = [l['t0'] for l in L if 'வணக்கம்' in str(l.get('text', '')) and l['t0'] > 10]
+        at = hello[0] if hello else min((l['t0'] for l in L), key=lambda t: abs(t - (FROM + 5)))
+    if at is not None and not FROM <= at <= TO - CARD: print(f'WARNING: the disclaimer would stand at {int(at // 60)}:{at % 60:04.1f}, the rule is 2:30 to 2:40 (card and welcome line): tell him')
     before = lufs(a.video); gain = TARGET - before
     V = 'fps=24,scale=1920:1080,setsar=1,format=yuv420p'; S = 'aresample=48000,aformat=channel_layouts=stereo'
     inp = ['-i', a.video]; f = [f'[0:v]{V}[mv]', f'[0:a]{S}[ma]']; parts = []; n = 1; tmp = tempfile.TemporaryDirectory()
@@ -52,7 +58,7 @@ def main():
         if not 0 < t < dur: raise SystemExit('the disclaimer time must be inside the video (0 to %.2f s)' % dur)
         inp += ['-i', os.path.join(A, 'disclaimer', 'disclaimer.mp4')]
         f += ['[mv]split[v0][v2]', '[ma]asplit[a0][a2]', f'[v0]trim=0:{t},setpts=PTS-STARTPTS[x0]', f'[a0]atrim=0:{t},asetpts=PTS-STARTPTS[y0]',
-              f'[{n}:v]{V}[x1]', f'[{n}:a]{S},atrim=0:2,apad=whole_dur=2[y1]', f'[v2]trim=start={t},setpts=PTS-STARTPTS[x2]', f'[a2]atrim=start={t},asetpts=PTS-STARTPTS[y2]']
+              f'[{n}:v]{V}[x1]', f'[{n}:a]{S},atrim=0:{CARD},apad=whole_dur={CARD}[y1]', f'[v2]trim=start={t},setpts=PTS-STARTPTS[x2]', f'[a2]atrim=start={t},asetpts=PTS-STARTPTS[y2]']
         parts += ['[x0][y0]', '[x1][y1]', '[x2][y2]']; n += 1
     else: parts.append('[mv][ma]')
     f.append(''.join(parts) + f'concat=n={len(parts)}:v=1:a=1[bv][ba0]')
@@ -70,7 +76,7 @@ def main():
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *inp, '-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
                     '-c:a', 'aac', '-b:a', '192k', '-metadata', 'comment=finished', '-movflags', '+faststart', part], check=True)
     os.replace(part, a.out)
-    print(f'{a.out}: ' + (f'disclaimer at {t:.2f} s (later times +2 s), ' if at is not None else 'no disclaimer, ') + ('15 s ending, ' if a.ending else 'no ending, ') + f'volume {before:.1f} -> {lufs(a.out):.1f} LUFS')
+    print(f'{a.out}: ' + (f'disclaimer at {t:.2f} s (later times +{CARD} s), ' if at is not None else 'no disclaimer, ') + ('15 s ending, ' if a.ending else 'no ending, ') + f'volume {before:.1f} -> {lufs(a.out):.1f} LUFS')
 
 
 if __name__ == '__main__': main()
