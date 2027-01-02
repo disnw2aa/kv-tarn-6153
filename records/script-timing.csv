@@ -1,3 +1,4 @@
 date,script,voice,syllables,predicted,real,real_speed,mistake,fix_next_time
 2026-12-27,Dairy farm 10 cows (Vishayam Untold),Puck,4648,14:05,12:50,6.03,Voice spoke 9% faster than the 5.5 estimate,Use 6.0 syllables per second for Puck
 2026-12-28,Dhanushkodi lost train (Vishayam Untold),Puck,4566,12:41,12:12,6.23,Voice spoke 4% faster than the 6.0 estimate,Use 6.1 syllables per second for Puck (average of 2 videos)
+2027-01-02,TVS family fight father vs daughter (Vishayam Untold),Puck,4679,12:47,12:12,6.38,Voice spoke 4% faster than the 6.1 estimate so the welcome came at 1:26 in place of 1:30,Use 6.2 syllables per second for Puck (average of 3 videos) and put about 600 syllables before the welcome
