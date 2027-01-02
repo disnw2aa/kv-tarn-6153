@@ -5,7 +5,7 @@ Made because most viewers of his first videos left in the first 8 to 15 seconds.
 
 ## 1. Before the pictures
 1. **Title and thumbnail exist.** The first shot is the thumbnail's scene. If there is no thumbnail yet, send its prompt together with the pictures.
-2. **Voice**: join to `full.wav`, 0.1 s of silence in front, then `ctc_align.py`. The cinematic part ends at the sentence end nearest 0:43, where a scene closes.
+2. **Voice**: join to `full.wav`, 0.1 s of silence in front, then `align_words.py`. The cinematic part ends at the sentence end nearest 0:43, where a scene closes.
 3. **Shorter pauses, first minute only**: `python tools/tighten.py full.wav align.json full_t.wav align_t.json --until 60 --keep 3,13`. Pauses go to 0.35 s, the voice is not sped up. `--keep` = the 1 to 3 lines whose emotion needs the full pause. From here on use the new wav and times for the WHOLE video. Natural pauses after the first minute stay.
 4. **Does the script fit?** Hook in the first 10 s, a first small answer by about 0:20, the same story until about 1:00. If it was written for the old opening, say so in one line and offer to rewrite only the first minute.
 

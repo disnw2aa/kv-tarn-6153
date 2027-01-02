@@ -7,7 +7,7 @@
 - **Normal readable size, not too low.** Panel text at least about 44 px at 1920x1080 (labels 50 to 56, captions 46), headings big; keep captions at least 80 px above the panel bottom edge. Never let text sit tiny or crowd the bottom.
 - **Headings are crisp, not whitish or blurry.** Heading text is a solid colour (yellow, cyan, pink or white) with a dark outline and only a light glow (`text_img` in `engine.py`); the old white-filled heavy glow looked washed out and is removed. Re-check headings on bright glow backgrounds.
 - Do not repeat the same words in the heading sub line and in the panel caption of one scene.
-- **Sync every heading and number to the spoken word.** Use the word times from `tools/ctc_align.py` (see TIMING in SKILL.md). Infographics take `at` and `total_at`, clips `off` and `warp`, so that each beat lands on its word.
+- **Sync every heading and number to the spoken word.** Use the word times from `tools/align_words.py` (see TIMING in SKILL.md). Infographics take `at` and `total_at`, clips `off` and `warp`, so that each beat lands on its word.
 
 ## VISUAL RECHECK BEFORE EVERY RENDER (always, never skip)
 Nothing is rendered until every scene passes this check. It applies to a full video, a section, a chunk and a 30 s fix.
