@@ -1036,5 +1036,239 @@
   "seconds": 3.66,
   "kit": "people",
   "added": "2027-01-02"
+ },
+ "kid_salary": {
+  "use": "children get a small coin salary for a part time job",
+  "seconds": 2.91,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "bus_broom": {
+  "use": "a vehicle cleans the road while it drives",
+  "seconds": 3.46,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "three_letters": {
+  "use": "people give three letters a funny new meaning",
+  "seconds": 5.76,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "moped_load": {
+  "use": "a whole family and its luggage ride on one small moped",
+  "seconds": 9.6,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "share_fall": {
+  "use": "a share price falls like a lift with a cut rope",
+  "seconds": 5.55,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "house_nail": {
+  "use": "a danger outside is solved but the same danger sits inside the house",
+  "seconds": 8.2,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "all_happy": {
+  "use": "a father gives each child one gift and all look happy",
+  "seconds": 4.72,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "eighty_gap": {
+  "use": "one company is a tower, the other so small that it needs a magnifying glass",
+  "seconds": 14.78,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "banana_leaf": {
+  "use": "one person gets a full meal, the other only pickle",
+  "seconds": 4.63,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "key_paper": {
+  "use": "a key opens a box with an important paper inside",
+  "seconds": 7.09,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "road_fork": {
+  "use": "two people get separate sides with a fence between them",
+  "seconds": 7.39,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "same_paper": {
+  "use": "two sides read the same paper through different glasses",
+  "seconds": 8.43,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "umpire_pay": {
+  "use": "an umpire gets a salary from the other team",
+  "seconds": 6.16,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "letter_line": {
+  "use": "one line in an official letter is highlighted",
+  "seconds": 4.95,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "report_arrow": {
+  "use": "an officer reports to another door than expected",
+  "seconds": 4.34,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "not_final": {
+  "use": "the first view is known, the final decision is still locked",
+  "seconds": 5.67,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "anger_race": {
+  "use": "anger overtakes the question in a race",
+  "seconds": 5.49,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "two_mics": {
+  "use": "two sides give opposite statements on two microphones",
+  "seconds": 11.23,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "notice_court": {
+  "use": "a notice is sent and some days later the case is in court",
+  "seconds": 6.94,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "third_share": {
+  "use": "a big sweet is cut in three parts and one part is asked for",
+  "seconds": 11.08,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "yes_no": {
+  "use": "one side agrees to talk, the other side refuses",
+  "seconds": 3.52,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "umbrella_split": {
+  "use": "a joint family under one umbrella splits into four umbrellas",
+  "seconds": 4.49,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "own_safe": {
+  "use": "a man says the thing in the safe is his own",
+  "seconds": 7.92,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "page_turn": {
+  "use": "a page says finished, but the next page tells more",
+  "seconds": 6.24,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "lamp_chain": {
+  "use": "a lamp goes from one generation to the next",
+  "seconds": 6.68,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "gift_or_share": {
+  "use": "one says the share is done, the other says it was only a gift",
+  "seconds": 3.76,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "judge_brake": {
+  "use": "a judge pulls the brake while two drivers steer one car",
+  "seconds": 5.5,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "two_conditions": {
+  "use": "both sides get one condition each from the court",
+  "seconds": 8.52,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "answer_fork": {
+  "use": "one question leads to two different answers",
+  "seconds": 12.34,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "river_source": {
+  "use": "not the size matters but where the river starts",
+  "seconds": 5.76,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "attention_split": {
+  "use": "too many papers and calls distract a manager while workers go on",
+  "seconds": 8.1,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "mouth_promise": {
+  "use": "a spoken promise bursts like a bubble",
+  "seconds": 7.29,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "anda_fight": {
+  "use": "two people fight over a pot and the lawyer costs more than the pot",
+  "seconds": 7.6,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "giant_anda": {
+  "use": "the same quarrel, only the pot is giant",
+  "seconds": 3.95,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "equal_law": {
+  "use": "a law brings the scale of son and daughter to level",
+  "seconds": 9.59,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "married_home": {
+  "use": "a daughter keeps her right after marriage",
+  "seconds": 2.98,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "one_word": {
+  "use": "one word in a deed decides everything",
+  "seconds": 8.07,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "vote_two": {
+  "use": "viewers choose between two sides in the comments",
+  "seconds": 9.46,
+  "kit": "people",
+  "added": "2027-01-02"
+ },
+ "share_anda": {
+  "use": "a funny pot is shared in the family chat group",
+  "seconds": 4.62,
+  "kit": "people",
+  "added": "2027-01-02"
  }
 }

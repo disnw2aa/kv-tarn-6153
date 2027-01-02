@@ -1,4 +1,4 @@
-# 2D scenes (173)
+# 2D scenes (212)
 One file per scene.
 
 | Scene | The line is about | Seconds | Added |
@@ -176,3 +176,42 @@ One file per scene.
 | long_plate | a joke: the name is longer than the scooter | 5.87 | 2027-01-02 |
 | three_jobs | he leaves three jobs one after another and goes to his town | 4.47 | 2027-01-02 |
 | advice_crowd | relatives come from everywhere to give advice | 3.66 | 2027-01-02 |
+| kid_salary | children get a small coin salary for a part time job | 2.91 | 2027-01-02 |
+| bus_broom | a vehicle cleans the road while it drives | 3.46 | 2027-01-02 |
+| three_letters | people give three letters a funny new meaning | 5.76 | 2027-01-02 |
+| moped_load | a whole family and its luggage ride on one small moped | 9.6 | 2027-01-02 |
+| share_fall | a share price falls like a lift with a cut rope | 5.55 | 2027-01-02 |
+| house_nail | a danger outside is solved but the same danger sits inside the house | 8.2 | 2027-01-02 |
+| all_happy | a father gives each child one gift and all look happy | 4.72 | 2027-01-02 |
+| eighty_gap | one company is a tower, the other so small that it needs a magnifying glass | 14.78 | 2027-01-02 |
+| banana_leaf | one person gets a full meal, the other only pickle | 4.63 | 2027-01-02 |
+| key_paper | a key opens a box with an important paper inside | 7.09 | 2027-01-02 |
+| road_fork | two people get separate sides with a fence between them | 7.39 | 2027-01-02 |
+| same_paper | two sides read the same paper through different glasses | 8.43 | 2027-01-02 |
+| umpire_pay | an umpire gets a salary from the other team | 6.16 | 2027-01-02 |
+| letter_line | one line in an official letter is highlighted | 4.95 | 2027-01-02 |
+| report_arrow | an officer reports to another door than expected | 4.34 | 2027-01-02 |
+| not_final | the first view is known, the final decision is still locked | 5.67 | 2027-01-02 |
+| anger_race | anger overtakes the question in a race | 5.49 | 2027-01-02 |
+| two_mics | two sides give opposite statements on two microphones | 11.23 | 2027-01-02 |
+| notice_court | a notice is sent and some days later the case is in court | 6.94 | 2027-01-02 |
+| third_share | a big sweet is cut in three parts and one part is asked for | 11.08 | 2027-01-02 |
+| yes_no | one side agrees to talk, the other side refuses | 3.52 | 2027-01-02 |
+| umbrella_split | a joint family under one umbrella splits into four umbrellas | 4.49 | 2027-01-02 |
+| own_safe | a man says the thing in the safe is his own | 7.92 | 2027-01-02 |
+| page_turn | a page says finished, but the next page tells more | 6.24 | 2027-01-02 |
+| lamp_chain | a lamp goes from one generation to the next | 6.68 | 2027-01-02 |
+| gift_or_share | one says the share is done, the other says it was only a gift | 3.76 | 2027-01-02 |
+| judge_brake | a judge pulls the brake while two drivers steer one car | 5.5 | 2027-01-02 |
+| two_conditions | both sides get one condition each from the court | 8.52 | 2027-01-02 |
+| answer_fork | one question leads to two different answers | 12.34 | 2027-01-02 |
+| river_source | not the size matters but where the river starts | 5.76 | 2027-01-02 |
+| attention_split | too many papers and calls distract a manager while workers go on | 8.1 | 2027-01-02 |
+| mouth_promise | a spoken promise bursts like a bubble | 7.29 | 2027-01-02 |
+| anda_fight | two people fight over a pot and the lawyer costs more than the pot | 7.6 | 2027-01-02 |
+| giant_anda | the same quarrel, only the pot is giant | 3.95 | 2027-01-02 |
+| equal_law | a law brings the scale of son and daughter to level | 9.59 | 2027-01-02 |
+| married_home | a daughter keeps her right after marriage | 2.98 | 2027-01-02 |
+| one_word | one word in a deed decides everything | 8.07 | 2027-01-02 |
+| vote_two | viewers choose between two sides in the comments | 9.46 | 2027-01-02 |
+| share_anda | a funny pot is shared in the family chat group | 4.62 | 2027-01-02 |
